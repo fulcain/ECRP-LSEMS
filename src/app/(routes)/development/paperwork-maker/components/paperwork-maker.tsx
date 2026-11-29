@@ -824,6 +824,60 @@ export function PaperworkMaker({
     setSelectedSlot({ pageIndex: placedPageIndex, groupIndex, formatIndex });
   };
 
+  const moveFormatToPage = (value: string) => {
+    if (!placed) return;
+    const destinationPageIndex = Number(value);
+    const sourcePage = config.division.pages[placedPageIndex];
+    const destinationPage = config.division.pages[destinationPageIndex];
+    const sourceScope = sourcePage?.groups[placed.groupIndex];
+    if (
+      !sourcePage ||
+      !destinationPage ||
+      !sourceScope ||
+      destinationPageIndex === placedPageIndex
+    ) {
+      return;
+    }
+
+    const matchingScopeIndex = destinationPage.groups.findIndex(
+      (group) => group.label === sourceScope.label,
+    );
+    const destinationGroupIndex =
+      matchingScopeIndex >= 0 ? matchingScopeIndex : destinationPage.groups.length;
+    const destinationFormatIndex =
+      matchingScopeIndex >= 0
+        ? destinationPage.groups[matchingScopeIndex].formats.length
+        : 0;
+
+    update((draft) => {
+      const fromPage = draft.division.pages[placedPageIndex];
+      const toPage = draft.division.pages[destinationPageIndex];
+      const moved = fromPage?.groups[placed.groupIndex]?.formats.splice(
+        placed.formatIndex,
+        1,
+      )[0];
+      if (!moved || !toPage) return;
+
+      if (matchingScopeIndex >= 0) {
+        toPage.groups[matchingScopeIndex].formats.push(moved);
+      } else {
+        toPage.groups.push({
+          label: sourceScope.label,
+          hint: sourceScope.hint,
+          formats: [moved],
+        });
+      }
+    });
+
+    setPageIndex(destinationPageIndex);
+    setSelectedKey(placed.format.key);
+    setSelectedSlot({
+      pageIndex: destinationPageIndex,
+      groupIndex: destinationGroupIndex,
+      formatIndex: destinationFormatIndex,
+    });
+  };
+
   /** Adds an empty scope, so one can exist before a format is filed under it. */
   const addScope = () => {
     update((draft) => {
@@ -1463,6 +1517,29 @@ export function PaperworkMaker({
                       }
                     />
                   </div>
+                  {pages.length > 1 && (
+                    <div className="space-y-1.5">
+                      <Label className="text-xs text-muted-foreground">
+                        Move to tab
+                      </Label>
+                      <Select
+                        value={String(placedPageIndex)}
+                        onValueChange={moveFormatToPage}
+                      >
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Choose a tab" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {pages.map((entry, index) => (
+                            <SelectItem key={entry.key} value={String(index)}>
+                              {entry.label || `Tab ${index + 1}`}
+                              {index === placedPageIndex ? " (current)" : ""}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
                   <div className="space-y-1.5">
                     <Label className="text-xs text-muted-foreground">
                       Subject template
