@@ -27,6 +27,8 @@ export type ExtensionPackOptions = {
   runtimeOnly?: boolean;
   /** Chrome target: strips the Firefox-only manifest keys Chrome warns about. */
   chromium?: boolean;
+  /** Firefox target: keeps Gecko settings and the supported background scripts. */
+  firefox?: boolean;
 };
 
 /**
@@ -51,6 +53,17 @@ function chromiumManifest(manifest: { [key: string]: unknown }): {
         : value;
   }
   return next;
+}
+
+function firefoxManifest(manifest: { [key: string]: unknown }): {
+  [key: string]: unknown;
+} {
+  return {
+    ...manifest,
+    background: {
+      scripts: (manifest.background as { scripts?: string[] }).scripts,
+    },
+  };
 }
 
 /**
@@ -81,11 +94,14 @@ async function walk(
       if (dir === EXTENSION_DIR && SKIP_DIRECTORIES.has(item.name)) continue;
       await walk(full, `${name}/`, options, into);
     } else if (!(options.runtimeOnly && item.name.endsWith(".md"))) {
-      if (options.chromium && item.name === "manifest.json") {
+      if ((options.chromium || options.firefox) && item.name === "manifest.json") {
         const parsed = JSON.parse(await readFile(full, "utf8")) as {
           [key: string]: unknown;
         };
-        const text = JSON.stringify(chromiumManifest(parsed), null, 2) + "\n";
+        const targetManifest = options.firefox
+          ? firefoxManifest(parsed)
+          : chromiumManifest(parsed);
+        const text = JSON.stringify(targetManifest, null, 2) + "\n";
         into.push({ name, data: new TextEncoder().encode(text) });
       } else {
         into.push({ name, data: await readFile(full) });

@@ -34,11 +34,13 @@ function unavailable(message: string) {
   });
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    // The member download targets Chrome/Edge: the manifest without the
-    // Firefox-only keys, so Chrome's loader has nothing to warn about.
-    const files = await readExtensionFiles({ chromium: true });
+    const target = new URL(request.url).searchParams.get("browser");
+    const firefox = target === "firefox";
+    // Firefox needs the Gecko id and background.scripts; Chromium needs the
+    // service worker and rejects the Firefox background declaration.
+    const files = await readExtensionFiles({ chromium: !firefox, firefox });
     if (files.length === 0) {
       // A zip of nothing downloads as a corrupt archive; say so instead.
       return unavailable(
@@ -56,7 +58,7 @@ export async function GET() {
     return new Response(body, {
       headers: {
         "Content-Type": "application/zip",
-        "Content-Disposition": `attachment; filename="${EXTENSION_ARCHIVE_NAME}.zip"`,
+        "Content-Disposition": `attachment; filename="${EXTENSION_ARCHIVE_NAME}${firefox ? "-firefox" : ""}.zip"`,
         "Content-Length": String(archive.length),
         "Cache-Control": "no-store",
       },

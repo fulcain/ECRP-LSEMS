@@ -596,6 +596,10 @@ const chromiumManifestText = JSON.parse(
   new TextDecoder().decode(chromiumPack.find((f) => f.name.endsWith("manifest.json")).data),
 );
 const fullManifest = JSON.parse(readFileSync("extension/manifest.json", "utf8"));
+const firefoxPack = await readExtensionFiles({ firefox: true });
+const firefoxManifestText = JSON.parse(
+  new TextDecoder().decode(firefoxPack.find((f) => f.name.endsWith("manifest.json")).data),
+);
 expect(
   "the chromium download carries no gecko settings",
   chromiumManifestText.browser_specific_settings,
@@ -610,6 +614,16 @@ expect(
   "the chromium download keeps the version",
   chromiumManifestText.version,
   fullManifest.version,
+);
+expect(
+  "the Firefox package keeps its Gecko extension id",
+  firefoxManifestText.browser_specific_settings.gecko.id,
+  fullManifest.browser_specific_settings.gecko.id,
+);
+expect(
+  "the Firefox package uses background scripts without a service worker",
+  firefoxManifestText.background,
+  { scripts: fullManifest.background.scripts },
 );
 
 // The Web Store rejects a nested folder; it does not care where in the file
