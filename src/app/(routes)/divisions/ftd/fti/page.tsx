@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { toast } from "react-toastify";
 import {
   BookOpen,
@@ -13,7 +12,6 @@ import {
   FileText,
   MessagesSquare,
   UserCheck,
-  Users,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -47,7 +45,6 @@ import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { useMedic } from "@/app/context/MedicContext";
 import { DIVISIONS } from "@/configs/roles";
 import { DiscussionBoardComposer } from "@/components/discussion-board-composer";
-import { userGroupsHref } from "@/lib/user-groups";
 import { EmployeeNameInput } from "@/components/employees/employee-name-input";
 
 import {
@@ -795,19 +792,6 @@ export default function FtiPage() {
                 >
                   <ExternalLink className="h-4 w-4 mr-2" />
                   Open FTO Profile
-                </Button>
-                {/* Certified today means a forum group changes today, and this
-                    page already knows the student - so it hands the name over. */}
-                <Button asChild size="sm" variant="outline" className="px-6">
-                  <Link
-                    href={userGroupsHref({
-                      member: studentName,
-                      group: "ftd-instructor",
-                    })}
-                  >
-                    <Users className="h-4 w-4 mr-2" />
-                    Add them to the FTD Instructor group
-                  </Link>
                 </Button>
               </div>
             </div>
