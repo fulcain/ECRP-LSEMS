@@ -186,7 +186,7 @@
                 "label": "Application On Hold (Pending Edit)",
                 "hint": "They have to fix something before you can carry on.",
                 "subject": "[PENDING EDIT] LSEMS Application - {{applicantName}}",
-                "template": "[img]https://i.ibb.co/mrN6MdMy/m-Je9I1A.png[/img]\n[divbox=white]\n[right][color=black]Pillbox Hill Medical Center[/color] [/right]\n[right][color=black]Elgin Avenue, Pillbox Hill[/color] [/right]\n[right][color=black]Los Santos, San Andreas[/color] [/right]\n[right][color=transparent].[/color] [/right]\n[right][color=transparent].[/color] [/right]\n[center][b][size=160][color=Coral]APPLICATION ON-HOLD[/color][/size][/b]\n[img]https://i.ibb.co/xKYgq6P0/7x0vy1x.png[/img][/center]\n \nDear {{applicantName}},\n \nWe would first like to thank you for your interest in becoming a part of the Los Santos Emergency Medical Services. However, we have some concerns regarding your application. As such, your application has been placed [color=Coral][b]ON-HOLD[/b] [/color]until these issues are resolved.\n\n\n[list]\n[*] {{reason1}}\n[*] {{reason2}}\n[/list]\n\nYou have 2 days to correct your application. When ALL of the above issues have been resolved, reply to this thread to notify us.\n\n\n[hr][/hr]\nSincerely,\n \n[img]{{staff.signature}}[/img]\n{{staff.name}}\n{{staff.rank}} / {{division.rank}}\n[b]Los Santos Emergency Medical Services[/b]\n[/divbox]\n[LSEMSfooter][/LSEMSfooter]",
+                "template": "[img]https://i.ibb.co/mrN6MdMy/m-Je9I1A.png[/img]\n[divbox=white]\n[right][color=black]Pillbox Hill Medical Center[/color] [/right]\n[right][color=black]Elgin Avenue, Pillbox Hill[/color] [/right]\n[right][color=black]Los Santos, San Andreas[/color] [/right]\n[right][color=transparent].[/color] [/right]\n[right][color=transparent].[/color] [/right]\n[center][b][size=160][color=Coral]APPLICATION ON-HOLD[/color][/size][/b]\n[img]https://i.ibb.co/xKYgq6P0/7x0vy1x.png[/img][/center]\n \nDear {{applicantName}},\n \nWe would first like to thank you for your interest in becoming a part of the Los Santos Emergency Medical Services. However, we have some concerns regarding your application. As such, your application has been placed [color=Coral][b]ON-HOLD[/b] [/color]until these issues are resolved.\n\n\n[list]\n{{reasons}}\n[/list]\n\nYou have 2 days to correct your application. When ALL of the above issues have been resolved, reply to this thread to notify us.\n\n\n[hr][/hr]\nSincerely,\n \n[img]{{staff.signature}}[/img]\n{{staff.name}}\n{{staff.rank}} / {{division.rank}}\n[b]Los Santos Emergency Medical Services[/b]\n[/divbox]\n[LSEMSfooter][/LSEMSfooter]",
                 "fields": [
                   {
                     "key": "govLink",
@@ -201,16 +201,10 @@
                     "required": false
                   },
                   {
-                    "key": "reason1",
-                    "type": "text",
-                    "label": "Reason1",
-                    "required": false
-                  },
-                  {
-                    "key": "reason2",
-                    "type": "text",
-                    "label": "Reason2",
-                    "required": false
+                    "key": "reasons",
+                    "type": "reasons",
+                    "label": "Reasons",
+                    "required": true
                   }
                 ],
                 "actions": [

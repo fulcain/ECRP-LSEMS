@@ -207,7 +207,16 @@ export async function POST(request: Request) {
     );
   }
 
-  const plan = await planDivision(config);
+  let plan: Awaited<ReturnType<typeof planDivision>>;
+  try {
+    plan = await planDivision(config);
+  } catch (error) {
+    console.error("Paperwork Maker could not build a generation plan.", error);
+    return NextResponse.json(
+      { success: false, error: "Paperwork files could not be prepared. Check the development server log for details." },
+      { status: 500 },
+    );
+  }
 
   if (body.mode === "generate") {
     if (!plan.ok) {
@@ -216,14 +225,22 @@ export async function POST(request: Request) {
         { status: 422 },
       );
     }
-    const write = await writePlan(plan);
-    return NextResponse.json({
-      success: write.refused.length === 0,
-      written: write.written,
-      unchanged: write.unchanged,
-      refused: write.refused,
-      plan,
-    });
+    try {
+      const write = await writePlan(plan);
+      return NextResponse.json({
+        success: write.refused.length === 0,
+        written: write.written,
+        unchanged: write.unchanged,
+        refused: write.refused,
+        plan,
+      });
+    } catch (error) {
+      console.error("Paperwork Maker could not write generated files.", error);
+      return NextResponse.json(
+        { success: false, error: "Paperwork files could not be written. Check the development server log for details." },
+        { status: 500 },
+      );
+    }
   }
 
   if (body.mode !== undefined && body.mode !== "plan") {

@@ -554,7 +554,7 @@ export function PaperworkMaker({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode: "generate", config }),
       });
-      const body = (await response.json()) as {
+      let body: {
         success?: boolean;
         written?: string[];
         refused?: string[];
@@ -562,6 +562,14 @@ export function PaperworkMaker({
         problems?: string[];
         error?: string;
       };
+      try {
+        body = (await response.json()) as typeof body;
+      } catch {
+        setError(
+          `The generate request returned an unreadable response (HTTP ${response.status}).`,
+        );
+        return;
+      }
       if (body.plan) setPlan(body.plan);
       if (!response.ok || !body.success) {
         setError(
@@ -573,8 +581,12 @@ export function PaperworkMaker({
       }
       setWritten(body.written ?? []);
       void refreshSaved();
-    } catch {
-      setError("The generate request failed.");
+    } catch (error) {
+      setError(
+        error instanceof Error && error.message
+          ? `The generate request failed: ${error.message}`
+          : "The generate request failed because the server could not be reached.",
+      );
     } finally {
       setBusy(null);
     }

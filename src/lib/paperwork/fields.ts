@@ -17,7 +17,6 @@ import {
 import type { PaperworkField, PaperworkFieldType } from "./schema";
 
 export type PaperworkFieldValue = string | boolean;
-export const PAPERWORK_REASON_LIMIT = 20;
 
 export type FieldTypeDefinition = {
   type: PaperworkFieldType;
@@ -72,7 +71,6 @@ export function fieldError(
     case "reasons": {
       const reasons = String(value ?? "").split(/\r?\n/).map((reason) => reason.trim()).filter(Boolean);
       if (required && reasons.length === 0) return `${field.label} needs at least one reason.`;
-      if (reasons.length > PAPERWORK_REASON_LIMIT) return `${field.label} can have at most ${PAPERWORK_REASON_LIMIT} reasons.`;
       for (const [index, reason] of reasons.entries()) {
         const error = validationMessage(validateText(reason, `${field.label} ${index + 1}`, { required: true, max, allowMarkup: false }));
         if (error) return error;

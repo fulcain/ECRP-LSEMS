@@ -42,7 +42,6 @@ import {
   defaultValueForField,
   fieldError,
   templateValueForField,
-  PAPERWORK_REASON_LIMIT,
   type PaperworkFieldValue,
 } from "@/lib/paperwork/fields";
 import {
@@ -719,7 +718,7 @@ function FieldControl({
             </Button>
           </div>
         ))}
-        <Button type="button" variant="outline" size="sm" disabled={reasons.length >= PAPERWORK_REASON_LIMIT} onClick={() => onChange([...reasons, ""].join("\n"))}>Add reason</Button>
+        <Button type="button" variant="outline" size="sm" onClick={() => onChange([...reasons, ""].join("\n"))}>Add reason</Button>
       </div>
     );
   }
