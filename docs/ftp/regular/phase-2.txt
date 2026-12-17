@@ -66,14 +66,102 @@ To get an injured player out of the ambulance while you are on foot, use [c]/out
 [b]Advanced Treatment[/b]
 Explain to the EMR that if there is no AMU around and they want to do more advanced treatment with the help of the doctors we have, they are more than welcome to do so.
 
-[ooc]The portion is mostly OOC and is done in cases where the patient brought to a hospital wants to do more advanced treatment RP. Tell the EMR that if AMU is not around and they are willing to do advanced RP, they are more than welcome to do so, as long as the other party wants to do it after asking in [c]/b[/c].
 
-Here is how it is done, and you will be explaining this to the EMR:
+[ooc][b]Patient Assessment[/b]
 [list]
-[*]Take the injured player to any hospital. Feel free to drop them off if they are injured or just keep them in the ambulance, however you want to do it.
-[*]Start doing RP lines along with [c]/me calls the nurses to come take the patient into the ICU Room.[/c], [c]/do The patient would be inside.[/c]
-[*]Do any type of treatment you want. You can say the nurses are doing the RP, the doctors are performing surgery, or go into any kind of depth you'd like, such as removing bullets, bandaging, or even performing surgeries. It will all be done through RP lines with the help of the "doctors" inside of Pillbox, so feel free to go into as much detail as you'd like.
-[*]After everything is done, you can do [c]/do The patient would be treated and recovered, then taken out of the ICU and released from the hospital.[/c] or any other line you'd like. If you feel like the RP was good, reward the player with a [c]/heal[/c].
+[*] A player may be injured either through scripted injuries (being downed) or by losing HP.
+[*] Approach the injured player and use the ALT menu on them.
+[*] Scroll down and select the [b]Treat[/b] option.
+[/list]
+
+[b]Checking the Patient's Condition[/b]
+Once the treatment interface opens, you will see three main sections:
+
+[list=1][b]Left Side - Vitals and Conditions[/b]
+[list]
+[*] Displays the patient's vitals and current condition.
+[*] If the patient has poor vitals, you can use IV saline to replace blood loss and help restore their vitals.
+[/list]
+[spoiler=Image of the left side]
+[img][/img]
+[/spoiler]
+
+[*][b]Middle - Body and Injuries[/b]
+[list]
+[*] Displays the patient's body and their injuries.
+[*] Select the body part you want to examine, then press [b]Examine[/b].
+[*] The interface will show the injuries and what needs to be treated.
+[/list]
+[spoiler=Image of the middle]
+[img][/img]
+[/spoiler]
+
+[*][b]Right Side - Injury Information and Treatment[/b]
+[list]
+[*] Displays the identified problem or injury.
+[*] Shows which medical item is required to treat that injury.
+[/list][/list]
+[spoiler=Image of the right side]
+[img][/img]
+[/spoiler]
+
+[b][color=red]Important: CPR and Bleeding[/color][/b]
+If the patient has multiple injuries and their bleeding timer (displayed in the top-left corner) is getting low, make sure to perform CPR on the patient.
+[spoiler=Image of the bleeding timer]
+[img][/img]
+[/spoiler]
+
+[b]Completing Treatment[/b]
+[list]
+[*] Examine the patient's injuries and identify what needs treatment.
+[*] Use the appropriate medical items shown by the interface. You must retrieve the required items using [b]/fl[/b].
+[*][spoiler=Image of the /fl]
+[img][/img]
+[/spoiler]
+[*] Keep checking the patient's condition and vitals while treating them.
+[*] Some injuries may require further assessment through an [b]X-ray[/b] or [b]surgery[/b]. If either is required, make sure to transport the patient to Pillbox Hospital or Paleto Hospital after securing all other wounds, leaving only the specific injury requiring further treatment untreated.
+[*]Only after the treatment is done and all the patient wounds are treated, use the command [b]/stabilize[/b] [b]THIS NEEDS TO BE CONFIRMED BY LFM BEFORE GOING LIVE.[/b]
+[/list]
+
+[b]Hospital Transportation[/b]
+After completing treatment, if the patient is near a hospital, you can send them directly to the hospital.
+
+[b]If the patient is near a hospital:[/b]
+[list]
+[*] Inform the patient that hospital staff will come and pick them up.
+[*] Use the [b]Admit to Hospital[/b] button.
+[*][spoiler=Image of Admit to Hospital button]
+[img][/img]
+[/spoiler]
+[/list]
+
+[b]Go to the ambulance and retrieve a stretcher (or from the lockers). Stretchers can be found under [b]/fl > Equipments[/b].[/b]
+
+[b]If the patient is far from a hospital:[/b]
+[list]
+[*] Open your inventory using [b]TAB[/b] and use the stretcher item.
+[*][spoiler=Image of Admit to Use stretcher button]
+[img][/img]
+[/spoiler]
+[*] Move the stretcher over to the patient.
+[*] White the stretcher is in use, alt menu on the patient and use the [b]Put onto the stretcher button[/b].
+[*][spoiler=Image of Put onto the stretcher button]
+[img][/img]
+[/spoiler]
+[/list]
+
+[b]When working with two medical units:[/b]
+[list]
+[*] The medic who is not treating the patient can retrieve the stretcher.
+[*] Use the put-down option to place the stretcher near the patient.
+[*] The other medic can then get the patient onto the stretcher.
+[/list]
+
+[b]Loading and Transporting the Patient[/b]
+[list]
+[*] Once the patient is on the stretcher, RP placing them into the back of the ambulance.
+[*] Enter the ambulance.
+[*] Transport the patient to the hospital.
 [/list]
 [/ooc]
 

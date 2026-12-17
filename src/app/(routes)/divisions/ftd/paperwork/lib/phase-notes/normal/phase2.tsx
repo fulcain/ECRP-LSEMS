@@ -93,13 +93,83 @@ export function Phase2Notes() {
         <ParaItem><OOC><Bold>Injured Player Commands</Bold> To drag an injured player after they have been treated and are on a stretcher, or if you simply want to help them walk, use <Command>/drag</Command>. To place an injured player in the ambulance while you are inside it yourself, use <Command>/invehicle</Command>. To get an injured player out of the ambulance while you are on foot, use <Command>/outambulance</Command>. Additionally, to get someone out of a regular vehicle, use <Command>/dragout</Command>.</OOC> <Bold>Advanced Treatment</Bold> Explain to the EMR that if there is no AMU around and they want to do more advanced treatment with the help of the doctors we have, they are more than welcome to do so.</ParaItem>
       </ParagraphList>
       <div className="mt-1">
-        <OOC>The portion is mostly OOC and is done in cases where the patient brought to a hospital wants to do more advanced treatment RP. Tell the EMR that if AMU is not around and they are willing to do advanced RP, they are more than welcome to do so, as long as the other party wants to do it after asking in <Command>/b</Command>. Here is how it is done, and you will be explaining this to the EMR:</OOC>
+        <OOC><Bold>Patient Assessment</Bold></OOC>
       </div>
       <BulletList>
-        <Item><OOC>Take the injured player to any hospital. Feel free to drop them off if they are injured or just keep them in the ambulance, however you want to do it.</OOC></Item>
-        <Item><OOC>Start doing RP lines along with <Command>/me calls the nurses to come take the patient into the ICU Room.</Command>, <Command>/do The patient would be inside.</Command></OOC></Item>
-        <Item><OOC>Do any type of treatment you want. You can say the nurses are doing the RP, the doctors are performing surgery, or go into any kind of depth you&apos;d like, such as removing bullets, bandaging, or even performing surgeries. It will all be done through RP lines with the help of the &quot;doctors&quot; inside of Pillbox, so feel free to go into as much detail as you&apos;d like.</OOC></Item>
-        <Item><OOC>After everything is done, you can do <Command>/do The patient would be treated and recovered, then taken out of the ICU and released from the hospital.</Command> or any other line you&apos;d like. If you feel like the RP was good, reward the player with a <Command>/heal</Command>.</OOC></Item>
+        <Item><OOC>A player may be injured either through scripted injuries (being downed) or by losing HP.</OOC></Item>
+        <Item><OOC>Approach the injured player and use the ALT menu on them.</OOC></Item>
+        <Item><OOC>Scroll down and select the <Bold>Treat</Bold> option.</OOC></Item>
+      </BulletList>
+      <div className="mt-1">
+        <OOC><Bold>Checking the Patient&apos;s Condition</Bold> Once the treatment interface opens, you will see three main sections:</OOC>
+      </div>
+      <div className="mt-1">
+        <OOC><Bold>Left Side - Vitals and Conditions</Bold></OOC>
+      </div>
+      <BulletList>
+        <Item><OOC>Displays the patient&apos;s vitals and current condition.</OOC></Item>
+        <Item><OOC>If the patient has poor vitals, you can use IV saline to replace blood loss and help restore their vitals.</OOC></Item>
+      </BulletList>
+      <Category title="Middle - Body and Injuries" ordered>
+        <Item><OOC>Displays the patient&apos;s body and their injuries.</OOC></Item>
+        <Item><OOC>Select the body part you want to examine, then press <Bold>Examine</Bold>.</OOC></Item>
+        <Item><OOC>The interface will show the injuries and what needs to be treated.</OOC></Item>
+      </Category>
+      <Category title="Right Side - Injury Information and Treatment" ordered>
+        <Item><OOC>Displays the identified problem or injury.</OOC></Item>
+        <Item><OOC>Shows which medical item is required to treat that injury.</OOC></Item>
+      </Category>
+      <div className="mt-1">
+        <OOC><Bold>Important: CPR and Bleeding</Bold> If the patient has multiple injuries and their bleeding timer (displayed in the top-left corner) is getting low, make sure to perform CPR on the patient.</OOC>
+      </div>
+      <div className="mt-1">
+        <OOC><Bold>Completing Treatment</Bold></OOC>
+      </div>
+      <BulletList>
+        <Item><OOC>Examine the patient&apos;s injuries and identify what needs treatment.</OOC></Item>
+        <Item><OOC>Use the appropriate medical items shown by the interface. You must retrieve the required items using <Bold>/fl</Bold>.</OOC></Item>
+        <Item>
+        </Item>
+        <Item><OOC>Keep checking the patient&apos;s condition and vitals while treating them.</OOC></Item>
+        <Item><OOC>Some injuries may require further assessment through an <Bold>X-ray</Bold> or <Bold>surgery</Bold>. If either is required, make sure to transport the patient to Pillbox Hospital or Paleto Hospital after securing all other wounds, leaving only the specific injury requiring further treatment untreated.</OOC></Item>
+        <Item><OOC>Only after the treatment is done and all the patient wounds are treated, use the command <Bold>/stabilize</Bold> <Bold>THIS NEEDS TO BE CONFIRMED BY LFM BEFORE GOING LIVE.</Bold></OOC></Item>
+      </BulletList>
+      <div className="mt-1">
+        <OOC><Bold>Hospital Transportation</Bold> After completing treatment, if the patient is near a hospital, you can send them directly to the hospital. <Bold>If the patient is near a hospital:</Bold></OOC>
+      </div>
+      <BulletList>
+        <Item><OOC>Inform the patient that hospital staff will come and pick them up.</OOC></Item>
+        <Item><OOC>Use the <Bold>Admit to Hospital</Bold> button.</OOC></Item>
+        <Item>
+        </Item>
+      </BulletList>
+      <div className="mt-1">
+        <OOC><Bold>Go to the ambulance and retrieve a stretcher (or from the lockers). Stretchers can be found under <Bold>/fl &gt; Equipments</Bold>.</Bold> <Bold>If the patient is far from a hospital:</Bold></OOC>
+      </div>
+      <BulletList>
+        <Item><OOC>Open your inventory using <Bold>TAB</Bold> and use the stretcher item.</OOC></Item>
+        <Item>
+        </Item>
+        <Item><OOC>Move the stretcher over to the patient.</OOC></Item>
+        <Item><OOC>White the stretcher is in use, alt menu on the patient and use the <Bold>Put onto the stretcher button</Bold>.</OOC></Item>
+        <Item>
+        </Item>
+      </BulletList>
+      <div className="mt-1">
+        <OOC><Bold>When working with two medical units:</Bold></OOC>
+      </div>
+      <BulletList>
+        <Item><OOC>The medic who is not treating the patient can retrieve the stretcher.</OOC></Item>
+        <Item><OOC>Use the put-down option to place the stretcher near the patient.</OOC></Item>
+        <Item><OOC>The other medic can then get the patient onto the stretcher.</OOC></Item>
+      </BulletList>
+      <div className="mt-1">
+        <OOC><Bold>Loading and Transporting the Patient</Bold></OOC>
+      </div>
+      <BulletList>
+        <Item><OOC>Once the patient is on the stretcher, RP placing them into the back of the ambulance.</OOC></Item>
+        <Item><OOC>Enter the ambulance.</OOC></Item>
+        <Item><OOC>Transport the patient to the hospital.</OOC></Item>
       </BulletList>
       <ParagraphList>
         <ParaItem><Bold>Methadone</Bold></ParaItem>
