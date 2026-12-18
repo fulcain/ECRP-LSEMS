@@ -39,13 +39,10 @@ import {
   ADMIN_PAGES,
   ADMIN_PAGE_ROLES,
   COMMAND_ACCESS,
-  COMMAND_TOOL_PAGES,
-  COMMAND_TOOL_ROLES,
   DEFAULT_PAGE_ROLES,
   EVERY_PAGE_ROLES,
   ROLES,
   isAdminOnlyPath,
-  isCommandToolPath,
   isDeveloperOnlyPath,
   isHiddenFromMatrix,
   type RoleName,
@@ -214,11 +211,11 @@ for (const route of LOCKED_ROUTES) {
   same(
     `${route} falls back to its own code-decided roles, not the department`,
     fallbackRolesForRoute(route),
-    isCommandToolPath(route) ? COMMAND_TOOL_ROLES : ADMIN_PAGE_ROLES,
+    ADMIN_PAGE_ROLES,
   );
   expect(
     `${route} is a page the store may not rule on`,
-    isAdminOnlyPath(route) || isCommandToolPath(route),
+    isAdminOnlyPath(route),
     true,
   );
 }
@@ -358,20 +355,6 @@ for (const path of ADMIN_PAGES) {
   expect(
     `a page beneath ${path} reads as admin-only`,
     isAdminOnlyPath(`${path}/nested`),
-    true,
-  );
-}
-
-for (const path of COMMAND_TOOL_PAGES) {
-  same(
-    `${path} is gated on the Command tools' own roles`,
-    fallbackRolesForRoute(path),
-    COMMAND_TOOL_ROLES,
-  );
-  expect(`${path} reads as a Command tool`, isCommandToolPath(path), true);
-  expect(
-    `a page beneath ${path} reads as a Command tool`,
-    isCommandToolPath(`${path}/nested`),
     true,
   );
 }

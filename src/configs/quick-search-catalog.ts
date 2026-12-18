@@ -1,9 +1,5 @@
-import { AR_PAPERWORK } from "@/app/(routes)/divisions/ar/components/paperwork-documents";
-import { BLS_PAPERWORK } from "@/app/(routes)/divisions/bls/components/paperwork-documents";
-import { RED_PAPERWORK } from "@/app/(routes)/divisions/red/components/paperwork-documents";
 import { FTD_PAPERWORK_GROUPS } from "@/configs/ftd-paperwork-documents";
 import { FTD_COMMAND_TABS } from "@/configs/ftd-command-tabs";
-import { UPCOMING_COURSES } from "@/configs/bls-upcoming-courses";
 import { ROUTES } from "@/configs/routes";
 import {
   SUPERVISOR_SEARCH_TABS,
@@ -19,44 +15,7 @@ export type QuickSearchDestination = {
   privileged?: boolean;
 };
 
-const divisionDocuments = (
-  documents: readonly { value: string; label: string }[],
-  route: string,
-  group: string,
-  param: "format" | "tab",
-): QuickSearchDestination[] =>
-  documents.map((document) => ({
-    label: document.label,
-    href: `${route}?${param}=${document.value}`,
-    route,
-    group,
-  }));
-
 export const QUICK_SEARCH_CATALOG: readonly QuickSearchDestination[] = [
-  ...divisionDocuments(
-    BLS_PAPERWORK.flatMap((group) => group.documents),
-    ROUTES.divisions.bls,
-    "BLS",
-    "format",
-  ),
-  ...UPCOMING_COURSES.map((action) => ({
-    label: `Upcoming Courses · ${action.label}`,
-    href: `${ROUTES.divisions.bls}?format=${action.value}`,
-    route: ROUTES.divisions.bls,
-    group: "BLS",
-  })),
-  ...divisionDocuments(
-    RED_PAPERWORK.flatMap((group) => group.documents),
-    ROUTES.divisions.red,
-    "RED",
-    "format",
-  ),
-  ...divisionDocuments(
-    AR_PAPERWORK.flatMap((group) => group.documents),
-    ROUTES.divisions.ar,
-    "A&R",
-    "format",
-  ),
   ...divisionDocuments(
     FTD_PAPERWORK_GROUPS.flatMap((group) => group.documents),
     ROUTES.divisions.ftd.paperwork,

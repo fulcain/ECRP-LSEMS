@@ -28,7 +28,6 @@ import { ROUTES } from "@/configs/routes";
 import {
   ADMIN_USER_IDS,
   ADMIN_PAGE_ROLES,
-  COMMAND_TOOL_ROLES,
   EVERY_PAGE_ROLES,
   ROLES,
   isDeveloperOnlyPath,
@@ -237,10 +236,8 @@ for (const alias of hiddenRoles) {
 // ── The tools decided in the code and nowhere else ─────────────────────────
 
 const adminRoute = ROUTES.management.access;
-const commandRoute = ROUTES.management.command;
-expect("there are exactly two locked pages", LOCKED_ROUTES.size, 2);
+expect("there is exactly one locked page", LOCKED_ROUTES.size, 1);
 expect("the access manager is locked", LOCKED_ROUTES.has(adminRoute), true);
-expect("the Command page is locked", LOCKED_ROUTES.has(commandRoute), true);
 
 for (const alias of ["Employee", "Command", "Lieutenant", "Consultant", "HighCommand"] as const) {
   expect(
@@ -248,21 +245,11 @@ for (const alias of ["Employee", "Command", "Lieutenant", "Consultant", "HighCom
     userHasAccess(adminRoute, member(alias)),
     false,
   );
-  expect(
-    `${alias} cannot open the Command page`,
-    userHasAccess(commandRoute, member(alias)),
-    false,
-  );
 }
 for (const alias of ["CommandPlusTeam", "LegalFactionManagement"] as const) {
   expect(
     `${alias} opens the access manager`,
     userHasAccess(adminRoute, member(alias)),
-    true,
-  );
-  expect(
-    `${alias} opens the Command page`,
-    userHasAccess(commandRoute, member(alias)),
     true,
   );
 }
@@ -281,24 +268,8 @@ expect(
   true,
 );
 expect(
-  "a stored row cannot open the Command page to a Command rank",
-  userHasAccess(commandRoute, member("Command"), undefined, {
-    [commandRoute]: ["Command"],
-  }),
-  false,
-);
-expect(
-  "a stored row cannot close the Command page to CommandPlusTeam",
-  userHasAccess(commandRoute, member("CommandPlusTeam"), undefined, {
-    [commandRoute]: [],
-  }),
-  true,
-);
-expect(
-  "an admin id opens both locked pages",
-  [adminRoute, commandRoute].every((route) =>
-    userHasAccess(route, NOBODY, ADMIN_ID),
-  ),
+  "an admin id opens the locked page",
+  userHasAccess(adminRoute, NOBODY, ADMIN_ID),
   true,
 );
 
@@ -353,7 +324,7 @@ const allLabels = headerLinks.map((link) => link.label);
 const developerLabels = headerLinks
   .filter((link) => link.href && isDeveloperOnlyPath(link.href))
   .map((link) => link.label);
-const LOCKED_LABELS = ["Access Manager", "Command", ...developerLabels];
+const LOCKED_LABELS = ["Access Manager", ...developerLabels];
 expect(
   "with no rows, an employee's sidebar is every item but the locked tools",
   navLabels(member("Employee")),
@@ -362,11 +333,6 @@ expect(
 expect(
   "an employee is never offered the access manager",
   navLabels(member("Employee")).includes("Access Manager"),
-  false,
-);
-expect(
-  "an employee is never offered the Command page",
-  navLabels(member("Employee")).includes("Command"),
   false,
 );
 expect(

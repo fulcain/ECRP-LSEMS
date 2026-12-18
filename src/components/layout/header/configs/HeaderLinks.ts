@@ -15,7 +15,6 @@ import {
   FileText,
   GraduationCap,
   Link2,
-  Megaphone,
   MessageSquare,
   Plane,
   Wand2,
@@ -180,14 +179,6 @@ export const headerLinks: HeaderLink[] = [
     group: "Management",
   },
   {
-    // Command tools are decided in the code, so the sidebar is filtered with
-    // the same list the route gate enforces and nobody else ever sees this.
-    label: "Command",
-    href: ROUTES.management.command,
-    icon: Megaphone,
-    group: "Management",
-  },
-  {
     // Rendered only for CommandPlusTeam: the sidebar is filtered with the same
     // rule the route gate enforces, and `/management/access` opens to no one
     // else. Every other member never sees this entry.
@@ -210,10 +201,8 @@ export const headerLinks: HeaderLink[] = [
       },
     ],
   },
-  // A development server is the only place it exists at all, and the page and
-  // its API refuse everyone but a DISCORD_ADMIN_IDS developer. The entry is
-  // added here rather than in the sidebar filter so the nav never advertises a
-  // tool a deployment cannot run.
+  // Production exposes it only when the AMU database editor is configured; the
+  // page and API still require a DISCORD_ADMIN_IDS developer.
   ...(isPaperworkMakerAvailable()
     ? [
         {

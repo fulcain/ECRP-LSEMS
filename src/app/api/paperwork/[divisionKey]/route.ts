@@ -4,7 +4,6 @@ import {
   findPaperworkConfig,
   hasMongoPaperworkStore,
 } from "@/lib/paperwork/amu-store";
-import { GENERATED_PAPERWORK } from "@/app/constants/paperwork/generated";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,8 +24,7 @@ export async function GET(
         { status: 400 },
       );
     }
-    const source = GENERATED_PAPERWORK.find((entry) => entry.division.key === divisionKey);
-    const config = (await findPaperworkConfig(divisionKey)) ?? source ?? null;
+    const config = await findPaperworkConfig(divisionKey);
     return NextResponse.json({
       success: true,
       config,

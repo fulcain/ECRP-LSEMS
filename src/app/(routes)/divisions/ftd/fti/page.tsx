@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   DocumentPicker,
   type PickerGroup,
@@ -307,6 +308,15 @@ export default function FtiPage() {
     "fti-fto-lookup-name",
     "",
   );
+  const [certificateLink, setCertificateLink] = useLocalStorage<string>(
+    "fti-certificate-link",
+    "",
+  );
+  const [completedChecklist, setCompletedChecklist] = useLocalStorage<string[]>(
+    "fti-completion-checklist",
+    [],
+  );
+  const [certificateLinkError, setCertificateLinkError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [savedForm, setSavedForm] = useLocalStorage(FORM_KEY, {
     studentName: "",
@@ -407,6 +417,11 @@ export default function FtiPage() {
     () => generateTrainerInfoBBCode({ certifiedBy, completionDate }),
     [certifiedBy, completionDate],
   );
+  const personnelAdjustmentBBCode = useMemo(
+    () =>
+      `[url=${certificateLink.trim()}]Field Training Officer -> ${completionDate.trim()}[/url]`,
+    [certificateLink, completionDate],
+  );
 
   /* ---- Copy helpers ---- */
   // Every one of these is a GOV post - trainer info, certification paperwork and
@@ -432,6 +447,28 @@ export default function FtiPage() {
       return false;
     }
     return true;
+  };
+
+  const copyPersonnelAdjustment = () => {
+    const linkResult = validateUrl(certificateLink, "Certificate link");
+    const linkError = validationMessage(linkResult);
+    const dateError = validationMessage(
+      validateDateString(completionDate, "Date of completion"),
+    );
+    setCertificateLinkError(linkError ?? "");
+    if (linkError || dateError) {
+      toast.error(linkError || dateError);
+      return;
+    }
+    copyToClipboard(personnelAdjustmentBBCode, "Personnel file adjustment");
+  };
+
+  const toggleChecklistItem = (id: string) => {
+    setCompletedChecklist((previous) =>
+      previous.includes(id)
+        ? previous.filter((item) => item !== id)
+        : [...previous, id],
+    );
   };
 
   const validateCertification = () => {
@@ -821,7 +858,7 @@ export default function FtiPage() {
                   className="px-6"
                 >
                   <Copy className="h-4 w-4 mr-2" />
-                  Copy Divisional File
+                  Copy Certificate for Divisional File
                 </Button>
                 <Button asChild variant="outline" size="sm" className="px-6">
                   <a
@@ -833,6 +870,105 @@ export default function FtiPage() {
                     Divisional Personnel Files
                   </a>
                 </Button>
+              </div>
+            </div>
+            <div className="space-y-4 rounded-xl border border-border/50 bg-background/40 p-4">
+              <div>
+                <h3 className="text-sm font-semibold">Certification follow-up</h3>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Complete these roster and personnel-file updates after posting the certificate.
+                </p>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3 rounded-lg border border-border/50 p-3 text-sm">
+                  <Checkbox
+                    id="fti-check-roster"
+                    checked={completedChecklist.includes("instructor-roster")}
+                    onCheckedChange={() => toggleChecklistItem("instructor-roster")}
+                    className="mt-0.5"
+                  />
+                  <label htmlFor="fti-check-roster" className="min-w-0 flex-1 cursor-pointer">
+                    <span className="block font-medium">FTD roster</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      Add the newly certified FTO to the roster.
+                    </span>
+                  </label>
+                  <a
+                    href="https://gov.eclipse-rp.net/posting.php?mode=edit&p=126130"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 text-xs font-medium text-primary hover:underline"
+                  >
+                    Edit roster
+                  </a>
+                </div>
+                <div className="flex items-start gap-3 rounded-lg border border-border/50 p-3 text-sm">
+                  <Checkbox
+                    id="fti-check-divisional-certificate"
+                    checked={completedChecklist.includes("divisional-certificate")}
+                    onCheckedChange={() =>
+                      toggleChecklistItem("divisional-certificate")
+                    }
+                    className="mt-0.5"
+                  />
+                  <label htmlFor="fti-check-divisional-certificate" className="cursor-pointer">
+                    <span className="block font-medium">Post the certificate under their Divisional Profile</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      Use “Copy Certificate for Divisional File” above, then post it in the Divisional Personnel Files.
+                    </span>
+                  </label>
+                </div>
+                <div className="rounded-lg border border-border/50 p-3">
+                  <div className="flex items-start gap-3 text-sm">
+                    <Checkbox
+                      id="fti-check-personnel-adjustment"
+                      checked={completedChecklist.includes("personnel-adjustment")}
+                      onCheckedChange={() =>
+                        toggleChecklistItem("personnel-adjustment")
+                      }
+                      className="mt-0.5"
+                    />
+                    <label htmlFor="fti-check-personnel-adjustment" className="cursor-pointer">
+                      <span className="block font-medium">Update their personnel file</span>
+                      <span className="mt-1 block text-xs text-muted-foreground">
+                        Add the certificate link under Divisional Adjustments.
+                      </span>
+                    </label>
+                  </div>
+                  <div className="mt-3 space-y-2">
+                    <Label htmlFor="fti-certificate-link" className="text-xs text-muted-foreground">
+                      Certificate link under the Divisional Profile
+                    </Label>
+                    <Input
+                      id="fti-certificate-link"
+                      type="url"
+                      value={certificateLink}
+                      maxLength={INPUT_LIMITS.url}
+                      aria-invalid={Boolean(certificateLinkError) || undefined}
+                      onChange={(event) => {
+                        setCertificateLink(event.target.value);
+                        setCertificateLinkError("");
+                      }}
+                      placeholder="Paste the posted certificate URL"
+                    />
+                    <FieldError message={certificateLinkError} />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        disabled={!certificateLink.trim() || !completionDate.trim()}
+                        onClick={copyPersonnelAdjustment}
+                      >
+                        <Copy className="mr-2 h-4 w-4" />
+                        Copy Personnel Adjustment
+                      </Button>
+                      <code className="break-all text-xs text-muted-foreground">
+                        [url=Certificate URL]Field Training Officer -&gt; {completionDate || "Completion date"}[/url]
+                      </code>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </CardContent>

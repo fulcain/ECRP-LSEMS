@@ -128,8 +128,6 @@ export function Phase2Notes() {
       <BulletList>
         <Item><OOC>Examine the patient&apos;s injuries and identify what needs treatment.</OOC></Item>
         <Item><OOC>Use the appropriate medical items shown by the interface. You must retrieve the required items using <Bold>/fl</Bold>.</OOC></Item>
-        <Item>
-        </Item>
         <Item><OOC>Keep checking the patient&apos;s condition and vitals while treating them.</OOC></Item>
         <Item><OOC>Some injuries may require further assessment through an <Bold>X-ray</Bold> or <Bold>surgery</Bold>. If either is required, make sure to transport the patient to Pillbox Hospital or Paleto Hospital after securing all other wounds, leaving only the specific injury requiring further treatment untreated.</OOC></Item>
         <Item><OOC>Only after the treatment is done and all the patient wounds are treated, use the command <Bold>/stabilize</Bold> <Bold>THIS NEEDS TO BE CONFIRMED BY LFM BEFORE GOING LIVE.</Bold></OOC></Item>
@@ -140,20 +138,14 @@ export function Phase2Notes() {
       <BulletList>
         <Item><OOC>Inform the patient that hospital staff will come and pick them up.</OOC></Item>
         <Item><OOC>Use the <Bold>Admit to Hospital</Bold> button.</OOC></Item>
-        <Item>
-        </Item>
       </BulletList>
       <div className="mt-1">
         <OOC><Bold>Go to the ambulance and retrieve a stretcher (or from the lockers). Stretchers can be found under <Bold>/fl &gt; Equipments</Bold>.</Bold> <Bold>If the patient is far from a hospital:</Bold></OOC>
       </div>
       <BulletList>
         <Item><OOC>Open your inventory using <Bold>TAB</Bold> and use the stretcher item.</OOC></Item>
-        <Item>
-        </Item>
         <Item><OOC>Move the stretcher over to the patient.</OOC></Item>
         <Item><OOC>White the stretcher is in use, alt menu on the patient and use the <Bold>Put onto the stretcher button</Bold>.</OOC></Item>
-        <Item>
-        </Item>
       </BulletList>
       <div className="mt-1">
         <OOC><Bold>When working with two medical units:</Bold></OOC>
