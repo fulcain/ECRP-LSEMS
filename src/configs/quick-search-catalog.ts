@@ -15,6 +15,20 @@ export type QuickSearchDestination = {
   privileged?: boolean;
 };
 
+/** Turn a division's document list into quick-search destinations. */
+const divisionDocuments = (
+  documents: readonly { value: string; label: string }[],
+  route: string,
+  group: string,
+  param: "format" | "tab",
+): QuickSearchDestination[] =>
+  documents.map((document) => ({
+    label: document.label,
+    href: `${route}?${param}=${document.value}`,
+    route,
+    group,
+  }));
+
 export const QUICK_SEARCH_CATALOG: readonly QuickSearchDestination[] = [
   ...divisionDocuments(
     FTD_PAPERWORK_GROUPS.flatMap((group) => group.documents),
