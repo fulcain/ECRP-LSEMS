@@ -25,10 +25,9 @@
 
 [*][color=#800000][b]Useful Links[/b][/color]
 [list][*][url=https://gov.eclipse-rp.net/viewtopic.php?f=597&t=9497]Staff Roster[/url]
-[*][url=/resources/user-groups]User Groups[/url]
+[*][url=https://gov.eclipse-rp.net/ucp.php?i=ucp_groups&mode=manage]Groups[/url]
 [*][url=https://gov.eclipse-rp.net/viewforum.php?f=605]Personnel Files[/url]
 [*][url=https://gov.eclipse-rp.net/viewtopic.php?t=74487]Promotion Checklist (Supervisor Handbook Section 5[/url]
-[/list]
 [/list]
 [spoiler=Paperwork Passed]
 [code]
@@ -76,8 +75,8 @@ RANK
 [/code][/spoiler]
 [spoiler=Hippocratic Oath]
 Before handing the EMR their EMT badge, have them swear the Hippocratic Oath found below.
-[spoiler][i][center][img]https://i.ibb.co/21ZM4LYs/GRe-HLv-T.png[/img]
-[b][size=115]I, FName LName, swear to fulfill, to the best of my ability and judgment, this covenant:[/size][/b][/center]
+[spoiler][center][img]https://i.ibb.co/21ZM4LYs/GRe-HLv-T.png[/img]
+[i][b][size=115]I, FName LName, swear to fulfill, to the best of my ability and judgment, this covenant:[/size][/b][/i][/center]
 
 [size=105]
 I will respect the hard-won scientific gains of those who walked the steps I walk now, and gladly share such knowledge as is mine with those who are to follow.
@@ -98,7 +97,7 @@ I will remember that I remain a member of society, with special obligations to a
 
 If I do not violate this oath, may I enjoy life, respected while I live and remembered with affection thereafter.
 
-If I do not violate this oath, may I long experience the joy of healing those who seek my help.[/size][/i]
+If I do not violate this oath, may I long experience the joy of healing those who seek my help.[/size]
 
 
 [center][img]https://i.ibb.co/QjDCvmBp/7a-QSs-Ns.png[/img][/center][/spoiler]
@@ -158,7 +157,7 @@ SIGNATURE
 RANK
 [/divbox]
 [img]https://i.ibb.co/d0W3RK4j/r-LIJt-NZ.png[/img]
-[/code][/spoiler]
+[/code][/spoiler][/list][/divbox][/spoiler]
 
 [spoiler=Reinstatee Ride-Along]
 [code]
@@ -198,7 +197,5 @@ RANK
 [/divbox]
 [lsemsfooter][/lsemsfooter]
 [/code]
-[/spoiler]
-[/divbox]
 [/spoiler]
 [lsemsfooter][/lsemsfooter]

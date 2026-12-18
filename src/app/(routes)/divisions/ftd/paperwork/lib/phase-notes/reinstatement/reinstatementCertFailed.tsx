@@ -3,16 +3,15 @@ import {
   Bold,
   BulletList,
   Category,
-  EyebrowLabel,
   Item,
   OOC,
   ParagraphList,
   ParaItem,
   Spoiler,
+  SubHeading,
   BbLink,
   WarningCallout,
 } from "@/app/(routes)/divisions/ftd/paperwork/lib/phase-notes/primitives";
-import { Clock } from "lucide-react";
 /**
  * The ReinstatementCertFailed guide, built from `docs/ftp/reinstatement/reinstatement-certification.txt`.
  *
@@ -23,49 +22,47 @@ import { Clock } from "lucide-react";
 export function ReinstatementCertFailedNotes() {
   return (
     <div className="space-y-2.5">
-      <div className="rounded-md border border-border/60 bg-muted/30 px-4 py-2.5">
-        <EyebrowLabel icon={Clock}>
-          Certification - Requirement: Junior Paramedic+, 1:30h minimum / 3h maximum
-        </EyebrowLabel>
-      </div>
-      <WarningCallout>
-        <Bold>THE REINSTATEE SHOULD HANDLE EVERYTHING</Bold>
-      </WarningCallout>
-      <ParagraphList>
-        <ParaItem><Bold>Beginning</Bold></ParaItem>
-      </ParagraphList>
-      <BulletList>
-        <Item>Make sure the reinstatee knows how to handle and transport a 10-15 if they have not handled one during the reinstatement program. If necessary, create a mock-up scenario.</Item>
-        <Item>Inform the reinstatee&apos; that during this certification they are on their own.</Item>
-        <Item>Ensure the reinstatee creates the unit for the certification. (D-6Z, C-2Z, B-2Z, A-1Z etc...)</Item>
-      </BulletList>
-      <Category title="During examination" ordered>
-        <Item>Pay attention to their communication, locking their ambulance, radio calls, scene management, and treatment.</Item>
-        <Item>Ensure the reinstatee&apos; attends a department radio call and is able to communicate and efficiently deal with the hectic situation it can become.</Item>
-      </Category>
-      <Category title="Ending certification" ordered>
-        <Item>Give the reinstatee&apos; their certification result and the feedback you gathered whilst supervising them.</Item>
-        <Item>Make sure they have a medical license, and offer them a Pager (optional to take it) <OOC>Don&apos;t forget the discord role!</OOC></Item>
-        <Item>Inform the reinstatee&apos; regarding duty reports being optional but are encouraged to fill one out.</Item>
-        <Item>Infrom the reinstatee&apos; regarding the divisions we have and that they&apos;re eligible to join, and encourage them to join a few.</Item>
-        <Item>Complete certification paperwork alongside handing the reinstatee&apos; their new rank and callsign (let them pick) within LSEMS. (The rank is predetermined and is stated in the top post)</Item>
-        <Item>Post the EMR/REINSTATEE Promotion Checklist on their personnel profile</Item>
-      </Category>
-      <Category title="Useful Links" ordered>
-        <Item><BbLink href="https://gov.eclipse-rp.net/viewtopic.php?f=597&t=9497">Staff Roster</BbLink></Item>
-        <Item><BbLink href="/resources/user-groups">User Groups</BbLink></Item>
-        <Item><BbLink href="https://gov.eclipse-rp.net/viewforum.php?f=605">Personnel Files</BbLink></Item>
-        <Item><BbLink href="https://gov.eclipse-rp.net/viewtopic.php?t=74487">Promotion Checklist (Supervisor Handbook Section 5</BbLink></Item>
-      </Category>
-      <Spoiler title="EMT E-mails">
+      <Spoiler title="REINSTATEMENT - Certification">
+        <SubHeading>Certification - Requirement: Junior Paramedic+, 1:30h minimum / 3h maximum</SubHeading>
+        <WarningCallout>
+          <Bold>THE REINSTATEE SHOULD HANDLE EVERYTHING</Bold>
+        </WarningCallout>
         <ParagraphList>
-          <ParaItem><BbLink href="https://pastebin.com/raw/EjBDfT9X">Here you&apos;ll find a list for each EMT e-mail.</BbLink> Use the correct one!</ParaItem>
+          <ParaItem><Bold>Beginning</Bold></ParaItem>
         </ParagraphList>
-      </Spoiler>
-      <Spoiler title="Diploma Passed">
-        <ParagraphList>
-          <ParaItem><BbLink href="https://gov.eclipse-rp.net/viewtopic.php?p=445130#p445130">Formats found here - Promotion Posts</BbLink></ParaItem>
-        </ParagraphList>
+        <BulletList>
+          <Item>Make sure the reinstatee knows how to handle and transport a 10-15 if they have not handled one during the reinstatement program. If necessary, create a mock-up scenario.</Item>
+          <Item>Inform the reinstatee&apos; that during this certification they are on their own.</Item>
+          <Item>Ensure the reinstatee creates the unit for the certification. (D-6Z, C-2Z, B-2Z, A-1Z etc...)</Item>
+        </BulletList>
+        <Category title="During examination" ordered>
+          <Item>Pay attention to their communication, locking their ambulance, radio calls, scene management, and treatment.</Item>
+          <Item>Ensure the reinstatee&apos; attends a department radio call and is able to communicate and efficiently deal with the hectic situation it can become.</Item>
+        </Category>
+        <Category title="Ending certification" ordered>
+          <Item>Give the reinstatee&apos; their certification result and the feedback you gathered whilst supervising them.</Item>
+          <Item>Make sure they have a medical license, and offer them a Pager (optional to take it) <OOC>Don&apos;t forget the discord role!</OOC></Item>
+          <Item>Inform the reinstatee&apos; regarding duty reports being optional but are encouraged to fill one out.</Item>
+          <Item>Infrom the reinstatee&apos; regarding the divisions we have and that they&apos;re eligible to join, and encourage them to join a few.</Item>
+          <Item>Complete certification paperwork alongside handing the reinstatee&apos; their new rank and callsign (let them pick) within LSEMS. (The rank is predetermined and is stated in the top post)</Item>
+          <Item>Post the EMR/REINSTATEE Promotion Checklist on their personnel profile</Item>
+        </Category>
+        <Category title="Useful Links" ordered>
+          <Item><BbLink href="https://gov.eclipse-rp.net/viewtopic.php?f=597&t=9497">Staff Roster</BbLink></Item>
+          <Item><BbLink href="https://gov.eclipse-rp.net/ucp.php?i=ucp_groups&mode=manage">Groups</BbLink></Item>
+          <Item><BbLink href="https://gov.eclipse-rp.net/viewforum.php?f=605">Personnel Files</BbLink></Item>
+          <Item><BbLink href="https://gov.eclipse-rp.net/viewtopic.php?t=74487">Promotion Checklist (Supervisor Handbook Section 5</BbLink></Item>
+        </Category>
+        <Spoiler title="EMT E-mails">
+          <ParagraphList>
+            <ParaItem><BbLink href="https://pastebin.com/raw/EjBDfT9X">Here you&apos;ll find a list for each EMT e-mail.</BbLink> Use the correct one!</ParaItem>
+          </ParagraphList>
+        </Spoiler>
+        <Spoiler title="Diploma Passed">
+          <ParagraphList>
+            <ParaItem><BbLink href="https://gov.eclipse-rp.net/viewtopic.php?p=445130#p445130">Formats found here - Promotion Posts</BbLink></ParaItem>
+          </ParagraphList>
+        </Spoiler>
       </Spoiler>
     </div>
   );
