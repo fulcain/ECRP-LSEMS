@@ -67,102 +67,119 @@ To get an injured player out of the ambulance while you are on foot, use [c]/out
 Explain to the EMR that if there is no AMU around and they want to do more advanced treatment with the help of the doctors we have, they are more than welcome to do so.
 
 
-[ooc][b]Patient Assessment[/b]
+[ooc][b]Patient Assessment and Treatment[/b]
+
+[b]Objective:[/b] Teach the trainee how to assess an injured patient, identify injuries, use the medical treatment interface, administer appropriate treatment, and transport patients when necessary.
+
+[b]1. Patient Assessment[/b]
+
+Explain to the trainee that patients can be injured through scripted injuries (being downed) or by losing HP.
+
+Have the trainee approach the injured player and:
+
 [list]
-[*] A player may be injured either through scripted injuries (being downed) or by losing HP.
-[*] Approach the injured player and use the ALT menu on them.
-[*] Scroll down and select the [b]Treat[/b] option.
+[*] Open the ALT menu on the patient.
+[*] Scroll down and select [b]Treat[/b].
+[*] Wait for the treatment interface to open.
 [/list]
 
-[b]Checking the Patient's Condition[/b]
-Once the treatment interface opens, you will see three main sections:
+[b]2. Understanding the Treatment Interface[/b]
 
-[list=1][b]Left Side - Vitals and Conditions[/b]
+Show the trainee the three main sections of the treatment interface.
+
+[b]Left Side - Vitals and Conditions[/b]
+
 [list]
 [*] Displays the patient's vitals and current condition.
-[*] If the patient has poor vitals, you can use IV saline to replace blood loss and help restore their vitals.
+[*] Explain how to identify poor vitals.
+[*] Explain that IV Saline can be used to help replace lost fluids and support the patient's vitals.
 [/list]
-[spoiler=Image of the left side]
-[img][/img]
-[/spoiler]
 
-[*][b]Middle - Body and Injuries[/b]
+[b]Middle - Body and Injuries[/b]
+
 [list]
-[*] Displays the patient's body and their injuries.
-[*] Select the body part you want to examine, then press [b]Examine[/b].
-[*] The interface will show the injuries and what needs to be treated.
+[*] Displays the patient's body and injuries.
+[*] Have the trainee select different body parts.
+[*] Explain how to examine a selected body part using the [b]Examine[/b] button on the right side.
+[*] Show how the interface identifies injuries and indicates what needs treatment.
 [/list]
-[spoiler=Image of the middle]
-[img][/img]
-[/spoiler]
 
-[*][b]Right Side - Injury Information and Treatment[/b]
+[b]Right Side - Injury Information and Treatment[/b]
+
 [list]
-[*] Displays the identified problem or injury.
-[*] Shows which medical item is required to treat that injury.
-[/list][/list]
-[spoiler=Image of the right side]
-[img][/img]
-[/spoiler]
+[*] Displays the identified injury or condition.
+[*] Shows which medical item is required to treat the injury.
+[*] Explain how to identify the required medical supplies.
+[/list]
 
-[b][color=red]Important: CPR and Bleeding[/color][/b]
-If the patient has multiple injuries and their bleeding timer (displayed in the top-left corner) is getting low, make sure to perform CPR on the patient.
-[spoiler=Image of the bleeding timer]
-[img][/img]
-[/spoiler]
+[b]3. CPR and Bleeding[/b]
 
-[b]Completing Treatment[/b]
+Explain the importance of monitoring the patient's bleeding timer, displayed in the top-left corner.
+
+[list]
+[*] Show the trainee where to find the bleeding timer.
+[*] Explain that patients with multiple injuries may have a limited amount of time before their condition worsens.
+[*] If the bleeding timer is getting low, make sure to perform CPR when necessary.
+[/list]
+
+[b]4. Performing Treatment[/b]
+
+Have the trainee perform a complete patient assessment and treat the injuries.
+
 [list]
 [*] Examine the patient's injuries and identify what needs treatment.
-[*] Use the appropriate medical items shown by the interface. You must retrieve the required items using [b]/fl[/b].
-[*][spoiler=Image of the /fl]
-[img][/img]
-[/spoiler]
-[*] Keep checking the patient's condition and vitals while treating them.
-[*] Some injuries may require further assessment through an [b]X-ray[/b] or [b]surgery[/b]. If either is required, make sure to transport the patient to Pillbox Hospital or Paleto Hospital after securing all other wounds, leaving only the specific injury requiring further treatment untreated.
-[*]Only after the treatment is done and all the patient wounds are treated, use the command [b]/stabilize[/b] [b]THIS NEEDS TO BE CONFIRMED BY LFM BEFORE GOING LIVE.[/b]
+[*] Identify the required medical supplies through the treatment interface.
+[*] Explain that medical supplies are automatically retrieved from the Medical Bag when treating a patient.
+[*] Have the trainee treat the identified injuries using the appropriate medical supplies.
+[*] Keep checking the patient's condition and vitals throughout treatment.
+[*] Explain that some injuries may require an X-ray or further surgical treatment at a hospital.
 [/list]
 
-[b]Hospital Transportation[/b]
-After completing treatment, if the patient is near a hospital, you can send them directly to the hospital.
+[b]5. Hospital Transportation[/b]
 
-[b]If the patient is near a hospital:[/b]
+Explain when a patient needs to be transported to a hospital and demonstrate both available transportation methods.
+
+[b]Patient Near a Hospital[/b]
+
 [list]
-[*] Inform the patient that hospital staff will come and pick them up.
-[*] Use the [b]Admit to Hospital[/b] button.
-[*][spoiler=Image of Admit to Hospital button]
-[img][/img]
-[/spoiler]
+[*] Explain that the patient can be admitted directly if they are near a hospital.
+[*] Show the trainee the [b]Admit to Hospital[/b] button at the bottom of the treatment interface.
+[*] Explain that hospital staff will come and pick up the patient.
 [/list]
 
-[b]Go to the ambulance and retrieve a stretcher (or from the lockers). Stretchers can be found under [b]/fl > Equipments[/b].[/b]
+[b]Patient Far from a Hospital[/b]
 
-[b]If the patient is far from a hospital:[/b]
+Have the trainee retrieve and deploy a stretcher.
+
 [list]
-[*] Open your inventory using [b]TAB[/b] and use the stretcher item.
-[*][spoiler=Image of Admit to Use stretcher button]
-[img][/img]
-[/spoiler]
-[*] Move the stretcher over to the patient.
-[*] White the stretcher is in use, alt menu on the patient and use the [b]Put onto the stretcher button[/b].
-[*][spoiler=Image of Put onto the stretcher button]
-[img][/img]
-[/spoiler]
+[*] Explain that stretchers can be found under [b]/fl > Equipment[/b].
+[*] Open the inventory using [b]TAB[/b].
+[*] Right-click the stretcher item and select [b]Deploy[/b].
+[*] Move the stretcher next to the patient.
+[*] Open the ALT menu on the patient and select [b]Put onto the stretcher[/b].
+[*] Explain how to load the patient into the ambulance and transport them to the hospital.
 [/list]
 
-[b]When working with two medical units:[/b]
+[b]Working with Two Medical Units[/b]
+
 [list]
-[*] The medic who is not treating the patient can retrieve the stretcher.
-[*] Use the put-down option to place the stretcher near the patient.
-[*] The other medic can then get the patient onto the stretcher.
+[*] Explain that the medic who is not treating the patient can retrieve the stretcher.
+[*] Have them place the stretcher near the patient using the put-down option.
+[*] The treating medic can then place the patient onto the stretcher.
 [/list]
 
-[b]Loading and Transporting the Patient[/b]
+[b]6. Further Treatment: X-rays and Surgery[/b]
+
+Explain that some injuries cannot be fully treated in the field and require further hospital assessment.
+
 [list]
-[*] Once the patient is on the stretcher, RP placing them into the back of the ambulance.
-[*] Enter the ambulance.
-[*] Transport the patient to the hospital.
+[*] Explain that patients requiring an X-ray or surgery should be transported to [b]Pillbox Hospital or Paleto Hospital[/b].
+[*] Before transportation, make sure all other treatable injuries have been addressed.
+[*] Leave only the injury requiring further examination or surgery untreated.
+[*] Explain that surgical procedures take place in the surgical room at [b]Pillbox Hospital, Ward A[/b], or the [b]treatment room at Paleto Hospital[/b].
 [/list]
+
+[b]Important:[/b] The [b]/stabilize[/b] command should only be used after all required treatment has been completed and all treatable wounds have been addressed.
 [/ooc]
 
 [color=#800000][b]Methadone[/b][/color][list]

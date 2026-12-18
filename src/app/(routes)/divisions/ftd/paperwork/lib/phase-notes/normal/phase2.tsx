@@ -93,76 +93,96 @@ export function Phase2Notes() {
         <ParaItem><OOC><Bold>Injured Player Commands</Bold> To drag an injured player after they have been treated and are on a stretcher, or if you simply want to help them walk, use <Command>/drag</Command>. To place an injured player in the ambulance while you are inside it yourself, use <Command>/invehicle</Command>. To get an injured player out of the ambulance while you are on foot, use <Command>/outambulance</Command>. Additionally, to get someone out of a regular vehicle, use <Command>/dragout</Command>.</OOC> <Bold>Advanced Treatment</Bold> Explain to the EMR that if there is no AMU around and they want to do more advanced treatment with the help of the doctors we have, they are more than welcome to do so.</ParaItem>
       </ParagraphList>
       <div className="mt-1">
-        <OOC><Bold>Patient Assessment</Bold></OOC>
+        <OOC><Bold>Patient Assessment and Treatment</Bold> <Bold>Objective:</Bold> Teach the trainee how to assess an injured patient, identify injuries, use the medical treatment interface, administer appropriate treatment, and transport patients when necessary. <Bold>1. Patient Assessment</Bold> Explain to the trainee that patients can be injured through scripted injuries (being downed) or by losing HP. Have the trainee approach the injured player and:</OOC>
       </div>
       <BulletList>
-        <Item><OOC>A player may be injured either through scripted injuries (being downed) or by losing HP.</OOC></Item>
-        <Item><OOC>Approach the injured player and use the ALT menu on them.</OOC></Item>
-        <Item><OOC>Scroll down and select the <Bold>Treat</Bold> option.</OOC></Item>
+        <Item><OOC>Open the ALT menu on the patient.</OOC></Item>
+        <Item><OOC>Scroll down and select <Bold>Treat</Bold>.</OOC></Item>
+        <Item><OOC>Wait for the treatment interface to open.</OOC></Item>
       </BulletList>
       <div className="mt-1">
-        <OOC><Bold>Checking the Patient&apos;s Condition</Bold> Once the treatment interface opens, you will see three main sections:</OOC>
-      </div>
-      <div className="mt-1">
-        <OOC><Bold>Left Side - Vitals and Conditions</Bold></OOC>
+        <OOC><Bold>2. Understanding the Treatment Interface</Bold> Show the trainee the three main sections of the treatment interface. <Bold>Left Side - Vitals and Conditions</Bold></OOC>
       </div>
       <BulletList>
         <Item><OOC>Displays the patient&apos;s vitals and current condition.</OOC></Item>
-        <Item><OOC>If the patient has poor vitals, you can use IV saline to replace blood loss and help restore their vitals.</OOC></Item>
+        <Item><OOC>Explain how to identify poor vitals.</OOC></Item>
+        <Item><OOC>Explain that IV Saline can be used to help replace lost fluids and support the patient&apos;s vitals.</OOC></Item>
       </BulletList>
-      <Category title="Middle - Body and Injuries" ordered>
-        <Item><OOC>Displays the patient&apos;s body and their injuries.</OOC></Item>
-        <Item><OOC>Select the body part you want to examine, then press <Bold>Examine</Bold>.</OOC></Item>
-        <Item><OOC>The interface will show the injuries and what needs to be treated.</OOC></Item>
-      </Category>
-      <Category title="Right Side - Injury Information and Treatment" ordered>
-        <Item><OOC>Displays the identified problem or injury.</OOC></Item>
-        <Item><OOC>Shows which medical item is required to treat that injury.</OOC></Item>
-      </Category>
       <div className="mt-1">
-        <OOC><Bold>Important: CPR and Bleeding</Bold> If the patient has multiple injuries and their bleeding timer (displayed in the top-left corner) is getting low, make sure to perform CPR on the patient.</OOC>
+        <OOC><Bold>Middle - Body and Injuries</Bold></OOC>
       </div>
+      <BulletList>
+        <Item><OOC>Displays the patient&apos;s body and injuries.</OOC></Item>
+        <Item><OOC>Have the trainee select different body parts.</OOC></Item>
+        <Item><OOC>Explain how to examine a selected body part using the <Bold>Examine</Bold> button on the right side.</OOC></Item>
+        <Item><OOC>Show how the interface identifies injuries and indicates what needs treatment.</OOC></Item>
+      </BulletList>
       <div className="mt-1">
-        <OOC><Bold>Completing Treatment</Bold></OOC>
+        <OOC><Bold>Right Side - Injury Information and Treatment</Bold></OOC>
+      </div>
+      <BulletList>
+        <Item><OOC>Displays the identified injury or condition.</OOC></Item>
+        <Item><OOC>Shows which medical item is required to treat the injury.</OOC></Item>
+        <Item><OOC>Explain how to identify the required medical supplies.</OOC></Item>
+      </BulletList>
+      <div className="mt-1">
+        <OOC><Bold>3. CPR and Bleeding</Bold> Explain the importance of monitoring the patient&apos;s bleeding timer, displayed in the top-left corner.</OOC>
+      </div>
+      <BulletList>
+        <Item><OOC>Show the trainee where to find the bleeding timer.</OOC></Item>
+        <Item><OOC>Explain that patients with multiple injuries may have a limited amount of time before their condition worsens.</OOC></Item>
+        <Item><OOC>If the bleeding timer is getting low, make sure to perform CPR when necessary.</OOC></Item>
+      </BulletList>
+      <div className="mt-1">
+        <OOC><Bold>4. Performing Treatment</Bold> Have the trainee perform a complete patient assessment and treat the injuries.</OOC>
       </div>
       <BulletList>
         <Item><OOC>Examine the patient&apos;s injuries and identify what needs treatment.</OOC></Item>
-        <Item><OOC>Use the appropriate medical items shown by the interface. You must retrieve the required items using <Bold>/fl</Bold>.</OOC></Item>
-        <Item><OOC>Keep checking the patient&apos;s condition and vitals while treating them.</OOC></Item>
-        <Item><OOC>Some injuries may require further assessment through an <Bold>X-ray</Bold> or <Bold>surgery</Bold>. If either is required, make sure to transport the patient to Pillbox Hospital or Paleto Hospital after securing all other wounds, leaving only the specific injury requiring further treatment untreated.</OOC></Item>
-        <Item><OOC>Only after the treatment is done and all the patient wounds are treated, use the command <Bold>/stabilize</Bold> <Bold>THIS NEEDS TO BE CONFIRMED BY LFM BEFORE GOING LIVE.</Bold></OOC></Item>
+        <Item><OOC>Identify the required medical supplies through the treatment interface.</OOC></Item>
+        <Item><OOC>Explain that medical supplies are automatically retrieved from the Medical Bag when treating a patient.</OOC></Item>
+        <Item><OOC>Have the trainee treat the identified injuries using the appropriate medical supplies.</OOC></Item>
+        <Item><OOC>Keep checking the patient&apos;s condition and vitals throughout treatment.</OOC></Item>
+        <Item><OOC>Explain that some injuries may require an X-ray or further surgical treatment at a hospital.</OOC></Item>
       </BulletList>
       <div className="mt-1">
-        <OOC><Bold>Hospital Transportation</Bold> After completing treatment, if the patient is near a hospital, you can send them directly to the hospital. <Bold>If the patient is near a hospital:</Bold></OOC>
+        <OOC><Bold>5. Hospital Transportation</Bold> Explain when a patient needs to be transported to a hospital and demonstrate both available transportation methods. <Bold>Patient Near a Hospital</Bold></OOC>
       </div>
       <BulletList>
-        <Item><OOC>Inform the patient that hospital staff will come and pick them up.</OOC></Item>
-        <Item><OOC>Use the <Bold>Admit to Hospital</Bold> button.</OOC></Item>
+        <Item><OOC>Explain that the patient can be admitted directly if they are near a hospital.</OOC></Item>
+        <Item><OOC>Show the trainee the <Bold>Admit to Hospital</Bold> button at the bottom of the treatment interface.</OOC></Item>
+        <Item><OOC>Explain that hospital staff will come and pick up the patient.</OOC></Item>
       </BulletList>
       <div className="mt-1">
-        <OOC><Bold>Go to the ambulance and retrieve a stretcher (or from the lockers). Stretchers can be found under <Bold>/fl &gt; Equipments</Bold>.</Bold> <Bold>If the patient is far from a hospital:</Bold></OOC>
+        <OOC><Bold>Patient Far from a Hospital</Bold> Have the trainee retrieve and deploy a stretcher.</OOC>
       </div>
       <BulletList>
-        <Item><OOC>Open your inventory using <Bold>TAB</Bold> and use the stretcher item.</OOC></Item>
-        <Item><OOC>Move the stretcher over to the patient.</OOC></Item>
-        <Item><OOC>White the stretcher is in use, alt menu on the patient and use the <Bold>Put onto the stretcher button</Bold>.</OOC></Item>
+        <Item><OOC>Explain that stretchers can be found under <Bold>/fl &gt; Equipment</Bold>.</OOC></Item>
+        <Item><OOC>Open the inventory using <Bold>TAB</Bold>.</OOC></Item>
+        <Item><OOC>Right-click the stretcher item and select <Bold>Deploy</Bold>.</OOC></Item>
+        <Item><OOC>Move the stretcher next to the patient.</OOC></Item>
+        <Item><OOC>Open the ALT menu on the patient and select <Bold>Put onto the stretcher</Bold>.</OOC></Item>
+        <Item><OOC>Explain how to load the patient into the ambulance and transport them to the hospital.</OOC></Item>
       </BulletList>
       <div className="mt-1">
-        <OOC><Bold>When working with two medical units:</Bold></OOC>
+        <OOC><Bold>Working with Two Medical Units</Bold></OOC>
       </div>
       <BulletList>
-        <Item><OOC>The medic who is not treating the patient can retrieve the stretcher.</OOC></Item>
-        <Item><OOC>Use the put-down option to place the stretcher near the patient.</OOC></Item>
-        <Item><OOC>The other medic can then get the patient onto the stretcher.</OOC></Item>
+        <Item><OOC>Explain that the medic who is not treating the patient can retrieve the stretcher.</OOC></Item>
+        <Item><OOC>Have them place the stretcher near the patient using the put-down option.</OOC></Item>
+        <Item><OOC>The treating medic can then place the patient onto the stretcher.</OOC></Item>
       </BulletList>
       <div className="mt-1">
-        <OOC><Bold>Loading and Transporting the Patient</Bold></OOC>
+        <OOC><Bold>6. Further Treatment: X-rays and Surgery</Bold> Explain that some injuries cannot be fully treated in the field and require further hospital assessment.</OOC>
       </div>
       <BulletList>
-        <Item><OOC>Once the patient is on the stretcher, RP placing them into the back of the ambulance.</OOC></Item>
-        <Item><OOC>Enter the ambulance.</OOC></Item>
-        <Item><OOC>Transport the patient to the hospital.</OOC></Item>
+        <Item><OOC>Explain that patients requiring an X-ray or surgery should be transported to <Bold>Pillbox Hospital or Paleto Hospital</Bold>.</OOC></Item>
+        <Item><OOC>Before transportation, make sure all other treatable injuries have been addressed.</OOC></Item>
+        <Item><OOC>Leave only the injury requiring further examination or surgery untreated.</OOC></Item>
+        <Item><OOC>Explain that surgical procedures take place in the surgical room at <Bold>Pillbox Hospital, Ward A</Bold>, or the <Bold>treatment room at Paleto Hospital</Bold>.</OOC></Item>
       </BulletList>
+      <div className="mt-1">
+        <OOC><Bold>Important:</Bold> The <Bold>/stabilize</Bold> command should only be used after all required treatment has been completed and all treatable wounds have been addressed.</OOC>
+      </div>
       <ParagraphList>
         <ParaItem><Bold>Methadone</Bold></ParaItem>
       </ParagraphList>
