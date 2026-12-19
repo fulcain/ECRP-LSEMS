@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import { NAME_SPELLINGS, NAME_TOKEN } from "@/app/constants/profile-placeholders";
 import { copyBBCode } from "@/app/helpers/copyBBCode";
 import { copyBBCodeAndOpen } from "@/app/helpers/copyBBCodeAndOpenSite";
@@ -143,7 +144,13 @@ export async function handleContractAction(
   // synchronously within the click handler's call chain - once anything is
   // awaited first, the pop-up gets blocked.
   if (action.url) {
-    window.open(action.url, "_blank");
+    const opened = window.open(action.url, "_blank");
+    if (!opened) {
+      toast.error(
+        "Pop-up blocked - allow pop-ups for this site, then try again.",
+      );
+      return;
+    }
   }
 
   if (action.copyText) {
