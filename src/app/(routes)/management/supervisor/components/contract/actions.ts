@@ -1,4 +1,3 @@
-import { toast } from "react-toastify";
 import { NAME_SPELLINGS, NAME_TOKEN } from "@/app/constants/profile-placeholders";
 import { copyBBCode } from "@/app/helpers/copyBBCode";
 import { copyBBCodeAndOpen } from "@/app/helpers/copyBBCodeAndOpenSite";
@@ -117,11 +116,9 @@ function interpolatePlaceholders(
  * before the BBCode is copied: the applicant's name from the Applicant Info
  * card, the metadata fields, and the supervisor's own Staff Page details.
  *
- * The copy-and-open path is awaited so the tab opens before the clipboard
- * write settles. The destination tab is opened synchronously at the top of
- * this function, before any await - once the click handler suspends, the
- * browser treats a later window.open as not a direct user gesture and blocks
- * the pop-up.
+ * The copy-and-open path is awaited so the clipboard write settles after the
+ * tab has already been opened by the caller (WorkflowStepsList opens it
+ * synchronously in the click handler so the browser doesn't block the pop-up).
  */
 export async function handleContractAction(
   action: ExternalLink,
@@ -138,20 +135,6 @@ export async function handleContractAction(
     badgeNumber: metadata?.badgeNumber ?? null,
     personnelFileNumber: metadata?.personnelFileNumber ?? null,
   };
-
-  // Open the destination tab first, synchronously, before any await. The
-  // browser only treats window.open as a direct user gesture when it runs
-  // synchronously within the click handler's call chain - once anything is
-  // awaited first, the pop-up gets blocked.
-  if (action.url) {
-    const opened = window.open(action.url, "_blank");
-    if (!opened) {
-      toast.error(
-        "Pop-up blocked - allow pop-ups for this site, then try again.",
-      );
-      return;
-    }
-  }
 
   if (action.copyText) {
     const interpolated = interpolatePlaceholders(

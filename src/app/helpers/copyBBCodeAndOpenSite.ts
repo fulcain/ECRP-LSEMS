@@ -19,9 +19,9 @@ type CopyBBCodeAndOpenType = {
 /**
  * Hand the post to the extension and copy it to the clipboard.
  *
- * The destination tab is opened by the caller (`handleContractAction`)
- * synchronously in the click handler so the browser doesn't block the pop-up.
- * This function only does the handoff and the clipboard write.
+ * The destination tab is opened by the caller synchronously in the click
+ * handler (WorkflowStepsList) so the browser doesn't block the pop-up. This
+ * function only does the handoff and the clipboard write.
  */
 export const copyBBCodeAndOpen = async ({
   bbCodeText,

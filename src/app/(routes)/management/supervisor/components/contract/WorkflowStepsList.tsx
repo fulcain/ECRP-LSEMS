@@ -11,6 +11,7 @@ import {
   Square,
 } from "lucide-react";
 import Link from "next/link";
+import { toast } from "react-toastify";
 import { useMedic } from "@/app/context/MedicContext";
 import { handleContractAction, internalHrefFor } from "./actions";
 import type {
@@ -277,9 +278,26 @@ function StepRow({
                     key={idx}
                     type="button"
                     disabled={disabled}
-                    onClick={async () => {
+                    onClick={() => {
                       if (disabled) return;
-                      await handleContractAction(resolvedAction, passedName, metadata, {
+                      // Open the destination tab synchronously while the click
+                      // gesture is active. Browsers block window.open once the
+                      // click handler suspends (any await), so this must happen
+                      // before any async work. handleContractAction no longer
+                      // opens the tab itself.
+                      if (resolvedAction.url) {
+                        const opened = window.open(
+                          resolvedAction.url,
+                          "_blank",
+                        );
+                        if (!opened) {
+                          toast.error(
+                            "Pop-up blocked - allow pop-ups for this site, then try again.",
+                          );
+                          return;
+                        }
+                      }
+                      handleContractAction(resolvedAction, passedName, metadata, {
                         name: medicCredentials.name,
                         rank: medicCredentials.rank,
                         signature: medicCredentials.signature,
