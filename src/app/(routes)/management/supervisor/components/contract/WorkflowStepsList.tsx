@@ -11,7 +11,6 @@ import {
   Square,
 } from "lucide-react";
 import Link from "next/link";
-import { toast } from "react-toastify";
 import { useMedic } from "@/app/context/MedicContext";
 import { handleContractAction, internalHrefFor } from "./actions";
 import type {
@@ -273,6 +272,51 @@ function StepRow({
                   ...requiredMissing.map((key) => METADATA_LABELS[key]),
                 ];
                 const disabled = missingLabels.length > 0;
+                const className = `inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs transition-colors ${
+                  disabled
+                    ? "cursor-not-allowed border-border bg-background text-muted-foreground"
+                    : "border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground"
+                }`;
+                const title = disabled
+                  ? `${missingLabels.join(", ")} required to enable`
+                  : resolvedAction.description;
+                const content = (
+                  <>
+                    {resolvedAction.copyText ? (
+                      <Copy className="h-3 w-3" />
+                    ) : (
+                      <ExternalLink className="h-3 w-3" />
+                    )}
+                    {resolvedAction.label}
+                  </>
+                );
+                const runAction = () =>
+                  handleContractAction(resolvedAction, passedName, metadata, {
+                    name: medicCredentials.name,
+                    rank: medicCredentials.rank,
+                    signature: medicCredentials.signature,
+                  });
+                // Anything that opens a page is a real link: the browser opens
+                // it natively, so pop-up blockers never get involved (a
+                // window.open from a button can be blocked). The click handler
+                // only copies the post and hands it to the extension.
+                if (resolvedAction.url && !disabled) {
+                  return (
+                    <a
+                      key={idx}
+                      href={resolvedAction.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => {
+                        void runAction();
+                      }}
+                      className={className}
+                      title={title}
+                    >
+                      {content}
+                    </a>
+                  );
+                }
                 return (
                   <button
                     key={idx}
@@ -280,46 +324,12 @@ function StepRow({
                     disabled={disabled}
                     onClick={() => {
                       if (disabled) return;
-                      // Open the destination tab synchronously while the click
-                      // gesture is active. Browsers block window.open once the
-                      // click handler suspends (any await), so this must happen
-                      // before any async work. handleContractAction no longer
-                      // opens the tab itself.
-                      if (resolvedAction.url) {
-                        const opened = window.open(
-                          resolvedAction.url,
-                          "_blank",
-                        );
-                        if (!opened) {
-                          toast.error(
-                            "Pop-up blocked - allow pop-ups for this site, then try again.",
-                          );
-                          return;
-                        }
-                      }
-                      handleContractAction(resolvedAction, passedName, metadata, {
-                        name: medicCredentials.name,
-                        rank: medicCredentials.rank,
-                        signature: medicCredentials.signature,
-                      });
+                      void runAction();
                     }}
-                    className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs transition-colors ${
-                      disabled
-                        ? "cursor-not-allowed border-border bg-background text-muted-foreground"
-                        : "border-border bg-surface text-muted-foreground hover:bg-surface-hover hover:text-foreground"
-                    }`}
-                    title={
-                      disabled
-                        ? `${missingLabels.join(", ")} required to enable`
-                    : resolvedAction.description
-                    }
+                    className={className}
+                    title={title}
                   >
-                    {resolvedAction.copyText ? (
-                      <Copy className="h-3 w-3" />
-                    ) : (
-                      <ExternalLink className="h-3 w-3" />
-                    )}
-                    {resolvedAction.label}
+                    {content}
                   </button>
                 );
               })}

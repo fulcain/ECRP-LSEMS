@@ -17,11 +17,13 @@ type CopyBBCodeAndOpenType = {
 };
 
 /**
- * Hand the post to the extension and copy it to the clipboard.
+ * Hand the post to the extension, copy it to the clipboard and open `url`.
  *
- * The destination tab is opened by the caller synchronously in the click
- * handler (WorkflowStepsList) so the browser doesn't block the pop-up. This
- * function only does the handoff and the clipboard write.
+ * Must be called synchronously from a click handler: everything up to the
+ * first `await` - including `window.open` - runs inside the click's user
+ * gesture, which is what keeps the browser from blocking the new tab. Prefer
+ * a real `<a target="_blank">` plus `copyBBCodeForOpenLink` where possible;
+ * links are never treated as pop-ups.
  */
 export const copyBBCodeAndOpen = async ({
   bbCodeText,
@@ -38,11 +40,22 @@ export const copyBBCodeAndOpen = async ({
     { ...post, url: post?.url ?? url },
     bbCodeText,
   );
+  // Start the clipboard write while this tab still has focus - the new tab
+  // takes focus, and Chrome rejects clipboard writes from unfocused pages.
+  const copied = navigator.clipboard.writeText(bbCodeText);
+  // Open synchronously, before any await, so it counts as a user gesture. A
+  // null return is not treated as fatal: the copy still goes through.
+  const opened = window.open(url, "_blank");
   try {
-    await navigator.clipboard.writeText(bbCodeText);
+    await copied;
     toast.success(forumPostToast(handedOff, "BBCode copied to clipboard!", true));
   } catch {
     toast.error("Failed to copy!");
+  }
+  if (!opened) {
+    toast.warn(
+      "The browser blocked the new tab - allow pop-ups for this site to open it automatically.",
+    );
   }
 };
 

@@ -1,6 +1,6 @@
 import { NAME_SPELLINGS, NAME_TOKEN } from "@/app/constants/profile-placeholders";
 import { copyBBCode } from "@/app/helpers/copyBBCode";
-import { copyBBCodeAndOpen } from "@/app/helpers/copyBBCodeAndOpenSite";
+import { copyBBCodeForOpenLink } from "@/app/helpers/copyBBCodeAndOpenSite";
 import { isTitleOnlyText, pickPostTarget } from "@/app/helpers/forumHandoff";
 import type { ExternalLink } from "./types";
 
@@ -116,9 +116,11 @@ function interpolatePlaceholders(
  * before the BBCode is copied: the applicant's name from the Applicant Info
  * card, the metadata fields, and the supervisor's own Staff Page details.
  *
- * The copy-and-open path is awaited so the clipboard write settles after the
- * tab has already been opened by the caller (WorkflowStepsList opens it
- * synchronously in the click handler so the browser doesn't block the pop-up).
+ * The tab itself is never opened here: WorkflowStepsList renders URL actions
+ * as real `<a target="_blank">` links, which browsers don't treat as pop-ups.
+ * This only copies and hands the post to the extension. It must be called
+ * synchronously from the click so the clipboard write starts before the new
+ * tab takes focus.
  */
 export async function handleContractAction(
   action: ExternalLink,
@@ -167,13 +169,13 @@ export async function handleContractAction(
       url: pickPostTarget(action.url, values.personnelFileLink),
     };
     if (action.url) {
-      // The tab is already open above; here we hand off to the extension so the
+      // The link opens the tab; here we hand off to the extension so the
       // opened page pastes the post in, and copy to the clipboard.
-      await copyBBCodeAndOpen({ bbCodeText: interpolated, url: action.url, post });
+      await copyBBCodeForOpenLink({ bbCodeText: interpolated, url: action.url, post });
     } else {
       await copyBBCode({ bbCodeText: interpolated, post });
     }
     return;
   }
-  // url-only actions: the tab was already opened above.
+  // url-only actions: the link opens the tab itself.
 }
