@@ -25,15 +25,23 @@ export const copyBBCodeAndOpen = async ({
     toast.error("Invalid BBCode, try filling all the fields");
     return;
   }
-  // Both calls go before the first await: a click's permission to open a tab
-  // does not survive the clipboard write on every browser. The post's own target
-  // wins - a button can open a listing while the post belongs on the topic the
-  // member filled in.
+  // Open the destination tab first, while the click's user gesture is still
+  // active. Some browsers treat a `window.open` inside an async call chain as
+  // not being a direct user gesture and block the popup, so the open has to
+  // happen before any other work.
+  const opened = window.open(url, "_blank");
+  if (!opened) {
+    toast.error(
+      "Pop-up blocked - allow pop-ups for this site, then try again.",
+    );
+    return;
+  }
+  // The post's own target wins - a button can open a listing while the post
+  // belongs on the topic the member filled in.
   const handedOff = handOffAndOpenForumPost(
     { ...post, url: post?.url ?? url },
     bbCodeText,
   );
-  window.open(url, "_blank");
   try {
     await navigator.clipboard.writeText(bbCodeText);
     toast.success(forumPostToast(handedOff, "BBCode copied to clipboard!", true));
