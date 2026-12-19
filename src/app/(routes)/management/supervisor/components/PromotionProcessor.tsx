@@ -6,7 +6,7 @@ import { EmployeeNameInput } from "@/components/employees/employee-name-input";
 import { DASHBOARD_URL } from "./contract/constants";
 import { govGroupForRank, govGroupUrl } from "@/app/constants/gov-groups";
 import { copyBBCode } from "@/app/helpers/copyBBCode";
-import { copyBBCodeAndOpen } from "@/app/helpers/copyBBCodeAndOpenSite";
+import { copyBBCodeForOpenLink } from "@/app/helpers/copyBBCodeAndOpenSite";
 import { handOffForumPost, pickPostTarget } from "@/app/helpers/forumHandoff";
 import { toPersonnelFileEditUrl } from "@/lib/employee-links";
 import {
@@ -624,9 +624,11 @@ export function PromotionProcessor() {
                               // open its topic without filling a reply into it.
                               if (employeeFileUrl) return;
                               if (!step.copyText) return;
-                              event.preventDefault();
-                              if (stepBlocked(step)) return;
-                              copyBBCodeAndOpen({
+                              if (stepBlocked(step)) {
+                                event.preventDefault();
+                                return;
+                              }
+                              copyBBCodeForOpenLink({
                                 bbCodeText: step.copyText,
                                 url: actionUrl!,
                                 post: {

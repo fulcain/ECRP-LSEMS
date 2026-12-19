@@ -4,7 +4,7 @@ import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { EmployeeNameInput } from "@/components/employees/employee-name-input";
 import { useMedic } from "@/app/context/MedicContext";
 import { copyBBCode } from "@/app/helpers/copyBBCode";
-import { copyBBCodeAndOpen } from "@/app/helpers/copyBBCodeAndOpenSite";
+import { copyBBCodeForOpenLink } from "@/app/helpers/copyBBCodeAndOpenSite";
 import { getCurrentDateShort } from "@/app/helpers/getCurrentDateFormatted";
 import { GOV_STAFF_ROSTER_EDIT_URL } from "@/app/helpers/govLinks";
 import { DASHBOARD_URL } from "./contract/constants";
@@ -816,9 +816,11 @@ export function ResignationProcessor() {
                                 // first-post editor, so keep this as a direct open.
                                 if (step.id === "personnel-file") return;
                                 if (!step.copyText) return;
-                                event.preventDefault();
-                                if (detailsError()) return;
-                                copyBBCodeAndOpen({
+                                if (detailsError()) {
+                                  event.preventDefault();
+                                  return;
+                                }
+                                copyBBCodeForOpenLink({
                                   bbCodeText: step.copyText,
                                   url: step.action!.url,
                                   post: {

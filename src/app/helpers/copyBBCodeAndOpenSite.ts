@@ -41,3 +41,25 @@ export const copyBBCodeAndOpen = async ({
     toast.error("Failed to copy!");
   }
 };
+
+/** Copy a post for an anchor that already opens its destination natively. */
+export const copyBBCodeForOpenLink = async ({
+  bbCodeText,
+  url,
+  post,
+}: CopyBBCodeAndOpenType) => {
+  if (!bbCodeText) {
+    toast.error("Invalid BBCode, try filling all the fields");
+    return;
+  }
+  const handedOff = handOffAndOpenForumPost(
+    { ...post, url: post?.url ?? url },
+    bbCodeText,
+  );
+  try {
+    await navigator.clipboard.writeText(bbCodeText);
+    toast.success(forumPostToast(handedOff, "BBCode copied to clipboard!", true));
+  } catch {
+    toast.error("Failed to copy!");
+  }
+};
