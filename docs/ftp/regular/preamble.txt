@@ -14,5 +14,3 @@
 [cb]Pre-Certification
 [cb]Certification
 [/divbox]
-
-[lsemssubtitle]SESSION INFORMATION AND GUIDES[/lsemssubtitle]

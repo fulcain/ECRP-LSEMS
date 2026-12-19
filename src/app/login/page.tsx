@@ -25,9 +25,7 @@ export default function LoginPage() {
             priority
           />
           <div className="space-y-1">
-            <h1 className="text-xl font-semibold tracking-tight">
-              LSEMS
-            </h1>
+            <h1 className="text-xl font-semibold tracking-tight">LSEMS</h1>
             <p className="text-sm text-muted-foreground">
               Sign in with Discord to continue.
             </p>
@@ -46,9 +44,14 @@ export default function LoginPage() {
         </Suspense>
 
         <p className="text-xs text-muted-foreground pt-4 border-t border-border/30">
-          You must be a member of the ECRP Discord server.
+          You must be a member of the{" "}
+          <span className="font-bold>">
+            [ECRP] Los Santos Emergency Medical Services
+          </span>{" "}
+          discord server.
         </p>
       </div>
     </div>
   );
-}
+}
+

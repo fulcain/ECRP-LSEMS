@@ -277,9 +277,9 @@ function StepRow({
                     key={idx}
                     type="button"
                     disabled={disabled}
-                    onClick={() => {
+                    onClick={async () => {
                       if (disabled) return;
-                      handleContractAction(resolvedAction, passedName, metadata, {
+                      await handleContractAction(resolvedAction, passedName, metadata, {
                         name: medicCredentials.name,
                         rank: medicCredentials.rank,
                         signature: medicCredentials.signature,

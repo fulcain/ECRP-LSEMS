@@ -115,13 +115,17 @@ function interpolatePlaceholders(
  * Recognised placeholders inside `copyText` (and `postTitle`) are replaced
  * before the BBCode is copied: the applicant's name from the Applicant Info
  * card, the metadata fields, and the supervisor's own Staff Page details.
+ *
+ * The copy-and-open path is awaited so the tab opens before the clipboard
+ * write settles: opening first keeps the user gesture alive for the popup,
+ * and awaiting keeps any copy error from swallowing the open.
  */
-export function handleContractAction(
+export async function handleContractAction(
   action: ExternalLink,
   personnelName: string | null,
   metadata?: Partial<MetadataValues>,
   medic?: MedicValues,
-): void {
+): Promise<void> {
   const values: MetadataValues = {
     dateHired: metadata?.dateHired ?? null,
     phone: metadata?.phone ?? null,
@@ -163,9 +167,9 @@ export function handleContractAction(
       url: pickPostTarget(action.url, values.personnelFileLink),
     };
     if (action.url) {
-      copyBBCodeAndOpen({ bbCodeText: interpolated, url: action.url, post });
+      await copyBBCodeAndOpen({ bbCodeText: interpolated, url: action.url, post });
     } else {
-      copyBBCode({ bbCodeText: interpolated, post });
+      await copyBBCode({ bbCodeText: interpolated, post });
     }
     return;
   }
