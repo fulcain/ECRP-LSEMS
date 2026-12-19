@@ -6,7 +6,7 @@ import {
   GOV_STAFF_ROSTER_EDIT_URL,
 } from "@/app/helpers/govLinks";
 import { userGroupsHref } from "@/lib/user-groups";
-import { FTP_DOCUMENTS } from "@/app/constants/divisions/ftd/ftp-content";
+import { FTP_SECTION_TEXTS } from "@/app/constants/divisions/ftd/ftp-content";
 
 
 export const reinstatementWorkflow: ContractWorkflow = {
@@ -248,7 +248,7 @@ If you would like to resign from LSEMS, as sad as it'll be to see you go, please
       id: "rei-reinstprofile",
       title: "Create Reinstatement Training Profile",
       description:
-        "Create the Reinstatement Training Program profile for the EMR following the standard format.",
+        "Create the Reinstatement Training Program profile for the EMR: reinstatee information header only.",
       actions: [
         {
           label: "Copy & Open Reinstatement Profile",
@@ -257,7 +257,9 @@ If you would like to resign from LSEMS, as sad as it'll be to see you go, please
           requiresName: true,
           url: "https://gov.eclipse-rp.net/posting.php?mode=post&f=601",
           postTitle: "Reinstatee Profile | {{applicantName}}",
-          copyText: FTP_DOCUMENTS.reinstatement,
+          copyText: [
+            FTP_SECTION_TEXTS.reinstatement["reinstatement-header"],
+          ].join("\n"),
           canonicalNameOnly: true,
         },
         {
