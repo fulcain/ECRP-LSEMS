@@ -101,6 +101,11 @@ export function FtoCreationCard({ onRefresh }: { onRefresh?: () => void }) {
     const handedOff = alsoOpenGov
       ? handOffAndOpenForumPost(post, bbcode)
       : handOffForumPost(post, bbcode);
+    // Open while the click still has user activation; clipboard writes are async
+    // and can make browsers block a later window.open.
+    if (alsoOpenGov) {
+      window.open(GOV_FTO_CREATION_POST_URL, "_blank", "noopener,noreferrer");
+    }
     try {
       await navigator.clipboard.writeText(bbcode);
       toast.success(
@@ -115,13 +120,11 @@ export function FtoCreationCard({ onRefresh }: { onRefresh?: () => void }) {
         });
       return;
     }
-    if (alsoOpenGov) {
-      window.open(GOV_FTO_CREATION_POST_URL, "_blank", "noopener,noreferrer");
-    }
   };
 
   const copyNameAndOpenRoster = async () => {
     if (validationError()) return;
+    window.open(GOV_FT_ROSTER_EDIT_URL, "_blank", "noopener,noreferrer");
     try {
       await navigator.clipboard.writeText(ftoTraineeName);
       toast.success("Application name copied to clipboard");
@@ -130,7 +133,6 @@ export function FtoCreationCard({ onRefresh }: { onRefresh?: () => void }) {
         });
       return;
     }
-    window.open(GOV_FT_ROSTER_EDIT_URL, "_blank", "noopener,noreferrer");
   };
 
   const handleRefresh = () => {
