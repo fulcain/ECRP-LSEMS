@@ -117,8 +117,10 @@ function interpolatePlaceholders(
  * card, the metadata fields, and the supervisor's own Staff Page details.
  *
  * The copy-and-open path is awaited so the tab opens before the clipboard
- * write settles: opening first keeps the user gesture alive for the popup,
- * and awaiting keeps any copy error from swallowing the open.
+ * write settles. The destination tab is opened synchronously at the top of
+ * this function, before any await - once the click handler suspends, the
+ * browser treats a later window.open as not a direct user gesture and blocks
+ * the pop-up.
  */
 export async function handleContractAction(
   action: ExternalLink,
@@ -135,6 +137,14 @@ export async function handleContractAction(
     badgeNumber: metadata?.badgeNumber ?? null,
     personnelFileNumber: metadata?.personnelFileNumber ?? null,
   };
+
+  // Open the destination tab first, synchronously, before any await. The
+  // browser only treats window.open as a direct user gesture when it runs
+  // synchronously within the click handler's call chain - once anything is
+  // awaited first, the pop-up gets blocked.
+  if (action.url) {
+    window.open(action.url, "_blank");
+  }
 
   if (action.copyText) {
     const interpolated = interpolatePlaceholders(
@@ -167,13 +177,13 @@ export async function handleContractAction(
       url: pickPostTarget(action.url, values.personnelFileLink),
     };
     if (action.url) {
+      // The tab is already open above; here we hand off to the extension so the
+      // opened page pastes the post in, and copy to the clipboard.
       await copyBBCodeAndOpen({ bbCodeText: interpolated, url: action.url, post });
     } else {
       await copyBBCode({ bbCodeText: interpolated, post });
     }
     return;
   }
-  if (action.url) {
-    window.open(action.url, "_blank", "noopener,noreferrer");
-  }
+  // url-only actions: the tab was already opened above.
 }

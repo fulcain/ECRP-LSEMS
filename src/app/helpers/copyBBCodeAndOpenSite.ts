@@ -16,6 +16,13 @@ type CopyBBCodeAndOpenType = {
   post?: ForumPost;
 };
 
+/**
+ * Hand the post to the extension and copy it to the clipboard.
+ *
+ * The destination tab is opened by the caller (`handleContractAction`)
+ * synchronously in the click handler so the browser doesn't block the pop-up.
+ * This function only does the handoff and the clipboard write.
+ */
 export const copyBBCodeAndOpen = async ({
   bbCodeText,
   url,
@@ -23,17 +30,6 @@ export const copyBBCodeAndOpen = async ({
 }: CopyBBCodeAndOpenType) => {
   if (!bbCodeText) {
     toast.error("Invalid BBCode, try filling all the fields");
-    return;
-  }
-  // Open the destination tab first, while the click's user gesture is still
-  // active. Some browsers treat a `window.open` inside an async call chain as
-  // not being a direct user gesture and block the popup, so the open has to
-  // happen before any other work.
-  const opened = window.open(url, "_blank");
-  if (!opened) {
-    toast.error(
-      "Pop-up blocked - allow pop-ups for this site, then try again.",
-    );
     return;
   }
   // The post's own target wins - a button can open a listing while the post
