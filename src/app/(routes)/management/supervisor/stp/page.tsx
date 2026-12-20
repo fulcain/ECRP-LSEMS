@@ -2,7 +2,7 @@
 
 import { useMedic } from "@/app/context/MedicContext";
 import { copyBBCode } from "@/app/helpers/copyBBCode";
-import { copyBBCodeAndOpen } from "@/app/helpers/copyBBCodeAndOpenSite";
+import { copyBBCodeForOpenLink } from "@/app/helpers/copyBBCodeAndOpenSite";
 import { pickPostTarget } from "@/app/helpers/forumHandoff";
 import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { NowTimeButton } from "@/components/now-time-button";
@@ -112,12 +112,18 @@ export default function StpPage() {
     setOutput("");
   };
 
-  const copyAndOpenGov = () => {
+  const copyAndOpenGov = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const url = govLink.trim();
     const error = validationMessage(validateGovUrl(url, "GOV post link"));
-    if (error) return toast.error(error);
-    if (!output) return;
-    copyBBCodeAndOpen({
+    if (error) {
+      event.preventDefault();
+      return toast.error(error);
+    }
+    if (!output) {
+      event.preventDefault();
+      return;
+    }
+    copyBBCodeForOpenLink({
       bbCodeText: output,
       url,
       post: {
@@ -161,7 +167,7 @@ export default function StpPage() {
           <Button onClick={generate}>Generate format</Button>
           <Button type="button" variant="outline" onClick={resetForm}><RotateCcw className="mr-2 h-4 w-4" />Reset form</Button>
         </div>
-        {output && <div className="space-y-3"><Textarea className="min-h-72 font-mono text-xs" value={output} readOnly /><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => copyBBCode({ bbCodeText: output })}><Copy className="mr-2 h-4 w-4" />Copy BBCode</Button><Button variant="outline" disabled={!govLink.trim()} onClick={copyAndOpenGov}><ExternalLink className="mr-2 h-4 w-4" />Copy &amp; Open GOV</Button></div></div>}
+        {output && <div className="space-y-3"><Textarea className="min-h-72 font-mono text-xs" value={output} readOnly /><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => copyBBCode({ bbCodeText: output })}><Copy className="mr-2 h-4 w-4" />Copy BBCode</Button><Button asChild variant="outline"><a href={govLink.trim() || undefined} target="_blank" rel="noopener noreferrer" aria-disabled={!govLink.trim()} className={!govLink.trim() ? "pointer-events-none opacity-50" : undefined} onClick={copyAndOpenGov}><ExternalLink className="mr-2 h-4 w-4" />Copy &amp; Open GOV</a></Button></div></div>}
       </section>
     </PageContainer>
   );

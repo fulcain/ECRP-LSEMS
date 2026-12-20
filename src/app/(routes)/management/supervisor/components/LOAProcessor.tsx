@@ -7,7 +7,7 @@ import { rankOptions } from "@/app/constants/general/ranks";
 import { DASHBOARD_URL } from "./contract/constants";
 import { rankInfo } from "@/app/templates/promotions/rank-info";
 import { copyBBCode } from "@/app/helpers/copyBBCode";
-import { copyBBCodeAndOpen } from "@/app/helpers/copyBBCodeAndOpenSite";
+import { copyBBCodeForOpenLink } from "@/app/helpers/copyBBCodeAndOpenSite";
 import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { pickPostTarget } from "@/app/helpers/forumHandoff";
 import { Button } from "@/components/ui/button";
@@ -403,10 +403,14 @@ export function LOAProcessor() {
   // Same post, but it opens the request topic with it: the extension fills that
   // topic's quick reply as the page loads, so the reply is written before the
   // member has scrolled to it.
-  const handleCopyAndOpenRequest = () => {
-    if (!generatedBBCode || !requestTopicUrl) return;
-    if (!validateLoa()) return;
-    copyBBCodeAndOpen({
+  const handleCopyAndOpenRequest = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+  ) => {
+    if (!generatedBBCode || !requestTopicUrl || !validateLoa()) {
+      event.preventDefault();
+      return;
+    }
+    copyBBCodeForOpenLink({
       bbCodeText: generatedBBCode,
       url: requestTopicUrl,
       post: {
@@ -1006,8 +1010,7 @@ export function LOAProcessor() {
                 Copy BBCode
               </Button>
               <Button
-                onClick={handleCopyAndOpenRequest}
-                disabled={!generatedBBCode || !requestTopicUrl}
+                asChild
                 variant="outline"
                 size="lg"
                 className="flex-1 basis-48"
@@ -1017,8 +1020,17 @@ export function LOAProcessor() {
                     : "Paste the Request Form Link above first"
                 }
               >
-                <ExternalLink className="h-4 w-4" />
-                Copy &amp; Open Request
+                <a
+                  href={requestTopicUrl || undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-disabled={!generatedBBCode || !requestTopicUrl}
+                  className={!generatedBBCode || !requestTopicUrl ? "pointer-events-none opacity-50" : undefined}
+                  onClick={handleCopyAndOpenRequest}
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  Copy &amp; Open Request
+                </a>
               </Button>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">

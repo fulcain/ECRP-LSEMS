@@ -5,7 +5,7 @@ import { Calendar as CalendarIcon, CalendarClock, Check, Copy, ExternalLink, Rot
 import { toast } from "react-toastify";
 
 import { copyBBCode } from "@/app/helpers/copyBBCode";
-import { copyBBCodeAndOpen } from "@/app/helpers/copyBBCodeAndOpenSite";
+import { copyBBCodeForOpenLink } from "@/app/helpers/copyBBCodeAndOpenSite";
 import { useMedic } from "@/app/context/MedicContext";
 import { DIVISIONS, type DivisionKey } from "@/configs/roles";
 import { useLocalStorage } from "@/app/hooks/useLocalStorage";
@@ -398,7 +398,7 @@ export function PaperworkWorkspace({
     }
     const url = urlFor(action);
     if (action.kind === "copy_open" && url) {
-      copyBBCodeAndOpen({
+      copyBBCodeForOpenLink({
         bbCodeText: output.text,
         url,
         post: {
@@ -546,6 +546,41 @@ export function PaperworkWorkspace({
               <>
                 {previewActions?.map((action) => {
                   const Icon = iconFor(action);
+                  const actionUrl = urlFor(action);
+                  if (action.kind === "copy_open" && actionUrl) {
+                    const disabled = disabledFor(action);
+                    return (
+                      <Button
+                        key={action.id}
+                        asChild
+                        size="lg"
+                        variant={action.variant === "outline" ? "outline" : "default"}
+                        className="w-full"
+                      >
+                        <a
+                          href={disabled ? undefined : actionUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-disabled={disabled}
+                          className={disabled ? "pointer-events-none opacity-50" : undefined}
+                          onClick={(event) => {
+                            if (disabled) {
+                              event.preventDefault();
+                              return;
+                            }
+                            void runAction(action);
+                          }}
+                        >
+                          {copiedId === action.id ? (
+                            <Check className="h-4 w-4" />
+                          ) : (
+                            <Icon className="h-4 w-4" />
+                          )}
+                          {copiedId === action.id ? "Copied!" : action.label}
+                        </a>
+                      </Button>
+                    );
+                  }
                   return (
                     <Button
                       key={action.id}
