@@ -38,6 +38,7 @@
     "@radix-ui/react-select": "^2.2.6",
     "@radix-ui/react-separator": "^1.1.8",
     "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-tooltip": "^1.5.1",
     "@tanstack/react-table": "^8.21.3",
     "@vercel/global-config": "^1.5.1",
     "class-variance-authority": "^0.7.1",

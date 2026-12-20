@@ -7,9 +7,12 @@ import { toast } from "react-toastify";
 import { copyBBCode } from "@/app/helpers/copyBBCode";
 import { copyBBCodeAndOpen } from "@/app/helpers/copyBBCodeAndOpenSite";
 import { useMedic } from "@/app/context/MedicContext";
+import { DIVISIONS, type DivisionKey } from "@/configs/roles";
 import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { directorTitleForDivisionKeyOrLabel } from "@/app/constants/general/directorRoles";
+import { govGroupKeyForDivision } from "@/app/constants/gov-groups";
 import { DivisionHeader } from "@/components/division/division-header";
+import { DivisionHeaderActions } from "@/components/division/division-header-actions";
 import { DocumentPicker } from "@/components/division/document-picker";
 import {
   BuilderField,
@@ -175,6 +178,7 @@ export function PaperworkWorkspace({
 }) {
   const division = config.division;
   const { medicCredentials, divisionRanks } = useMedic();
+  const divisionGroupKey = govGroupKeyForDivision(division.key);
 
   const [pageKey, setPageKey] = useState(division.pages[0]?.key ?? "");
   const page = division.pages.find((entry) => entry.key === pageKey) ?? division.pages[0];
@@ -436,15 +440,15 @@ export function PaperworkWorkspace({
           emblem={division.emblem}
           title={page?.label ?? "Paperwork"}
           purpose={page?.purpose}
-          actions={division.quickLinks?.length ? (
-            <div className="flex flex-wrap gap-2">
-              {division.quickLinks.map((link) => (
-                <Button key={`${link.name}-${link.url}`} asChild size="sm" variant="outline">
-                  <a href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<ExternalLink className="ml-1.5 h-3.5 w-3.5" /></a>
-                </Button>
-              ))}
-            </div>
-          ) : undefined}
+          actions={
+            division.key in DIVISIONS ? (
+              <DivisionHeaderActions
+                division={division.key as DivisionKey}
+                group={divisionGroupKey}
+                links={division.quickLinks ?? []}
+              />
+            ) : null
+          }
           tabs={
             division.pages.length > 1
               ? division.pages.map((entry) => ({

@@ -39,9 +39,8 @@ import type {
   MRCertificateContext,
 } from "@/app/templates/ar-formats";
 import { PageContainer } from "@/components/ui/page-container";
-import { DivisionQuickLinksLink } from "@/components/division-quick-links-link";
 import { DivisionHeader } from "@/components/division/division-header";
-import { DivisionUserGroupsLink } from "@/components/division/division-user-groups-link";
+import { DivisionHeaderActions } from "@/components/division/division-header-actions";
 import {
   BuilderForm,
   BuilderOutput,
@@ -594,10 +593,11 @@ export default function ARFormatsPage() {
         title={PAGE_TITLE}
         purpose={PAGE_PURPOSE}
         actions={
-          <>
-            <DivisionUserGroupsLink group="air-rescue" />
-            <DivisionQuickLinksLink division="ar" />
-          </>
+          <DivisionHeaderActions
+            division="ar"
+            group="air-rescue"
+            links={AR.data.quickLinks ?? []}
+          />
         }
       />
 
@@ -846,7 +846,7 @@ export default function ARFormatsPage() {
         emblem={AR.image}
         title={PAGE_TITLE}
         purpose={PAGE_PURPOSE}
-        actions={<><DivisionUserGroupsLink group="air-rescue" /><DivisionQuickLinksLink division="ar" /></>}
+        actions={<DivisionHeaderActions division="ar" group="air-rescue" links={AR.data.quickLinks ?? []} />}
       />
       <DivisionPaperworkAdditions divisionKey="ar" />
     </PageContainer>

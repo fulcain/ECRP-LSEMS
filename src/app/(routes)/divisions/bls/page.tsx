@@ -22,9 +22,8 @@ import { useLocalStorage } from "@/app/hooks/useLocalStorage";
 import { blsTemplates } from "@/app/templates/bls-formats";
 import { NowTimeButton } from "@/components/now-time-button";
 import { PageContainer } from "@/components/ui/page-container";
-import { DivisionQuickLinksLink } from "@/components/division-quick-links-link";
 import { DivisionHeader } from "@/components/division/division-header";
-import { DivisionUserGroupsLink } from "@/components/division/division-user-groups-link";
+import { DivisionHeaderActions } from "@/components/division/division-header-actions";
 import {
   BuilderForm,
   BuilderOutput,
@@ -429,10 +428,11 @@ export default function BLSFormatsPage() {
           title={PAGE_TITLE}
           purpose={PAGE_PURPOSE}
           actions={
-            <>
-              <DivisionUserGroupsLink group="bls" />
-              <DivisionQuickLinksLink division="bls" />
-            </>
+            <DivisionHeaderActions
+              division="bls"
+              group="bls"
+              links={BLS.data.quickLinks ?? []}
+            />
           }
         />
 
@@ -732,7 +732,7 @@ export default function BLSFormatsPage() {
         emblem={BLS.image}
         title={PAGE_TITLE}
         purpose={PAGE_PURPOSE}
-        actions={<><DivisionUserGroupsLink group="bls" /><DivisionQuickLinksLink division="bls" /></>}
+        actions={<DivisionHeaderActions division="bls" group="bls" links={BLS.data.quickLinks ?? []} />}
       />
       <DivisionPaperworkAdditions divisionKey="bls" />
     </PageContainer>

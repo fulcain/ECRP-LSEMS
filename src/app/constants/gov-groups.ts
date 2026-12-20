@@ -629,3 +629,12 @@ export function govGroupSetOf(key: GovGroupKey): GovGroupSet | undefined {
     set.groups.some((group) => group.key === key),
   );
 }
+
+/**
+ * The division's own forum group, when the division's key names one - most
+ * divisions do (`red`, `bls`, `amu`, ...). A few do not (`ar`, `for`,
+ * `general`), so this is `undefined` for them and no group link is drawn.
+ */
+export function govGroupKeyForDivision(key: string): GovGroupKey | undefined {
+  return GOV_GROUPS.find((group) => group.key === key)?.key;
+}

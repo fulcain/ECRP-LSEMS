@@ -4,7 +4,7 @@ import { FT } from "@/app/constants/divisions/ft";
 import { FTD_TABS, type FtdTabConfig, type FtdTabValue } from "@/configs/ftd-tabs";
 import { BarChart3, Command, FileText, GraduationCap } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { DivisionQuickLinksLink } from "@/components/division-quick-links-link";
+import { DivisionHeaderActions } from "@/components/division/division-header-actions";
 import { DivisionHeader } from "@/components/division/division-header";
 import type { Tab } from "@/components/ui/tab-bar";
 
@@ -68,7 +68,13 @@ export function FtdSectionHeader({ available }: FtdSectionHeaderProps) {
       title={current.title}
       purpose={current.description}
       // The section's own links, one click away from every FTD tab.
-      actions={<DivisionQuickLinksLink division="ftd" />}
+      actions={
+        <DivisionHeaderActions
+          division="ftd"
+          group="ftd"
+          links={FT.data.quickLinks ?? []}
+        />
+      }
       tabs={tabs}
       active={active}
       tabAriaLabel="FTD workspace"

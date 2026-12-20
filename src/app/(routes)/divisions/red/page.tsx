@@ -27,9 +27,8 @@ import {
 } from "@/app/templates/red-formats";
 import { NowTimeButton } from "@/components/now-time-button";
 import { PageContainer } from "@/components/ui/page-container";
-import { DivisionQuickLinksLink } from "@/components/division-quick-links-link";
 import { DivisionHeader } from "@/components/division/division-header";
-import { DivisionUserGroupsLink } from "@/components/division/division-user-groups-link";
+import { DivisionHeaderActions } from "@/components/division/division-header-actions";
 import { DocumentPicker } from "@/components/division/document-picker";
 import { DivisionPaperworkAdditions } from "@/components/paperwork/division-paperwork-additions";
 import { DiscussionBoardComposer } from "@/components/discussion-board-composer";
@@ -447,10 +446,11 @@ export default function REDFormatsPage() {
           title="Paperwork"
           purpose="Every reply a RED application can get - pick the stage the applicant is at, then copy it into GOV."
           actions={
-            <>
-              <DivisionUserGroupsLink group="red" />
-              <DivisionQuickLinksLink division="red" />
-            </>
+            <DivisionHeaderActions
+              division="red"
+              group="red"
+              links={RED.data.quickLinks ?? []}
+            />
           }
         />
 
@@ -1003,7 +1003,7 @@ export default function REDFormatsPage() {
         emblem={RED.image}
         title="Paperwork"
         purpose="Every reply a RED application can get - pick the stage the applicant is at, then copy it into GOV."
-        actions={<><DivisionUserGroupsLink group="red" /><DivisionQuickLinksLink division="red" /></>}
+        actions={<DivisionHeaderActions division="red" group="red" links={RED.data.quickLinks ?? []} />}
       />
       <DivisionPaperworkAdditions divisionKey="red" />
     </PageContainer>
