@@ -45,17 +45,12 @@ export const copyBBCodeAndOpen = async ({
   const copied = navigator.clipboard.writeText(bbCodeText);
   // Open synchronously, before any await, so it counts as a user gesture. A
   // null return is not treated as fatal: the copy still goes through.
-  const opened = window.open(url, "_blank");
+  window.open(url, "_blank");
   try {
     await copied;
     toast.success(forumPostToast(handedOff, "BBCode copied to clipboard!", true));
   } catch {
     toast.error("Failed to copy!");
-  }
-  if (!opened) {
-    toast.warn(
-      "The browser blocked the new tab - allow pop-ups for this site to open it automatically.",
-    );
   }
 };
 
