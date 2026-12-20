@@ -584,9 +584,14 @@ if (blankRole) {
 
 // ── With no store, every page stands at its fallback ───────────────────────
 // Skipped when a store *is* configured locally: this check must not read the
-// live config, it only pins the unconfigured contract.
+// live config, it only pins the unconfigured contract. MongoDB is a store too,
+// so it is treated the same as the Vercel Global Config here.
 
-if (!process.env.GLOBAL_CONFIG && !process.env.EDGE_CONFIG) {
+if (
+  !process.env.GLOBAL_CONFIG &&
+  !process.env.EDGE_CONFIG &&
+  !process.env.MONGODB_URI
+) {
   const { isMatrixStoreConfigured, readAccessMatrix } = await import(
     "@/lib/access-matrix-store"
   );

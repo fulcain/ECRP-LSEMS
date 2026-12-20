@@ -44,6 +44,9 @@ const store = isMatrixStoreConfigured()
     ? `connected - ${Object.keys(stored).length} row(s) stored`
     : `UNREADABLE (${read.reason}) - every page is at its fallback`
   : "not configured - every page is at its fallback";
+const source = process.env.MONGODB_URI
+  ? "the `access-matrix` document in MongoDB"
+  : "the `access-matrix` item in the Vercel Global Config";
 
 /** `Name`, with `*` when the registry has no snowflake for it. */
 function roleName(alias: RoleName): string {
@@ -58,7 +61,7 @@ const line = (text = "") => console.log(text);
 
 line();
 line("Live access model");
-line("  source: the `access-matrix` item in the Vercel Global Config");
+line(`  source: ${source}`);
 line(`  store : ${store}`);
 line("  * = that role has no Discord id, so the gate cannot see it");
 line();
