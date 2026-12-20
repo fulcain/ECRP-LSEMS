@@ -155,6 +155,8 @@ export type PaperworkConfig = {
   version: number;
   /** Identifies a migrated legacy snapshot so it is not mounted as an extra form. */
   origin?: "legacy-migration";
+  /** Mounts this config's formats inside a hand-written workspace page. */
+  target?: "management-command";
   division: PaperworkDivision;
 };
 
@@ -223,6 +225,15 @@ export function validatePaperworkConfig(
 
   if (!division || typeof division !== "object") {
     return { ok: false, problems: ["The config names no division."] };
+  }
+  if (
+    config.target !== undefined &&
+    config.target !== "management-command"
+  ) {
+    problems.push("The paperwork target is not supported.");
+  }
+  if (config.target === "management-command" && division.key !== "command") {
+    problems.push("Command paperwork must use the “command” workspace key.");
   }
   if (!KEY_PATTERN.test(division.key ?? "")) {
     problems.push(

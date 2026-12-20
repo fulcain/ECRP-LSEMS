@@ -179,6 +179,12 @@ export const headerLinks: HeaderLink[] = [
     group: "Management",
   },
   {
+    label: "Command",
+    href: ROUTES.management.command,
+    icon: ShieldCheck,
+    group: "Management",
+  },
+  {
     // Rendered only for CommandPlusTeam: the sidebar is filtered with the same
     // rule the route gate enforces, and `/management/access` opens to no one
     // else. Every other member never sees this entry.

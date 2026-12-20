@@ -114,6 +114,7 @@ const ROUTE_META: Record<string, { label: string; group: AccessMatrixGroup }> = 
 
   [ROUTES.management.supervisor]: { label: "Supervisor", group: "Management" },
   [ROUTES.management.supervisorStp]: { label: "STP", group: "Management" },
+  [ROUTES.management.command]: { label: "Command", group: "Management" },
   [ROUTES.management.access]: {
     label: "Access Manager",
     group: "Management",

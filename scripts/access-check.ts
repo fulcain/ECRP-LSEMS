@@ -8,7 +8,7 @@
  *
  *   • a page with no stored row opens to every employee, never to nobody;
  *   • a stored row is the rule, but it can never take a page from HQ;
- *   • the permission editor is the one page no stored value may touch;
+ *   • fixed-policy management pages cannot be changed by stored values;
  *   • the sidebar and the gate answer the same question.
  *
  * Run it after touching `src/configs/roles.ts` or the merge in
@@ -236,8 +236,44 @@ for (const alias of hiddenRoles) {
 // ── The tools decided in the code and nowhere else ─────────────────────────
 
 const adminRoute = ROUTES.management.access;
-expect("there is exactly one locked page", LOCKED_ROUTES.size, 1);
+const commandRoute = ROUTES.management.command;
+expect("there are exactly two locked pages", LOCKED_ROUTES.size, 2);
 expect("the access manager is locked", LOCKED_ROUTES.has(adminRoute), true);
+expect("the management command page is locked", LOCKED_ROUTES.has(commandRoute), true);
+
+for (const alias of ["Employee", "Command", "Lieutenant", "Consultant", "HighCommand"] as const) {
+  expect(
+    `${alias} cannot open the management command page`,
+    userHasAccess(commandRoute, member(alias)),
+    false,
+  );
+}
+for (const alias of ["CommandPlusTeam", "LegalFactionManagement"] as const) {
+  expect(
+    `${alias} opens the management command page`,
+    userHasAccess(commandRoute, member(alias)),
+    true,
+  );
+}
+expect(
+  "a stored row cannot open the management command page to a Command rank",
+  userHasAccess(commandRoute, member("Command"), undefined, {
+    [commandRoute]: ["Command"],
+  }),
+  false,
+);
+expect(
+  "a stored row cannot close the management command page to CommandPlusTeam",
+  userHasAccess(commandRoute, member("CommandPlusTeam"), undefined, {
+    [commandRoute]: [],
+  }),
+  true,
+);
+expect(
+  "an admin id opens the management command page",
+  userHasAccess(commandRoute, NOBODY, ADMIN_ID),
+  true,
+);
 
 for (const alias of ["Employee", "Command", "Lieutenant", "Consultant", "HighCommand"] as const) {
   expect(
@@ -324,7 +360,7 @@ const allLabels = headerLinks.map((link) => link.label);
 const developerLabels = headerLinks
   .filter((link) => link.href && isDeveloperOnlyPath(link.href))
   .map((link) => link.label);
-const LOCKED_LABELS = ["Access Manager", ...developerLabels];
+const LOCKED_LABELS = ["Access Manager", "Command", ...developerLabels];
 expect(
   "with no rows, an employee's sidebar is every item but the locked tools",
   navLabels(member("Employee")),
@@ -333,6 +369,11 @@ expect(
 expect(
   "an employee is never offered the access manager",
   navLabels(member("Employee")).includes("Access Manager"),
+  false,
+);
+expect(
+  "an employee is never offered the management command page",
+  navLabels(member("Employee")).includes("Command"),
   false,
 );
 expect(

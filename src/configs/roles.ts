@@ -875,7 +875,10 @@ export const DEFAULT_PAGE_ROLES: readonly RoleName[] = ["Employee"];
  * the matrix, and holding a Command rank must not become a way to grant yourself
  * one.
  */
-export const ADMIN_PAGES: readonly string[] = [ROUTES.management.access];
+export const ADMIN_PAGES: readonly string[] = [
+  ROUTES.management.access,
+  ROUTES.management.command,
+];
 
 /**
  * Developer tools: pages that write the repository rather than the store.
@@ -903,9 +906,8 @@ export function isDeveloperOnlyPath(pathname: string): boolean {
  * The roles a page in `ADMIN_PAGES` opens to. Never merged into, never stored.
  *
  * The permission team, plus the roles that are granted every page by name -
- * Legal Faction Management among them, which is therefore able to open and edit
- * the matrix while never appearing in it. `canManageAccess` reads this list the
- * same way, so the page and the endpoint behind it cannot disagree.
+ * Legal Faction Management among them. `canManageAccess` reads this list too,
+ * while `ADMIN_PAGES` applies it to both fixed-policy management pages.
  */
 export const ADMIN_PAGE_ROLES: readonly RoleName[] = [
   "CommandPlusTeam",
@@ -913,7 +915,7 @@ export const ADMIN_PAGE_ROLES: readonly RoleName[] = [
 ];
 
 /**
- * Whether `pathname` is one of `ADMIN_PAGES` - the CommandPlusTeam-only tools.
+ * Whether `pathname` is one of the fixed-policy pages in `ADMIN_PAGES`.
  *
  * Prefix-matched, with the trailing `/` so that a future `/management/access-…`
  * page isn't caught by accident.

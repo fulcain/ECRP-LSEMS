@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "target": "management-command",
+  "division": {
+    "key": "command",
+    "label": "Command",
+    "description": "Command formats and links.",
+    "pages": [
+      {
+        "key": "formats",
+        "label": "Formats",
+        "purpose": "Create and organize Command formats.",
+        "groups": [
+          {
+            "label": "Formats",
+            "formats": []
+          }
+        ]
+      }
+    ]
+  }
+}

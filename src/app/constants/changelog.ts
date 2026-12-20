@@ -13,6 +13,15 @@ export type ChangeLogEntry = {
 
 export const changeLog: ChangeLogEntry[] = [
   {
+    date: "Dec 20, 2026",
+    changes: [
+      {
+        type: "feature",
+        description: "Added a new command page.",
+      },
+    ],
+  },
+  {
     date: "Nov 13, 2026",
     changes: [
       {

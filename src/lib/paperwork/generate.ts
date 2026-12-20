@@ -16,6 +16,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { DIVISIONS, ROLES, type Division } from "@/configs/roles";
+import { ROUTES } from "@/configs/routes";
 import { GENERATED_DIVISIONS } from "@/configs/generated/divisions";
 import {
   divisionRoute,
@@ -115,7 +116,7 @@ import type { PaperworkConfig } from "@/lib/paperwork/schema";
 
 ${imports}
 
-/** Every generated division's paperwork, in generated-file order. */
+/** Every generated workspace's paperwork, in generated-file order. */
 export const GENERATED_PAPERWORK: readonly PaperworkConfig[] = [
 ${entries}
 ];
@@ -163,6 +164,15 @@ type GeneratedTarget = {
 /** Where one config's page goes, without touching anything. */
 function targetFor(config: PaperworkConfig): GeneratedTarget {
   const key = config.division.key;
+  if (config.target === "management-command") {
+    return {
+      isNew: false,
+      ownsDeclaration: false,
+      supplemental: true,
+      route: ROUTES.management.command,
+    };
+  }
+
   const declared = (DIVISIONS as Record<string, Division>)[key];
   const generated = (GENERATED_DIVISIONS as Record<string, Division>)[key];
   // A hand-written division declares its route once it has a page. One with no
