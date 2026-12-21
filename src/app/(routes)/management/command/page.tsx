@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 
 import commandSeed from "@/app/constants/paperwork/generated/command.json";
-import { PaperworkWorkspace } from "@/components/paperwork/paperwork-workspace";
-import { PageContainer } from "@/components/ui/page-container";
 import type { PaperworkConfig } from "@/lib/paperwork/schema";
+import { PageContainer } from "@/components/ui/page-container";
 import {
   hasMongoPaperworkStore,
   readPaperworkConfig,
 } from "@/lib/paperwork/amu-store";
+import {
+  isLoginLogStoreConfigured,
+  readLoginEntries,
+} from "@/lib/login-store";
+import { CommandWorkspace } from "./components/CommandWorkspace";
 
 export const metadata: Metadata = {
   title: "Command",
-  description: "Command formats and links.",
+  description: "Command paperwork formats and login history.",
 };
 
 export const dynamic = "force-dynamic";
@@ -26,9 +30,22 @@ export default async function CommandPage() {
     }
   }
 
+  const logins = await readLoginEntries();
+  const loginsConfigured = isLoginLogStoreConfigured();
+  const loginsError = !logins.ok
+    ? logins.reason === "not-configured"
+      ? null
+      : "The login log could not be read from the database. Try Refresh."
+    : null;
+
   return (
     <PageContainer>
-      <PaperworkWorkspace config={config} />
+      <CommandWorkspace
+        config={config}
+        logins={logins.ok ? logins.entries : []}
+        loginsConfigured={loginsConfigured}
+        loginsError={loginsError}
+      />
     </PageContainer>
   );
 }

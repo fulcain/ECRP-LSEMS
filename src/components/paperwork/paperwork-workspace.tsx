@@ -167,6 +167,7 @@ export function PaperworkWorkspace({
   config,
   persist = true,
   showHeader = true,
+  initialPageKey,
 }: {
   config: PaperworkConfig;
   /**
@@ -176,12 +177,19 @@ export function PaperworkWorkspace({
    */
   persist?: boolean;
   showHeader?: boolean;
+  /**
+   * The page to open on. A caller that renders its own tab row (the Command
+   * page) passes the tab it selected; omitted, the first page opens.
+   */
+  initialPageKey?: string;
 }) {
   const division = config.division;
   const { medicCredentials, divisionRanks } = useMedic();
   const divisionGroupKey = govGroupKeyForDivision(division.key);
 
-  const [pageKey, setPageKey] = useState(division.pages[0]?.key ?? "");
+  const [pageKey, setPageKey] = useState(
+    initialPageKey || (division.pages[0]?.key ?? ""),
+  );
   const page = division.pages.find((entry) => entry.key === pageKey) ?? division.pages[0];
 
   // Nothing is picked until the member picks it: the cards first, the builder

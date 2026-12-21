@@ -109,10 +109,14 @@ export async function middleware(req: NextRequest) {
   const verified = await verifySessionToken(token);
   if (!verified) return redirectToLogin(req, /* expired */ true);
 
+  // A real page load is the moment the layout records a login-log visit, and
+  // the moment Discord is re-read; an RSC fetch or prefetch is neither.
+  const documentLoad = isDocumentLoad(req);
+
   // Throttled in `session-refresh.ts`; a document load uses the short window
   // (so a reload genuinely re-reads Discord), background fetches the long one.
   const outcome = await refreshSessionIfStale(token, verified, {
-    force: isDocumentLoad(req),
+    force: documentLoad,
   });
   const refreshed = outcome.ok ? outcome : null;
   const payload = refreshed?.payload ?? verified;
@@ -138,12 +142,17 @@ export async function middleware(req: NextRequest) {
    * the next navigation.
    */
   const continueToPage = (): NextResponse => {
-    if (!refreshed) return NextResponse.next();
     const headers = new Headers(req.headers);
-    headers.set(
-      "cookie",
-      replaceAuthCookie(req.headers.get("cookie"), refreshed.token),
-    );
+    if (refreshed) {
+      headers.set(
+        "cookie",
+        replaceAuthCookie(req.headers.get("cookie"), refreshed.token),
+      );
+    }
+    // Only a document load marks a visit. Any marker a client sent is replaced,
+    // so a page request cannot fake one.
+    if (documentLoad) headers.set("x-ftd-visit", "1");
+    else headers.delete("x-ftd-visit");
     return NextResponse.next({ request: { headers } });
   };
 

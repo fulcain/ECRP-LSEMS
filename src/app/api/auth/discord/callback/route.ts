@@ -10,8 +10,10 @@ import {
   readRequiredEnv,
 } from "@/app/api/auth/_helpers";
 import { DEFAULT_RETURN_TO } from "@/lib/cookies";
+import { recordLogin } from "@/lib/login-store";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 /**
  * GET /api/auth/discord/callback?code=<…>&state=<…>
@@ -91,6 +93,20 @@ export async function GET(req: NextRequest) {
       roles: member.roles,
       refreshToken: tokenResp.refresh_token,
     });
+
+    // The Command page's Logins tab. A logging failure must never block a
+    // member from signing in, so it is reported and the sign-in continues.
+    try {
+      await recordLogin({
+        discordId: user.id,
+        username: user.username,
+        globalName: user.global_name ?? null,
+        nick: member.nick ?? null,
+        roles: member.roles,
+      });
+    } catch (error) {
+      console.error("[discord/callback] login could not be recorded", error);
+    }
 
     const dest = req.nextUrl.clone();
     dest.pathname = stateData.returnTo.startsWith("/")

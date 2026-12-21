@@ -1,7 +1,8 @@
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import { ToastHost } from "@/components/ui/toast-host";
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
+import { after } from "next/server";
+import { cookies, headers } from "next/headers";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
 import { SidebarLayout } from "@/components/layout/sidebar/sidebar-layout";
@@ -20,6 +21,7 @@ import { DIVISION_ENTRIES } from "@/configs/roles";
 import { GENERATED_PAPERWORK } from "@/app/constants/paperwork/generated";
 import { hasMongoPaperworkStore, readPaperworkDivisionSummaries } from "@/lib/paperwork/amu-store";
 import { divisionSlug } from "@/lib/paperwork/schema";
+import { recordVisit } from "@/lib/login-store";
 
 export const metadata: Metadata = {
   // The brand is written down once. Every route's layout declares only its own
@@ -59,6 +61,23 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const session = await getSession();
+  // The middleware marks a real page load (not an RSC fetch or prefetch); that
+  // is a visit for the Command page's Logins tab. It runs after the response is
+  // sent, so a slow database never holds the page up.
+  if (session && (await headers()).get("x-ftd-visit") === "1") {
+    const visitor = session;
+    after(() =>
+      recordVisit({
+        discordId: visitor.discordId,
+        username: visitor.username,
+        globalName: visitor.globalName ?? null,
+        nick: visitor.nick ?? null,
+        roles: visitor.roles,
+      }).catch((error) => {
+        console.error("[login-log] visit could not be recorded", error);
+      }),
+    );
+  }
   const memberRank = session
     ? resolveMemberIdentity(session.roles).rankLabel
     : null;
