@@ -15,6 +15,7 @@
 import { MongoClient, type Collection } from "mongodb";
 
 import { resolveMemberIdentity } from "@/lib/member-identity";
+import { memberDisplayName } from "@/lib/member-name";
 
 const DB_NAME = "ecrp_lsems";
 const COLLECTION_NAME = "login_logs";
@@ -79,10 +80,9 @@ async function collection(): Promise<Collection<LoginEntry>> {
   return entries;
 }
 
-/** The name people know the member by: global name, then nickname, then username. */
+/** The member's IC name, the same name the sidebar shows: nickname, then global name, then username. */
 export function loginName(session: LoginSession): string {
-  const name =
-    session.globalName?.trim() || session.nick?.trim() || session.username;
+  const name = memberDisplayName(session) ?? session.username;
   return name.slice(0, 80);
 }
 
