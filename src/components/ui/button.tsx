@@ -5,18 +5,18 @@ import { Loader2 } from "lucide-react";
 import * as React from "react";
 
 const buttonVariants = cva(
-  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-invalid:ring-destructive/20 aria-invalid:border-destructive",
+  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none aria-invalid:ring-destructive/20 aria-invalid:border-destructive",
   {
     variants: {
       // Every variant reads a token. Hardcoding `blue-600` here is what made a
       // "primary" action blue in a button and near-white in a badge.
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,white_22%,transparent),0_10px_28px_-14px_color-mix(in_oklch,var(--primary)_80%,transparent)] hover:brightness-110",
+          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,white_22%,transparent)] hover:brightness-110",
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-[color-mix(in_oklch,var(--destructive)_90%,var(--surface))]",
         outline:
-          "border border-border/80 bg-surface-raised text-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_6%,transparent),0_6px_18px_-12px_color-mix(in_oklch,var(--primary)_50%,transparent)] hover:border-primary/40 hover:bg-surface-hover hover:text-foreground",
+          "border border-border/80 bg-surface-raised text-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_6%,transparent)] hover:border-primary/40 hover:bg-surface-hover hover:text-foreground",
         secondary:
           "border border-border/70 bg-secondary text-secondary-foreground shadow-xs hover:border-primary/30 hover:bg-surface-hover",
         ghost:

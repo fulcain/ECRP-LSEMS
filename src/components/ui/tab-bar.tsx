@@ -130,9 +130,7 @@ export function TabBar<T extends string>({
   const items = tabs.map(({ value, label, icon, accent, href }, index) => {
     const isActive = active === value;
     const classes = cn(
-      // The focus ring is on the tab itself, not only the row: keyboard users
-      // move between tabs, and a scaled active pill is the only visual cue.
-      "flex cursor-pointer items-center border transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "flex cursor-pointer items-center border transition-colors duration-200 outline-none",
       variant.tab,
       isActive ? cn(accent ?? ACTIVE_FALLBACK, "shadow-sm") : INACTIVE,
     );
