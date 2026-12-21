@@ -1,4 +1,4 @@
-import { Loader2 } from "lucide-react";
+import { LoadingScreen } from "@/components/ui/loading-screen";
 
 /**
  * The page-level loading state. Server components read the store on every
@@ -6,14 +6,5 @@ import { Loader2 } from "lucide-react";
  * page on screen with no sign anything is happening.
  */
 export default function Loading() {
-  return (
-    <div
-      role="status"
-      aria-label="Loading page"
-      className="flex min-h-screen items-center justify-center"
-    >
-      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-      <span className="sr-only">Loading page…</span>
-    </div>
-  );
+  return <LoadingScreen label="Loading page" />;
 }

@@ -157,7 +157,7 @@ export function EmrDischargeCard() {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex items-center gap-2 rounded-lg border border-border/40 bg-surface-hover/30 px-3 py-2">
+        <div className="flex items-center gap-2 rounded-lg border border-border/40 bg-surface-hover px-3 py-2">
           <span className="text-[11px] text-muted-foreground">Title:</span>
           <code className="text-xs font-mono text-foreground/80">{DISCHARGE_EMAIL_TITLE}</code>
           <button

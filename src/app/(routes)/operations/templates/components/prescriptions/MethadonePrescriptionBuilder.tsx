@@ -108,7 +108,7 @@ function CredentialField({
           readOnly={!editing}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className={editing ? undefined : "bg-muted/40"}
+          className={editing ? undefined : "bg-muted"}
         />
         <Button
           type="button"
@@ -426,7 +426,7 @@ export function MethadonePrescriptionBuilder() {
                 placeholder="1 box"
               />
             </BuilderField>
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border bg-background/40 p-3">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border bg-background p-3">
               <Checkbox
                 checked={educated}
                 onCheckedChange={(checked) => setEducated(checked === true)}
@@ -488,7 +488,7 @@ export function MethadonePrescriptionBuilder() {
                   Copy entry
                 </Button>
               </div>
-              <pre className="max-h-40 overflow-auto rounded-xl border border-border bg-background/50 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-foreground">
+              <pre className="max-h-40 overflow-auto rounded-xl border border-border bg-background p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-foreground">
                 {profileEntry}
               </pre>
             </div>

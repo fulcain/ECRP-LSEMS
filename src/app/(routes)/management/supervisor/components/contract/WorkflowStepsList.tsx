@@ -194,7 +194,7 @@ function StepRow({
     !hasPersonnelFileIndexAction;
 
   return (
-    <li className="rounded-lg border border-border bg-background/50 p-4 transition-colors hover:border-border">
+    <li className="rounded-lg border border-border bg-background p-4 transition-colors hover:border-border">
       <div className="flex items-start gap-3">
         <button
           type="button"
@@ -382,7 +382,7 @@ type OOCRowProps = {
 
 function OOCRow({ item, isDone, onToggle }: OOCRowProps) {
   return (
-    <li className="rounded-lg border border-border bg-background/50 p-4 transition-colors hover:border-border">
+    <li className="rounded-lg border border-border bg-background p-4 transition-colors hover:border-border">
       <div className="flex items-start gap-3">
         <button
           type="button"

@@ -492,7 +492,7 @@ export function ResignationProcessor() {
 
       {/* Credentials Warning */}
       {isCredentialsEmpty && (
-        <div className="flex items-center gap-3 rounded-xl border border-amber-300/20 dark:border-amber-500/20 bg-amber-50 dark:bg-amber-500/10 p-4">
+        <div className="flex items-center gap-3 rounded-xl border border-amber-300/20 dark:border-amber-500/20 bg-amber-50 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] p-4">
           <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
           <div>
             <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
@@ -548,8 +548,8 @@ export function ResignationProcessor() {
                   className={`flex-1 rounded-md border px-3 py-2 text-sm font-medium transition-colors ${
                     dischargeType === type
                       ? type === "Honorable"
-                        ? "border-emerald-300/40 dark:border-emerald-500/40 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300"
-                        : "border-red-300/40 dark:border-red-500/40 bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300"
+                        ? "border-emerald-300/40 dark:border-emerald-500/40 bg-emerald-100 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_20%,var(--surface))] text-emerald-700 dark:text-emerald-300"
+                        : "border-red-300/40 dark:border-red-500/40 bg-red-100 dark:bg-[color-mix(in_oklch,var(--color-red-500)_20%,var(--surface))] text-red-700 dark:text-red-300"
                       : "border-border bg-surface-raised text-muted-foreground hover:bg-surface-hover hover:text-foreground"
                   }`}
                 >
@@ -678,7 +678,7 @@ export function ResignationProcessor() {
             return (
               <li
                 key={step.id}
-                className={`rounded-lg border bg-background/50 p-4 transition-colors ${
+                className={`rounded-lg border bg-background p-4 transition-colors ${
                   step.warning
                     ? "border-red-300/20 dark:border-red-500/20 hover:border-red-500/40"
                     : "border-border hover:border-border"
@@ -797,7 +797,7 @@ export function ResignationProcessor() {
                                 );
                                 copyPlain(step.titleText!);
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-md border border-emerald-300/30 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-700 dark:text-emerald-300 transition-colors hover:bg-emerald-500/20 hover:text-emerald-800 dark:hover:text-emerald-200"
+                              className="inline-flex items-center gap-1.5 rounded-md border border-emerald-300/30 dark:border-emerald-500/30 bg-emerald-50 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_10%,var(--surface))] px-2.5 py-1 text-xs text-emerald-700 dark:text-emerald-300 transition-colors hover:bg-[color-mix(in_oklch,var(--color-emerald-500)_20%,var(--surface))] hover:text-emerald-800 dark:hover:text-emerald-200"
                             >
                               <Copy className="h-3 w-3" />
                               Copy Title
@@ -833,7 +833,7 @@ export function ResignationProcessor() {
                                   },
                                 });
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-md border border-indigo-300/30 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 px-2.5 py-1 text-xs text-indigo-700 dark:text-indigo-300 transition-colors hover:bg-indigo-500/20 hover:text-indigo-800 dark:hover:text-indigo-200"
+                              className="inline-flex items-center gap-1.5 rounded-md border border-indigo-300/30 dark:border-indigo-500/30 bg-indigo-50 dark:bg-[color-mix(in_oklch,var(--color-indigo-500)_10%,var(--surface))] px-2.5 py-1 text-xs text-indigo-700 dark:text-indigo-300 transition-colors hover:bg-[color-mix(in_oklch,var(--color-indigo-500)_20%,var(--surface))] hover:text-indigo-800 dark:hover:text-indigo-200"
                             >
                               <ExternalLink className="h-3 w-3" />
                               {step.action.label}
@@ -844,7 +844,7 @@ export function ResignationProcessor() {
                               href={step.secondaryAction.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-md border border-indigo-300/30 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 px-2.5 py-1 text-xs text-indigo-700 dark:text-indigo-300 transition-colors hover:bg-indigo-500/20 hover:text-indigo-800 dark:hover:text-indigo-200"
+                              className="inline-flex items-center gap-1.5 rounded-md border border-indigo-300/30 dark:border-indigo-500/30 bg-indigo-50 dark:bg-[color-mix(in_oklch,var(--color-indigo-500)_10%,var(--surface))] px-2.5 py-1 text-xs text-indigo-700 dark:text-indigo-300 transition-colors hover:bg-[color-mix(in_oklch,var(--color-indigo-500)_20%,var(--surface))] hover:text-indigo-800 dark:hover:text-indigo-200"
                             >
                               <ExternalLink className="h-3 w-3" />
                               {step.secondaryAction.label}
@@ -881,7 +881,7 @@ export function ResignationProcessor() {
             return (
               <li
                 key={item.id}
-                className="rounded-xl border border-border bg-surface-raised/60 p-4 transition-colors hover:border-primary/30"
+                className="rounded-xl border border-border bg-surface-raised p-4 transition-colors hover:border-primary/30"
               >
                 <div className="flex items-start gap-3">
                   <button
@@ -951,7 +951,7 @@ export function ResignationProcessor() {
                                 item.copyText,
                               );
                             }}
-                            className="inline-flex items-center gap-1.5 rounded-md border border-indigo-300/30 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 px-2.5 py-1 text-xs text-indigo-700 dark:text-indigo-300 transition-colors hover:bg-indigo-500/20 hover:text-indigo-800 dark:hover:text-indigo-200"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-indigo-300/30 dark:border-indigo-500/30 bg-indigo-50 dark:bg-[color-mix(in_oklch,var(--color-indigo-500)_10%,var(--surface))] px-2.5 py-1 text-xs text-indigo-700 dark:text-indigo-300 transition-colors hover:bg-[color-mix(in_oklch,var(--color-indigo-500)_20%,var(--surface))] hover:text-indigo-800 dark:hover:text-indigo-200"
                           >
                             <ExternalLink className="h-3 w-3" />
                             {item.action.label}

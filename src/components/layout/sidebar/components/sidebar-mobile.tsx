@@ -21,7 +21,7 @@ export function SidebarMobile({ headerLinks, memberRank }: SidebarMobileProps) {
       <Sheet>
         <SheetTrigger asChild>
           <Button
-            className="fixed left-[max(0.75rem,env(safe-area-inset-left))] top-[max(0.75rem,env(safe-area-inset-top))] z-50 h-10 w-10 rounded-xl border-border bg-background/90 p-0 text-foreground shadow-lg backdrop-blur-md hover:bg-surface-hover"
+            className="fixed left-[max(0.75rem,env(safe-area-inset-left))] top-[max(0.75rem,env(safe-area-inset-top))] z-50 h-10 w-10 rounded-xl border-border bg-background p-0 text-foreground shadow-lg backdrop-blur-md hover:bg-surface-hover"
             aria-label="Open navigation menu"
             variant="outline"
             size="icon"

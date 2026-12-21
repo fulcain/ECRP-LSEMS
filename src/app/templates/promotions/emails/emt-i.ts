@@ -6,7 +6,7 @@ export const emtIEmailTemplate: PromotionEmailDefinition = {
   rankLabel: "EMT-Intermediate",
   accent: "from-blue-500/25 via-indigo-500/15 to-transparent",
   border: "border-blue-300/30 dark:border-blue-400/30",
-  badge: "bg-blue-100 dark:bg-blue-500/20 text-blue-100 ring-1 ring-blue-400/40",
+  badge: "bg-blue-100 dark:bg-[color-mix(in_oklch,var(--color-blue-500)_20%,var(--surface))] text-blue-100 ring-1 ring-blue-400/40",
   renderBody: ({ personnelName, title, medicName, medicRank, medicSignature }) => {
     const displayName = personnelName || "[i]NAME[/i]";
     const signatureImg = medicSignature

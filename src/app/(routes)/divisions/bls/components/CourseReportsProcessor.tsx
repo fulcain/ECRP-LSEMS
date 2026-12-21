@@ -550,7 +550,7 @@ export function CourseReportsProcessor({
               <div className="space-y-4">
                 {/* ── Date & Time ── */}
                 <div
-                  className="cr-animate-fade-up space-y-4 rounded-xl border border-border bg-surface-hover/40 p-4"
+                  className="cr-animate-fade-up space-y-4 rounded-xl border border-border bg-surface-hover p-4"
                   key={reportType + "-datetime"}
                 >
                   <p className="text-xs font-semibold tracking-[0.18em] text-cyan-700 dark:text-cyan-300 uppercase">
@@ -611,14 +611,14 @@ export function CourseReportsProcessor({
 
                 {/* ── Instructor ── */}
                 <div
-                  className="cr-animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover/40 p-4"
+                  className="cr-animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover p-4"
                   key={reportType + "-instructor"}
                 >
                   <p className="text-xs font-semibold tracking-[0.18em] text-cyan-700 dark:text-cyan-300 uppercase">
                     Instructor
                   </p>
 
-                  <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-surface-hover/60 px-3 py-2 text-sm text-foreground transition-all duration-200 hover:border-cyan-500/40 hover:bg-cyan-50/20 dark:hover:bg-cyan-950/20">
+                  <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-surface-hover px-3 py-2 text-sm text-foreground transition-all duration-200 hover:border-cyan-500/40 hover:bg-[color-mix(in_oklch,var(--color-cyan-50)_20%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-cyan-950)_20%,var(--surface))]">
                     <input
                       type="checkbox"
                       checked={isMe}
@@ -628,7 +628,7 @@ export function CourseReportsProcessor({
                     <span>
                       It&apos;s me - auto-fill my rank &amp; name
                       {meInstructor && (
-                        <span className="ml-2 rounded-md bg-cyan-100 dark:bg-cyan-500/15 px-1.5 py-0.5 font-mono text-xs text-cyan-700 dark:text-cyan-300">
+                        <span className="ml-2 rounded-md bg-cyan-100 dark:bg-[color-mix(in_oklch,var(--color-cyan-500)_15%,var(--surface))] px-1.5 py-0.5 font-mono text-xs text-cyan-700 dark:text-cyan-300">
                           {meInstructor}
                         </span>
                       )}
@@ -674,7 +674,7 @@ export function CourseReportsProcessor({
                 {/* ── Officer(s) name (OTS only) ── */}
                 {reportType === "ots" && (
                   <div
-                    className="cr-animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover/40 p-4"
+                    className="cr-animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover p-4"
                     key={reportType + "-officers"}
                   >
                     <p className="text-xs font-semibold tracking-[0.18em] text-violet-700 dark:text-violet-300 uppercase">
@@ -702,7 +702,7 @@ export function CourseReportsProcessor({
                 {/* ── Students (OTS only) ── */}
                 {reportType === "ots" && (
                   <div
-                    className="cr-animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover/40 p-4"
+                    className="cr-animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover p-4"
                     key={reportType + "-students"}
                   >
                     <p className="text-xs font-semibold tracking-[0.18em] text-violet-700 dark:text-violet-300 uppercase">
@@ -717,7 +717,7 @@ export function CourseReportsProcessor({
                             className="cr-animate-fade-up flex flex-wrap items-center gap-2"
                             style={{ animationDelay: `${index * 0.05}s` }}
                           >
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface-hover/50 font-mono text-xs text-muted-foreground">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface-hover font-mono text-xs text-muted-foreground">
                               {index + 1}
                             </span>
                             <Input
@@ -754,7 +754,7 @@ export function CourseReportsProcessor({
                                 onClick={addStudent}
                                 size="icon"
                                 title="Add student"
-                                className="h-10 w-10 shrink-0 bg-violet-100 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300 ring-1 ring-violet-300/30 dark:ring-violet-500/30 transition-all duration-200 hover:scale-[1.02] hover:bg-violet-500/30 hover:text-violet-800 dark:hover:text-violet-200"
+                                className="h-10 w-10 shrink-0 bg-violet-100 dark:bg-[color-mix(in_oklch,var(--color-violet-500)_15%,var(--surface))] text-violet-700 dark:text-violet-300 ring-1 ring-violet-300/30 dark:ring-violet-500/30 transition-all duration-200 hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--color-violet-500)_30%,var(--surface))] hover:text-violet-800 dark:hover:text-violet-200"
                               >
                                 <Plus className="h-4 w-4" />
                               </Button>
@@ -765,7 +765,7 @@ export function CourseReportsProcessor({
                                 onClick={() => removeStudent(index)}
                                 size="icon"
                                 variant="ghost"
-                                className="h-10 w-10 shrink-0 text-red-600 dark:text-red-400 transition-all duration-200 hover:scale-[1.02] hover:bg-red-50/40 dark:hover:bg-red-950/40 hover:text-red-300"
+                                className="h-10 w-10 shrink-0 text-red-600 dark:text-red-400 transition-all duration-200 hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--color-red-50)_40%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-red-950)_40%,var(--surface))] hover:text-red-300"
                               >
                                 <X className="h-4 w-4" />
                               </Button>
@@ -787,7 +787,7 @@ export function CourseReportsProcessor({
                 {/* ── Location (joint/normal only) ── */}
                 {reportType !== "ots" && (
                   <div
-                    className="cr-animate-fade-up space-y-2 rounded-xl border border-border bg-surface-hover/40 p-4"
+                    className="cr-animate-fade-up space-y-2 rounded-xl border border-border bg-surface-hover p-4"
                     key={reportType + "-location"}
                   >
                     <p className="text-xs font-semibold tracking-[0.18em] text-cyan-700 dark:text-cyan-300 uppercase">
@@ -814,7 +814,7 @@ export function CourseReportsProcessor({
                 {/* ── Course Graduates (joint/normal only) ── */}
                 {reportType !== "ots" && (
                   <div
-                    className="cr-animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover/40 p-4"
+                    className="cr-animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover p-4"
                     key={reportType + "-graduates"}
                   >
                     <p className="text-xs font-semibold tracking-[0.18em] text-red-700 dark:text-red-300 uppercase">
@@ -829,7 +829,7 @@ export function CourseReportsProcessor({
                             className="cr-animate-fade-up flex flex-wrap items-center gap-2"
                             style={{ animationDelay: `${index * 0.05}s` }}
                           >
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface-hover/50 font-mono text-xs text-muted-foreground">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface-hover font-mono text-xs text-muted-foreground">
                               {index + 1}
                             </span>
                             <Input
@@ -868,7 +868,7 @@ export function CourseReportsProcessor({
                                 onClick={addGraduate}
                                 size="icon"
                                 title="Add graduate"
-                                className="h-10 w-10 shrink-0 bg-red-100 dark:bg-red-500/15 text-red-700 dark:text-red-300 ring-1 ring-red-300/30 dark:ring-red-500/30 transition-all duration-200 hover:scale-[1.02] hover:bg-red-500/30 hover:text-red-800 dark:hover:text-red-200"
+                                className="h-10 w-10 shrink-0 bg-red-100 dark:bg-[color-mix(in_oklch,var(--color-red-500)_15%,var(--surface))] text-red-700 dark:text-red-300 ring-1 ring-red-300/30 dark:ring-red-500/30 transition-all duration-200 hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--color-red-500)_30%,var(--surface))] hover:text-red-800 dark:hover:text-red-200"
                               >
                                 <Plus className="h-4 w-4" />
                               </Button>
@@ -879,7 +879,7 @@ export function CourseReportsProcessor({
                                 onClick={() => removeGraduate(index)}
                                 size="icon"
                                 variant="ghost"
-                                className="h-10 w-10 shrink-0 text-red-600 dark:text-red-400 transition-all duration-200 hover:scale-[1.02] hover:bg-red-50/40 dark:hover:bg-red-950/40 hover:text-red-300"
+                                className="h-10 w-10 shrink-0 text-red-600 dark:text-red-400 transition-all duration-200 hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--color-red-50)_40%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-red-950)_40%,var(--surface))] hover:text-red-300"
                               >
                                 <X className="h-4 w-4" />
                               </Button>
@@ -902,7 +902,7 @@ export function CourseReportsProcessor({
 
                 {/* ── Confirmation (funds, gov money, receipts) ── */}
                 <div
-                  className="cr-animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover/40 p-4"
+                  className="cr-animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover p-4"
                   key={reportType + "-guide"}
                 >
                   <p className="text-xs font-semibold tracking-[0.18em] text-cyan-700 dark:text-cyan-300 uppercase">
@@ -946,7 +946,7 @@ export function CourseReportsProcessor({
 
                   <div className="space-y-2">
                     {reportType !== "joint" && (
-                      <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-surface-hover/60 px-3 py-2 text-sm text-foreground transition-all duration-200 hover:border-emerald-500/40 hover:bg-emerald-50/20 dark:hover:bg-emerald-950/20">
+                      <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-surface-hover px-3 py-2 text-sm text-foreground transition-all duration-200 hover:border-emerald-500/40 hover:bg-[color-mix(in_oklch,var(--color-emerald-50)_20%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-emerald-950)_20%,var(--surface))]">
                         <input
                           type="checkbox"
                           checked={moneyGivenToGovernment}
@@ -964,7 +964,7 @@ export function CourseReportsProcessor({
                       </label>
                     )}
                     {reportType !== "ots" && (
-                      <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-surface-hover/60 px-3 py-2 text-sm text-foreground transition-all duration-200 hover:border-emerald-500/40 hover:bg-emerald-50/20 dark:hover:bg-emerald-950/20">
+                      <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-surface-hover px-3 py-2 text-sm text-foreground transition-all duration-200 hover:border-emerald-500/40 hover:bg-[color-mix(in_oklch,var(--color-emerald-50)_20%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-emerald-950)_20%,var(--surface))]">
                         <input
                           type="checkbox"
                           checked={guideEmailSent}
@@ -994,7 +994,7 @@ export function CourseReportsProcessor({
                             "_blank",
                           )
                         }
-                        className="border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-cyan-500/40 hover:bg-cyan-50/20 dark:hover:bg-cyan-950/20 hover:text-cyan-800 dark:hover:text-cyan-200"
+                        className="border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-cyan-500/40 hover:bg-[color-mix(in_oklch,var(--color-cyan-50)_20%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-cyan-950)_20%,var(--surface))] hover:text-cyan-800 dark:hover:text-cyan-200"
                       >
                         <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
                         Open Guide Topic
@@ -1011,7 +1011,7 @@ export function CourseReportsProcessor({
                             "noopener,noreferrer",
                           )
                         }
-                        className="border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-cyan-500/40 hover:bg-cyan-50/20 dark:hover:bg-cyan-950/20 hover:text-cyan-800 dark:hover:text-cyan-200"
+                        className="border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-cyan-500/40 hover:bg-[color-mix(in_oklch,var(--color-cyan-50)_20%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-cyan-950)_20%,var(--surface))] hover:text-cyan-800 dark:hover:text-cyan-200"
                       >
                         <BookOpen className="mr-1.5 h-3.5 w-3.5" />
                         BLS Quick Guide
@@ -1098,7 +1098,7 @@ export function CourseReportsProcessor({
                     onClick={handleCopyAndOpen}
                     variant="outline"
                     size="default"
-                    className="border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-cyan-500/40 hover:bg-cyan-50/20 dark:hover:bg-cyan-950/20 hover:text-cyan-800 dark:hover:text-cyan-200 active:scale-[0.98]"
+                    className="border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-cyan-500/40 hover:bg-[color-mix(in_oklch,var(--color-cyan-50)_20%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-cyan-950)_20%,var(--surface))] hover:text-cyan-800 dark:hover:text-cyan-200 active:scale-[0.98]"
                   >
                     <ExternalLink className="h-4 w-4" />
                     Copy &amp; Open Report

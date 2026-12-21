@@ -222,7 +222,7 @@ export default function CivilianRideAlongForm() {
         <CivilianRideAlongGuideline />
 
         {/* === Applicant === */}
-        <Card className="border-0 shadow-none bg-muted/30">
+        <Card className="border-0 shadow-none bg-muted">
           <CardContent className="p-4 space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="ridealong-applicant-name" className="text-xs text-muted-foreground flex items-center gap-1.5">
@@ -366,7 +366,7 @@ export default function CivilianRideAlongForm() {
         </div>
 
         {/* === Action Bar === */}
-        <div className="bg-background/95 backdrop-blur-sm border rounded-lg p-3 flex flex-wrap gap-2 justify-center md:justify-start shadow-lg">
+        <div className="bg-background backdrop-blur-sm border rounded-lg p-3 flex flex-wrap gap-2 justify-center md:justify-start shadow-lg">
           <Button
             asChild
             variant="outline"

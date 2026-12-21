@@ -5,7 +5,7 @@ export const pendingContractTemplate: REDTemplateDefinition = {
   label: "Pending Employment Contract",
   accent: "from-rose-500/25 via-pink-500/15 to-transparent",
   border: "border-rose-300/30 dark:border-rose-400/30",
-  badge: "bg-rose-100 dark:bg-rose-500/20 text-rose-100 ring-1 ring-rose-400/40",
+  badge: "bg-rose-100 dark:bg-[color-mix(in_oklch,var(--color-rose-500)_20%,var(--surface))] text-rose-100 ring-1 ring-rose-400/40",
   titleTag: "[PENDING CONTRACT] LSEMS Application",
   renderBody: ({ applicant, medicName, medicRank, medicSignature }) => {
     const signatureImg = medicSignature

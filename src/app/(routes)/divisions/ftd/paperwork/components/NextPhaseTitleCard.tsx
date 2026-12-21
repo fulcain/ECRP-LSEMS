@@ -329,7 +329,7 @@ export function NextPhaseTitleCard() {
 
           {/* Preview the full title that will be copied */}
           {resolvedTitle && (
-            <div className="rounded-md border bg-muted/30 px-3 py-2 text-xs">
+            <div className="rounded-md border bg-muted px-3 py-2 text-xs">
               <span className="text-muted-foreground">Copies as: </span>
               <code className="text-foreground font-mono text-[11px]">
                 {fullTitle}
@@ -343,7 +343,7 @@ export function NextPhaseTitleCard() {
           )}
 
           {safeNextPhaseDropdown === "pending-mandatory" && (
-            <div className="text-xs rounded-md border border-amber-300/20 dark:border-amber-500/20 bg-amber-500/5 px-3 py-2 text-amber-700 dark:text-amber-300">
+            <div className="text-xs rounded-md border border-amber-300/20 dark:border-amber-500/20 bg-[color-mix(in_oklch,var(--color-amber-500)_5%,var(--surface))] px-3 py-2 text-amber-700 dark:text-amber-300">
               Go to the Next Session Focus Section and choose amount of
               Additional Mandatories they have to do.
             </div>

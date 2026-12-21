@@ -334,7 +334,7 @@ export function AccessMatrixEditor({
     <div className="space-y-5">
 
       {!configured && (
-        <div className="flex items-start gap-3 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+        <div className="flex items-start gap-3 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="space-y-1">
             <p className="font-medium">No permission store is connected yet.</p>
@@ -354,7 +354,7 @@ export function AccessMatrixEditor({
       )}
 
       {configured && !writable && (
-        <div className="flex items-start gap-3 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+        <div className="flex items-start gap-3 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="space-y-1">
             <p className="font-medium">The store is read-only from here.</p>
@@ -382,7 +382,7 @@ export function AccessMatrixEditor({
       </p>
 
       {inertOverrides.length > 0 && (
-        <div className="flex flex-wrap items-start gap-3 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+        <div className="flex flex-wrap items-start gap-3 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="flex-1 space-y-1">
             <p className="font-medium">
@@ -414,7 +414,7 @@ export function AccessMatrixEditor({
       )}
 
       {conflict && (
-        <div className="flex flex-wrap items-start gap-3 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+        <div className="flex flex-wrap items-start gap-3 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="flex-1 space-y-1">
             <p className="font-medium">
@@ -438,7 +438,7 @@ export function AccessMatrixEditor({
       )}
 
       {writeAccess === "unauthorized" && (
-        <div className="flex items-start gap-3 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+        <div className="flex items-start gap-3 rounded-xl border border-destructive/40 bg-[color-mix(in_oklch,var(--destructive)_10%,var(--surface))] px-4 py-3 text-sm text-destructive">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="space-y-1">
             <p className="font-medium">The write token is being refused.</p>
@@ -520,7 +520,7 @@ export function AccessMatrixEditor({
                               className={cn(
                                 "inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-medium",
                                 inert
-                                  ? "border-amber-300/50 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
+                                  ? "border-amber-300/50 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-300"
                                   : "border-border bg-surface-hover text-foreground",
                               )}
                               title={
@@ -572,7 +572,7 @@ export function AccessMatrixEditor({
         ))}
       </div>
 
-      <div className="sticky bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/60 bg-surface/95 px-4 py-3 shadow-lg backdrop-blur">
+      <div className="sticky bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/60 bg-surface px-4 py-3 shadow-lg backdrop-blur">
         <p className="text-xs text-muted-foreground">
           {dirty
             ? `${changedRoutes.length} ${changedRoutes.length === 1 ? "entry" : "entries"} changed, not saved.`

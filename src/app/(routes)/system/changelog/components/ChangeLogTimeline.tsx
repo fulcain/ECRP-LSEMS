@@ -20,12 +20,12 @@ const CATEGORY_META: Record<
 > = {
   feature: {
     label: "Feature",
-    chip: "border-success/30 bg-success/10 text-success",
+    chip: "border-success/30 bg-[color-mix(in_oklch,var(--success)_10%,var(--surface))] text-success",
     icon: <Sparkles className="h-3 w-3" />,
   },
   change: {
     label: "Change",
-    chip: "border-info/30 bg-info/10 text-info",
+    chip: "border-info/30 bg-[color-mix(in_oklch,var(--info)_10%,var(--surface))] text-info",
     icon: <Zap className="h-3 w-3" />,
   },
 };
@@ -85,7 +85,9 @@ export function ChangeLogTimeline({ log }: ChangeLogTimelineProps) {
               <span
                 className={cn(
                   "rounded-md px-1.5 py-0.5 text-[11px] tabular-nums",
-                  isActive ? "bg-primary-foreground/15" : "bg-surface-hover",
+                  isActive
+                    ? "bg-[color-mix(in_oklch,var(--primary-foreground)_16%,var(--primary))]"
+                    : "bg-surface-hover",
                 )}
               >
                 {count}

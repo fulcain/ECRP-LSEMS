@@ -149,7 +149,7 @@ export function FtoManagementCard() {
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <div className="rounded-lg border border-border/40 bg-surface-hover/30 p-3 flex flex-wrap gap-2 justify-center md:justify-start">
+          <div className="rounded-lg border border-border/40 bg-surface-hover p-3 flex flex-wrap gap-2 justify-center md:justify-start">
             <Button
               size="sm"
               variant="secondary"

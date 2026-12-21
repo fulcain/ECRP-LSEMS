@@ -66,42 +66,42 @@
   --card-foreground: oklch(0.25 0.02 255);
   --popover: oklch(0.995 0.002 250);
   --popover-foreground: oklch(0.25 0.02 255);
-  --primary: oklch(0.52 0.16 255);
-  --primary-foreground: oklch(0.99 0.002 250);
+  --primary: oklch(0.55 0.21 27);
+  --primary-foreground: oklch(0.99 0.004 30);
   --secondary: oklch(0.955 0.006 250);
   --secondary-foreground: oklch(0.3 0.02 255);
   --muted: oklch(0.955 0.006 250);
   --muted-foreground: oklch(0.5 0.02 252);
-  --accent: oklch(0.94 0.02 250);
-  --accent-foreground: oklch(0.35 0.06 252);
+  --accent: oklch(0.94 0.03 27);
+  --accent-foreground: oklch(0.4 0.12 27);
   --destructive: oklch(0.55 0.21 25);
 
   /* Status colours. Anything that communicates a state reads one of these, so
      "success" is the same green on a badge, a banner and a table row. */
   --success: oklch(0.55 0.13 160);
   --warning: oklch(0.68 0.14 75);
-  --info: oklch(0.55 0.12 235);
+  --info: oklch(0.58 0.18 35);
 
   --border: oklch(0.9 0.01 252);
   --input: oklch(0.9 0.01 252);
-  --ring: oklch(0.55 0.15 252);
+  --ring: oklch(0.58 0.2 27);
   /* Discord's own brand colour, declared once so the sign-in button and any
      future Discord affordance cannot drift apart. */
   --discord: #5865f2;
   --discord-hover: #4752c4;
-  --chart-1: oklch(0.52 0.16 255);
+  --chart-1: oklch(0.55 0.21 27);
   --chart-2: oklch(0.55 0.13 170);
   --chart-3: oklch(0.4 0.06 252);
   --chart-4: oklch(0.7 0.18 80);
   --chart-5: oklch(0.55 0.15 350);
   --sidebar: oklch(0.965 0.005 250);
   --sidebar-foreground: oklch(0.25 0.02 255);
-  --sidebar-primary: oklch(0.52 0.16 255);
-  --sidebar-primary-foreground: oklch(0.99 0.002 250);
-  --sidebar-accent: oklch(0.93 0.008 250);
-  --sidebar-accent-foreground: oklch(0.3 0.02 255);
+  --sidebar-primary: oklch(0.55 0.21 27);
+  --sidebar-primary-foreground: oklch(0.99 0.004 30);
+  --sidebar-accent: oklch(0.94 0.025 27);
+  --sidebar-accent-foreground: oklch(0.38 0.1 27);
   --sidebar-border: oklch(0.9 0.01 252);
-  --sidebar-ring: oklch(0.55 0.15 252);
+  --sidebar-ring: oklch(0.58 0.2 27);
   --scrollbar-thumb: oklch(0.8 0.012 252);
   --scrollbar-thumb-hover: oklch(0.72 0.015 252);
 }
@@ -121,40 +121,40 @@
   --card-foreground: oklch(0.92 0.005 255);
   --popover: oklch(0.17 0.014 252);
   --popover-foreground: oklch(0.92 0.005 255);
-  --primary: oklch(0.68 0.17 252);
-  --primary-foreground: oklch(0.11 0.01 260);
+  --primary: oklch(0.63 0.22 27);
+  --primary-foreground: oklch(0.99 0.004 30);
   --secondary: oklch(0.19 0.015 252);
   --secondary-foreground: oklch(0.88 0.005 255);
   --muted: oklch(0.19 0.015 252);
   --muted-foreground: oklch(0.58 0.025 252);
-  --accent: oklch(0.28 0.05 252);
-  --accent-foreground: oklch(0.82 0.04 252);
+  --accent: oklch(0.28 0.06 27);
+  --accent-foreground: oklch(0.88 0.05 30);
   --destructive: oklch(0.52 0.22 20);
 
   /* Status colours. Anything that communicates a state reads one of these, so
      "success" is the same green on a badge, a banner and a table row. */
   --success: oklch(0.72 0.15 165);
   --warning: oklch(0.8 0.15 80);
-  --info: oklch(0.72 0.12 230);
+  --info: oklch(0.7 0.18 35);
 
   --border: oklch(0.22 0.015 252);
   --input: oklch(0.22 0.015 252);
-  --ring: oklch(0.6 0.18 252);
+  --ring: oklch(0.65 0.21 27);
   --discord: #5865f2;
   --discord-hover: #4752c4;
-  --chart-1: oklch(0.68 0.17 252);
+  --chart-1: oklch(0.63 0.22 27);
   --chart-2: oklch(0.65 0.14 170);
   --chart-3: oklch(0.4 0.06 252);
   --chart-4: oklch(0.7 0.2 80);
   --chart-5: oklch(0.55 0.15 350);
   --sidebar: oklch(0.14 0.01 252);
   --sidebar-foreground: oklch(0.92 0.005 255);
-  --sidebar-primary: oklch(0.68 0.17 252);
-  --sidebar-primary-foreground: oklch(0.11 0.01 260);
-  --sidebar-accent: oklch(0.19 0.015 252);
+  --sidebar-primary: oklch(0.63 0.22 27);
+  --sidebar-primary-foreground: oklch(0.99 0.004 30);
+  --sidebar-accent: oklch(0.2 0.03 27);
   --sidebar-accent-foreground: oklch(0.88 0.005 255);
   --sidebar-border: oklch(0.22 0.015 252);
-  --sidebar-ring: oklch(0.6 0.18 252);
+  --sidebar-ring: oklch(0.65 0.21 27);
   --scrollbar-thumb: oklch(0.25 0.02 252);
   --scrollbar-thumb-hover: oklch(0.32 0.02 252);
 }
@@ -370,6 +370,20 @@
   }
 }
 
+/* ── Loading screen bar ── */
+@keyframes loading-bar-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.loading-bar {
+  animation: loading-bar-slide 1.3s ease-in-out infinite;
+}
+
 /* ── Skeleton shimmer ── */
 @keyframes skeleton-shimmer {
   0% {
@@ -393,8 +407,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton-shimmer {
+  .skeleton-shimmer,
+  .loading-bar {
     animation: none;
+  }
+
+  .loading-bar {
+    width: 100%;
+    opacity: 0.6;
   }
 }
 

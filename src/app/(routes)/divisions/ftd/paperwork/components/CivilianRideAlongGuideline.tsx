@@ -13,14 +13,14 @@ import { AlertTriangle, FileCheck2 } from "lucide-react";
 
 export function CivilianRideAlongGuideline() {
   return (
-    <Card className="border shadow-sm bg-muted/40">
+    <Card className="border shadow-sm bg-muted">
       <CardContent className="p-5 space-y-4 text-sm leading-relaxed">
         <p className="text-center font-medium">
           Below you will find formats for Civilian Ride-Alongs.
           Please make sure to personalize the signature when you use them!
         </p>
 
-        <div className="rounded-md border border-destructive/40 bg-destructive/5 p-3 space-y-2">
+        <div className="rounded-md border border-destructive/40 bg-[color-mix(in_oklch,var(--destructive)_5%,var(--surface))] p-3 space-y-2">
           <p className="flex items-center gap-2 font-semibold text-destructive text-sm">
             <AlertTriangle className="h-4 w-4" />
             Session Guideline - read before conducting any session

@@ -265,7 +265,7 @@ function render(nodes: Node[]): React.ReactNode {
         return (
           <details
             key={k}
-            className="my-2 rounded-md border border-border bg-muted/30 px-3 py-2"
+            className="my-2 rounded-md border border-border bg-muted px-3 py-2"
           >
             <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
               {arg || "Show reference"}
@@ -277,7 +277,7 @@ function render(nodes: Node[]): React.ReactNode {
         return (
           <div
             key={k}
-            className="my-2 rounded-md border border-border bg-background/70 px-3 py-2"
+            className="my-2 rounded-md border border-border bg-background px-3 py-2"
           >
             {inner}
           </div>
@@ -286,7 +286,7 @@ function render(nodes: Node[]): React.ReactNode {
         return (
           <pre
             key={k}
-            className="my-2 overflow-x-auto rounded-md border border-border bg-muted/40 p-3 font-mono text-[11px] whitespace-pre-wrap"
+            className="my-2 overflow-x-auto rounded-md border border-border bg-muted p-3 font-mono text-[11px] whitespace-pre-wrap"
           >
             {inner}
           </pre>
@@ -373,7 +373,7 @@ export function BbcodePreview({
   return (
     <div
       className={cn(
-        "max-h-[520px] overflow-auto rounded-lg border border-border bg-background/60 p-4 text-sm leading-relaxed",
+        "max-h-[520px] overflow-auto rounded-lg border border-border bg-background p-4 text-sm leading-relaxed",
         className,
       )}
     >

@@ -16,19 +16,19 @@ const templatesTabs: Tab<TemplatesTab>[] = [
     value: "loa",
     label: "LOA",
     icon: <FileText className="h-4 w-4" />,
-    accent: "border-emerald-300/40 dark:border-emerald-400/40 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300",
+    accent: "border-emerald-300/40 dark:border-emerald-400/40 bg-emerald-100 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_20%,var(--surface))] text-emerald-700 dark:text-emerald-300",
   },
   {
     value: "firearm-discharge",
     label: "Firearm Discharge",
     icon: <Crosshair className="h-4 w-4" />,
-    accent: "border-red-300/40 dark:border-red-400/40 bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300",
+    accent: "border-red-300/40 dark:border-red-400/40 bg-red-100 dark:bg-[color-mix(in_oklch,var(--color-red-500)_20%,var(--surface))] text-red-700 dark:text-red-300",
   },
   {
     value: "prescriptions",
     label: "Prescriptions",
     icon: <Pill className="h-4 w-4" />,
-    accent: "border-violet-300/40 dark:border-violet-400/40 bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300",
+    accent: "border-violet-300/40 dark:border-violet-400/40 bg-violet-100 dark:bg-[color-mix(in_oklch,var(--color-violet-500)_20%,var(--surface))] text-violet-700 dark:text-violet-300",
   },
 ];
 

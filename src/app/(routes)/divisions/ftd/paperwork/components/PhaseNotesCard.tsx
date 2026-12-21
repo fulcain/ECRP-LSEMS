@@ -37,7 +37,7 @@ export function PhaseNotesCard() {
       </CardHeader>
       <CardContent className="pt-0">
         {entry ? (
-          <div className="max-h-[600px] overflow-y-auto rounded-md border border-border/40 bg-muted/30 px-4 py-4 transition-colors">
+          <div className="max-h-[600px] overflow-y-auto rounded-md border border-border/40 bg-muted px-4 py-4 transition-colors">
             <entry.Visual />
           </div>
         ) : (

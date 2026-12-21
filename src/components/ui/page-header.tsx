@@ -54,7 +54,7 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        "group/header relative isolate mb-6 overflow-hidden rounded-[1.75rem] border border-border/70 bg-gradient-to-br from-surface/90 via-surface/70 to-surface-raised/50 shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_7%,transparent),0_28px_70px_-40px_color-mix(in_oklch,var(--primary)_55%,transparent)] backdrop-blur-2xl",
+        "group/header relative isolate mb-6 overflow-hidden rounded-[1.75rem] border border-border/70 bg-surface shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_7%,transparent),0_28px_70px_-40px_color-mix(in_oklch,var(--primary)_55%,transparent)]",
         className,
       )}
     >
@@ -78,7 +78,7 @@ export function PageHeader({
       >
         <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-end sm:justify-between sm:p-5">
           <div className="flex min-w-0 items-start gap-3.5 sm:items-center">
-            <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 shadow-[0_0_28px_-8px_color-mix(in_oklch,var(--primary)_70%,transparent),inset_0_1px_0_0_color-mix(in_oklch,white_20%,transparent)] sm:h-14 sm:w-14">
+            <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary/25 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] shadow-[0_0_28px_-8px_color-mix(in_oklch,var(--primary)_70%,transparent),inset_0_1px_0_0_color-mix(in_oklch,white_20%,transparent)] sm:h-14 sm:w-14">
               {mark}
             </div>
             <div className="min-w-0">

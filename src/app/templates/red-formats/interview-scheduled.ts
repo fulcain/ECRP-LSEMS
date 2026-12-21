@@ -5,7 +5,7 @@ export const interviewScheduledTemplate: REDTemplateDefinition = {
   label: "Interview Scheduled",
   accent: "from-teal-500/25 via-cyan-500/15 to-transparent",
   border: "border-teal-300/30 dark:border-teal-400/30",
-  badge: "bg-teal-100 dark:bg-teal-500/20 text-teal-100 ring-1 ring-teal-400/40",
+  badge: "bg-teal-100 dark:bg-[color-mix(in_oklch,var(--color-teal-500)_20%,var(--surface))] text-teal-100 ring-1 ring-teal-400/40",
   titleTag: "[INTERVIEW SCHEDULED] LSEMS Application",
   renderBody: ({
     applicant,

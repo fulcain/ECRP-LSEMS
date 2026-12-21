@@ -81,7 +81,7 @@ function ToolbarButton({
       title={title}
       aria-label={title}
       onClick={onClick}
-      className="h-7 w-7 text-muted-foreground hover:bg-surface-hover/60 hover:text-foreground active:scale-[0.98]"
+      className="h-7 w-7 text-muted-foreground hover:bg-surface-hover hover:text-foreground active:scale-[0.98]"
     >
       <Icon className="h-4 w-4" />
     </Button>
@@ -127,7 +127,7 @@ function PresetPopover({
           variant="ghost"
           title={title}
           aria-label={title}
-          className="h-7 w-7 text-muted-foreground hover:bg-surface-hover/60 hover:text-foreground active:scale-[0.98]"
+          className="h-7 w-7 text-muted-foreground hover:bg-surface-hover hover:text-foreground active:scale-[0.98]"
         >
           <Icon className="h-4 w-4" />
         </Button>
@@ -321,7 +321,7 @@ export function BBCodeEditor({
 
   return (
     <div className="w-full">
-      <div className="flex flex-wrap items-center gap-0.5 rounded-t-lg border border-b-0 border-border bg-surface/80 px-1.5 py-1">
+      <div className="flex flex-wrap items-center gap-0.5 rounded-t-lg border border-b-0 border-border bg-surface px-1.5 py-1">
         <ToolbarButton
           icon={Bold}
           title="Bold (Ctrl+B)"

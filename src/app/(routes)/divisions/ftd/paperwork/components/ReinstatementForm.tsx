@@ -250,7 +250,7 @@ export default function ReinstatementForm() {
         <h2 className="sr-only">Reinstatement Paperwork</h2>
 
         {/* === FTO Signature & Rank === */}
-        <Card className="border-0 shadow-none bg-muted/30">
+        <Card className="border-0 shadow-none bg-muted">
           <CardContent className="p-4">
             <div className="flex items-start gap-4 flex-wrap">
               <div className="flex-1 min-w-[200px] space-y-1.5">
@@ -284,7 +284,7 @@ export default function ReinstatementForm() {
                       className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wide text-primary/70"
                       title={`Auto-detected: ${autoRankLabel}. Click the pencil to override.`}
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-primary/70" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[color-mix(in_oklch,var(--primary)_70%,var(--surface))]" />
                       auto
                       <span className="sr-only">
                         Auto-detected {autoRankLabel} from your Discord
@@ -475,7 +475,7 @@ export default function ReinstatementForm() {
                     {form.tenFifteenCalls.map((call: any, index: number) => (
                       <div
                         key={index}
-                        className="bg-muted/20 p-4 rounded-lg space-y-4"
+                        className="bg-muted p-4 rounded-lg space-y-4"
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-medium text-muted-foreground">
@@ -797,7 +797,7 @@ export default function ReinstatementForm() {
         {/* === Next Phase Title + Action Bar === */}
         <NextPhaseTitleCard />
 
-        <div className="bg-background/95 backdrop-blur-sm border rounded-lg p-3 flex flex-wrap gap-2 justify-center md:justify-start shadow-lg">
+        <div className="bg-background backdrop-blur-sm border rounded-lg p-3 flex flex-wrap gap-2 justify-center md:justify-start shadow-lg">
           <Button onClick={generate} size="sm" className="px-6">
             <FileCheck className="h-4 w-4 mr-2" />
             Generate

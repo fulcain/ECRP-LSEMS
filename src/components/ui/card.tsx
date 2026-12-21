@@ -6,7 +6,7 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card"
       className={cn(
-        "relative rounded-2xl border border-border/60 bg-gradient-to-b from-surface/95 to-surface/80 shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_6%,transparent),0_18px_50px_-34px_color-mix(in_oklch,var(--primary)_40%,transparent)] backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-200 hover:border-primary/30 hover:shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_8%,transparent),0_24px_60px_-30px_color-mix(in_oklch,var(--primary)_50%,transparent)]",
+        "relative rounded-2xl border border-border/60 bg-surface shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_6%,transparent),0_18px_50px_-34px_color-mix(in_oklch,var(--primary)_40%,transparent)] transition-[border-color,box-shadow,transform] duration-200 hover:border-primary/30 hover:shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_8%,transparent),0_24px_60px_-30px_color-mix(in_oklch,var(--primary)_50%,transparent)]",
         "before:absolute before:inset-x-0 before:top-0 before:h-px before:rounded-t-2xl before:bg-gradient-to-r before:from-transparent before:via-primary/40 before:to-transparent",
         className,
       )}

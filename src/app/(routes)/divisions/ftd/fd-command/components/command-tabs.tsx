@@ -21,19 +21,19 @@ type CommandTab = FtdCommandTab;
 const TAB_PRESENTATION = {
   emrs: {
     icon: Users,
-    accent: "border-indigo-300/40 dark:border-indigo-400/40 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300",
+    accent: "border-indigo-300/40 dark:border-indigo-400/40 bg-indigo-100 dark:bg-[color-mix(in_oklch,var(--color-indigo-500)_20%,var(--surface))] text-indigo-700 dark:text-indigo-300",
   },
   ftos: {
     icon: UserPlus,
-    accent: "border-sky-300/40 dark:border-sky-400/40 bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300",
+    accent: "border-sky-300/40 dark:border-sky-400/40 bg-sky-100 dark:bg-[color-mix(in_oklch,var(--color-sky-500)_20%,var(--surface))] text-sky-700 dark:text-sky-300",
   },
   emails: {
     icon: Mail,
-    accent: "border-amber-300/40 dark:border-amber-400/40 bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300",
+    accent: "border-amber-300/40 dark:border-amber-400/40 bg-amber-100 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_20%,var(--surface))] text-amber-700 dark:text-amber-300",
   },
   ftp: {
     icon: BookOpen,
-    accent: "border-emerald-300/40 dark:border-emerald-400/40 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300",
+    accent: "border-emerald-300/40 dark:border-emerald-400/40 bg-emerald-100 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_20%,var(--surface))] text-emerald-700 dark:text-emerald-300",
   },
 } satisfies Record<CommandTab, { icon: Tab<CommandTab>["icon"]; accent: string }>;
 

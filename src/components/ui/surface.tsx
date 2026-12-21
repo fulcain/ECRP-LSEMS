@@ -61,7 +61,7 @@ export function PageSection({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-b from-surface/90 to-surface/70 shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_5%,transparent),0_18px_50px_-36px_color-mix(in_oklch,var(--primary)_38%,transparent)] backdrop-blur-xl",
+        "overflow-hidden rounded-2xl border border-border/70 bg-surface shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_5%,transparent),0_18px_50px_-36px_color-mix(in_oklch,var(--primary)_38%,transparent)]",
         className,
       )}
     >
@@ -136,7 +136,7 @@ export function EmptyState({
       className={cn(
         "flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed px-6 py-12 text-center",
         isError
-          ? "border-destructive/40 bg-destructive/5"
+          ? "border-destructive/40 bg-[color-mix(in_oklch,var(--destructive)_5%,var(--surface))]"
           : "border-border bg-surface",
         className,
       )}
@@ -146,7 +146,7 @@ export function EmptyState({
           className={cn(
             "flex h-11 w-11 items-center justify-center rounded-full",
             isError
-              ? "bg-destructive/15 text-destructive"
+              ? "bg-[color-mix(in_oklch,var(--destructive)_15%,var(--surface))] text-destructive"
               : "bg-surface-hover text-muted-foreground",
           )}
         >

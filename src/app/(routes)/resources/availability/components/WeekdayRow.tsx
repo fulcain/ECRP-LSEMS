@@ -30,10 +30,10 @@ export function WeekdayRow({ day, analysis, onChange }: WeekdayRowProps) {
       className={cn(
         "grid grid-cols-1 gap-2 rounded-xl border px-4 py-3 transition-colors sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:items-start sm:gap-4",
         isUnreadable
-          ? "border-warning/40 bg-warning/5"
+          ? "border-warning/40 bg-[color-mix(in_oklch,var(--warning)_5%,var(--surface))]"
           : isSet
             ? "border-primary/30 bg-surface-raised"
-            : "border-border bg-surface-raised/40",
+            : "border-border bg-surface-raised",
       )}
     >
       <Label

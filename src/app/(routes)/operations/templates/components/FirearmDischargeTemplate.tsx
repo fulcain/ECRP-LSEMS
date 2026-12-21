@@ -298,7 +298,7 @@ export function FirearmDischargeTemplate() {
           </BuilderSection>
 
           {!medicCredentials.signature && (
-            <div className="flex items-center gap-3 rounded-2xl border border-amber-300/20 dark:border-amber-500/20 bg-amber-50 dark:bg-amber-500/10 p-4">
+            <div className="flex items-center gap-3 rounded-2xl border border-amber-300/20 dark:border-amber-500/20 bg-amber-50 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] p-4">
               <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
               <div>
                 <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
@@ -358,7 +358,7 @@ export function FirearmDischargeTemplate() {
           }
           note="Copy to GOV copies the notice and opens the new-topic page with it: the title and the body are filled in by the extension as the page loads, ready to review and submit."
         >
-          <div className="flex items-center gap-2 rounded-xl border border-border bg-surface-hover/50 px-3 py-2.5">
+          <div className="flex items-center gap-2 rounded-xl border border-border bg-surface-hover px-3 py-2.5">
             <ClipboardCopy className="h-4 w-4 shrink-0 text-muted-foreground" />
             <span className="truncate font-mono text-xs text-foreground">
               {post.subject}

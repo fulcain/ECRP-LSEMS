@@ -83,9 +83,9 @@ export default async function UnauthorizedPage({
         intensity={0.6}
         className="w-full max-w-sm rounded-[1.75rem]"
       >
-        <div className="w-full space-y-6 rounded-[1.75rem] border border-border/70 bg-gradient-to-b from-surface/95 to-surface/80 p-8 text-center shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_7%,transparent),0_36px_80px_-40px_color-mix(in_oklch,var(--warning)_50%,transparent)] backdrop-blur-2xl">
+        <div className="w-full space-y-6 rounded-[1.75rem] border border-border/70 bg-surface p-8 text-center shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_7%,transparent),0_36px_80px_-40px_color-mix(in_oklch,var(--warning)_50%,transparent)]">
           <div className="flex flex-col items-center gap-3">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-warning/10 ring-1 ring-warning/30 shadow-[0_0_36px_-10px_color-mix(in_oklch,var(--warning)_80%,transparent)]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[color-mix(in_oklch,var(--warning)_10%,var(--surface))] ring-1 ring-warning/30 shadow-[0_0_36px_-10px_color-mix(in_oklch,var(--warning)_80%,transparent)]">
               <ShieldAlert className="h-7 w-7 text-warning" />
             </div>
             <h1 className="text-xl font-semibold tracking-tight">{heading}</h1>
@@ -96,7 +96,7 @@ export default async function UnauthorizedPage({
           <div className="flex flex-col gap-2 border-t border-border/50 pt-4">
             <Link
               href="/login"
-              className="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-b from-primary to-primary/85 px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,white_22%,transparent),0_10px_28px_-14px_color-mix(in_oklch,var(--primary)_85%,transparent)] transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,white_22%,transparent),0_10px_28px_-14px_color-mix(in_oklch,var(--primary)_85%,transparent)] transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
             >
               Sign in with a different account
             </Link>

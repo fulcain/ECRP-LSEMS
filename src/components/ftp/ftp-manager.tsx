@@ -47,7 +47,7 @@ function LocalOnlyNote({
 }) {
   if (commits) {
     return (
-      <div className="flex items-start gap-2 rounded-xl border border-emerald-300/40 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
+      <div className="flex items-start gap-2 rounded-xl border border-emerald-300/40 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_10%,var(--surface))] dark:text-emerald-200">
         <GitCommitHorizontal className="mt-0.5 h-4 w-4 shrink-0" />
         <div className="min-w-0">
           <p className="font-medium">
@@ -62,7 +62,7 @@ function LocalOnlyNote({
     );
   }
   return (
-    <div className="flex items-start gap-2 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+    <div className="flex items-start gap-2 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-200">
       <Terminal className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="min-w-0">
         <p className="font-medium">
@@ -189,7 +189,7 @@ function VersionHistoryPanel({
   };
 
   return (
-    <div className="rounded-xl border border-border bg-surface/60 p-4">
+    <div className="rounded-xl border border-border bg-surface p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-sm font-medium text-foreground">
@@ -515,7 +515,7 @@ function PasteProfilePanel({
           : `Recognised all ${format.sections.length} sections.`;
 
   return (
-    <div className="rounded-xl border border-border bg-surface/60 p-4">
+    <div className="rounded-xl border border-border bg-surface p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-sm font-medium text-foreground">
@@ -565,7 +565,7 @@ function PasteProfilePanel({
       </div>
 
       {conversions.length > 0 && (
-        <div className="mt-2 rounded-lg border border-sky-300/40 bg-sky-50/60 px-3 py-2 text-[11px] text-sky-800 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200">
+        <div className="mt-2 rounded-lg border border-sky-300/40 bg-[color-mix(in_oklch,var(--color-sky-50)_60%,var(--surface))] px-3 py-2 text-[11px] text-sky-800 dark:border-sky-500/30 dark:bg-[color-mix(in_oklch,var(--color-sky-500)_10%,var(--surface))] dark:text-sky-200">
           <p className="font-medium">
             Converted on the way in - {describeConversions(conversions)}.
           </p>
@@ -573,7 +573,7 @@ function PasteProfilePanel({
             <summary className="cursor-pointer text-sky-800/80 dark:text-sky-200/80">
               See the markup that will be written
             </summary>
-            <pre className="mt-1 max-h-40 overflow-auto rounded border border-sky-300/30 bg-background/70 p-2 font-mono text-[10px] whitespace-pre-wrap">
+            <pre className="mt-1 max-h-40 overflow-auto rounded border border-sky-300/30 bg-background p-2 font-mono text-[10px] whitespace-pre-wrap">
               {text}
             </pre>
           </details>
@@ -608,7 +608,7 @@ function PasteProfilePanel({
       </div>
 
       {confirming && ready && (
-        <div className="mt-3 rounded-lg border border-primary/30 bg-primary/5 p-3.5">
+        <div className="mt-3 rounded-lg border border-primary/30 bg-[color-mix(in_oklch,var(--primary)_5%,var(--surface))] p-3.5">
           <p className="flex items-center gap-2 text-sm font-medium text-foreground">
             <GitCommitHorizontal className="h-4 w-4 text-primary" />
             {changedCount === 0
@@ -744,21 +744,21 @@ function NoticeCard({ notice }: { notice: Notice }) {
   const tone =
     notice.kind === "ok"
       ? {
-          card: "border-emerald-300/40 bg-emerald-50 dark:border-emerald-500/30 dark:bg-emerald-500/10",
-          chip: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+          card: "border-emerald-300/40 bg-emerald-50 dark:border-emerald-500/30 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_10%,var(--surface))]",
+          chip: "bg-[color-mix(in_oklch,var(--color-emerald-500)_15%,var(--surface))] text-emerald-700 dark:text-emerald-300",
           title: "text-emerald-900 dark:text-emerald-100",
           detail: "text-emerald-800/85 dark:text-emerald-200/85",
         }
       : notice.kind === "warn"
         ? {
-            card: "border-amber-300/40 bg-amber-50 dark:border-amber-500/30 dark:bg-amber-500/10",
-            chip: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+            card: "border-amber-300/40 bg-amber-50 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))]",
+            chip: "bg-[color-mix(in_oklch,var(--color-amber-500)_15%,var(--surface))] text-amber-700 dark:text-amber-300",
             title: "text-amber-900 dark:text-amber-100",
             detail: "text-amber-800/85 dark:text-amber-200/85",
           }
         : {
-            card: "border-red-300/40 bg-red-50 dark:border-red-500/30 dark:bg-red-500/10",
-            chip: "bg-red-500/15 text-red-700 dark:text-red-300",
+            card: "border-red-300/40 bg-red-50 dark:border-red-500/30 dark:bg-[color-mix(in_oklch,var(--color-red-500)_10%,var(--surface))]",
+            chip: "bg-[color-mix(in_oklch,var(--color-red-500)_15%,var(--surface))] text-red-700 dark:text-red-300",
             title: "text-red-900 dark:text-red-100",
             detail: "text-red-800/85 dark:text-red-200/85",
           };
@@ -1044,7 +1044,7 @@ export function FtpManager() {
     return (
       <div className="space-y-5">
         <LocalOnlyNote />
-        <div className="rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-6 text-sm dark:border-amber-500/30 dark:bg-amber-500/10">
+        <div className="rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-6 text-sm dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))]">
           <p className="flex items-center gap-2 font-medium text-amber-800 dark:text-amber-200">
             <AlertTriangle className="h-4 w-4" />
             {loadError ?? "The FTP could not be read."}
@@ -1083,8 +1083,8 @@ export function FtpManager() {
             className={cn(
               "flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-left transition-colors",
               pasting === format.key
-                ? "border-primary/50 bg-primary/10"
-                : "border-border bg-surface/60 hover:bg-surface-hover",
+                ? "border-primary/50 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))]"
+                : "border-border bg-surface hover:bg-surface-hover",
             )}
           >
             <ClipboardPaste className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
@@ -1104,7 +1104,7 @@ export function FtpManager() {
 
       {notice && <NoticeCard notice={notice} />}
 
-      <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-border bg-surface/60 p-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-border bg-surface p-4">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-sm font-medium text-foreground">
             <BookOpen className="h-4 w-4 text-muted-foreground" />

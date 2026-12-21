@@ -37,7 +37,7 @@ export interface Tab<T extends string> {
 }
 
 /** Standard accent used when a tab doesn't declare its own colours. */
-const ACTIVE_FALLBACK = "border-primary/40 bg-primary/20 text-primary";
+const ACTIVE_FALLBACK = "border-primary/40 bg-[color-mix(in_oklch,var(--primary)_20%,var(--surface))] text-primary";
 
 const INACTIVE =
   "border-border bg-surface text-muted-foreground hover:border-primary/30 hover:bg-surface-hover hover:text-foreground";
@@ -86,6 +86,7 @@ export function TabBar<T extends string>({
 }: TabBarProps<T>) {
   const variant = SIZES[size];
   const usesLinks = tabs.some((tab) => tab.href);
+  const allLinks = tabs.every((tab) => tab.href);
   const hasActive = tabs.some((tab) => tab.value === active);
 
   // Arrow keys move focus across the row (Enter/Space then activate the focused
@@ -184,7 +185,7 @@ export function TabBar<T extends string>({
     </>
   );
 
-  if (usesLinks) {
+  if (allLinks) {
     return (
       <nav aria-label={ariaLabel} className={cn("mb-8", className)}>
         {body}

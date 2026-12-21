@@ -329,7 +329,7 @@ export function Figure({
 
 export function WarningCallout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="my-3 rounded-md border border-amber-300/40 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/10 dark:bg-amber-500/10 px-3.5 py-2.5 flex gap-2.5 items-start">
+    <div className="my-3 rounded-md border border-amber-300/40 dark:border-amber-500/40 bg-amber-50 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] px-3.5 py-2.5 flex gap-2.5 items-start">
       <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0 text-amber-700 dark:text-amber-400" />
       <div className="text-sm font-semibold text-amber-900 dark:text-amber-200 leading-snug">
         {children}
@@ -353,7 +353,7 @@ export function OathLine({ children }: { children: React.ReactNode }) {
           onClick={handleCopy}
           title="Copy line"
           aria-label="Copy line"
-          className="ml-1 inline-flex shrink-0 align-middle rounded p-1 text-muted-foreground/50 transition-colors hover:bg-emerald-700/10 hover:text-emerald-700 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300"
+          className="ml-1 inline-flex shrink-0 align-middle rounded p-1 text-muted-foreground/50 transition-colors hover:bg-[color-mix(in_oklch,var(--color-emerald-700)_10%,var(--surface))] hover:text-emerald-700 dark:hover:bg-[color-mix(in_oklch,var(--color-emerald-400)_10%,var(--surface))] dark:hover:text-emerald-300"
         >
           <Copy className="h-3.5 w-3.5" />
         </button>
@@ -364,7 +364,7 @@ export function OathLine({ children }: { children: React.ReactNode }) {
 
 export function CriticalCallout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="my-3 rounded-md border border-red-300/40 dark:border-red-500/40 bg-red-50 dark:bg-red-500/10 px-3.5 py-2.5 flex gap-2.5 items-start">
+    <div className="my-3 rounded-md border border-red-300/40 dark:border-red-500/40 bg-red-50 dark:bg-[color-mix(in_oklch,var(--color-red-500)_10%,var(--surface))] px-3.5 py-2.5 flex gap-2.5 items-start">
       <AlertOctagon className="h-4 w-4 mt-0.5 shrink-0 text-red-700 dark:text-red-400" />
       <div className="text-sm font-semibold text-red-800 dark:text-red-300 leading-snug">
         {children}
@@ -375,7 +375,7 @@ export function CriticalCallout({ children }: { children: React.ReactNode }) {
 
 export function ImportantNote({ children }: { children: React.ReactNode }) {
   return (
-    <div className="my-3 rounded-md border border-blue-300/30 dark:border-blue-500/30 bg-blue-500/5 px-3.5 py-2.5 flex gap-2.5 items-start">
+    <div className="my-3 rounded-md border border-blue-300/30 dark:border-blue-500/30 bg-[color-mix(in_oklch,var(--color-blue-500)_5%,var(--surface))] px-3.5 py-2.5 flex gap-2.5 items-start">
       <Info className="h-4 w-4 mt-0.5 shrink-0 text-blue-700 dark:text-blue-400" />
       <div className="text-sm text-blue-900/90 dark:text-blue-200/90 leading-snug">
         {children}
@@ -396,13 +396,13 @@ export function Spoiler({
   return (
     <details
       open={defaultOpen}
-      className="my-3 group rounded-md border border-border/60 bg-muted/30 overflow-hidden"
+      className="my-3 group rounded-md border border-border/60 bg-muted overflow-hidden"
     >
       <summary className="flex items-center gap-2 px-3 py-2 cursor-pointer select-none text-xs font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors">
         <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-0 -rotate-90 text-muted-foreground" />
         <span>{title ?? "Show reference"}</span>
       </summary>
-      <div className="px-3.5 py-3 border-t border-border/40 bg-background/60">
+      <div className="px-3.5 py-3 border-t border-border/40 bg-background">
         {children}
       </div>
     </details>
@@ -421,7 +421,7 @@ export function Stack({ children }: { children: React.ReactNode }) {
 
 export function RadioCallFormat({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-md border border-border/50 bg-background/70 px-3 py-2 my-1.5 font-mono text-[12.5px] leading-relaxed">
+    <div className="rounded-md border border-border/50 bg-background px-3 py-2 my-1.5 font-mono text-[12.5px] leading-relaxed">
       {children}
     </div>
   );
@@ -437,7 +437,7 @@ export function SourceAnnotation({ children }: { children: React.ReactNode }) {
 
 export function SourceCodeBlock({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-md border border-border/40 bg-background/60 px-3 py-2">
+    <div className="rounded-md border border-border/40 bg-background px-3 py-2">
       {children}
     </div>
   );
@@ -472,7 +472,7 @@ export function EmptyNotesState({
   tip?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-md border border-dashed border-border/60 bg-muted/20 px-4 py-5 flex flex-col gap-2 items-start text-sm">
+    <div className="rounded-md border border-dashed border-border/60 bg-muted px-4 py-5 flex flex-col gap-2 items-start text-sm">
       <div className="flex items-center gap-2 text-muted-foreground">
         <ClipboardList className="h-4 w-4" />
         <span className="font-medium text-foreground">{title}</span>

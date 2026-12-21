@@ -38,7 +38,7 @@ export const FTD_TABS = [
     title: "FT Session dashboard",
     description:
       "Monitor session reports, employee progress, and monthly training activity from one workspace.",
-    accent: "border-emerald-300/40 dark:border-emerald-400/40 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300",
+    accent: "border-emerald-300/40 dark:border-emerald-400/40 bg-emerald-100 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_20%,var(--surface))] text-emerald-700 dark:text-emerald-300",
   },
   {
     value: "paperwork",
@@ -47,7 +47,7 @@ export const FTD_TABS = [
     title: "Paperwork",
     description:
       "Everything you write for GOV - sessions, ride-alongs and the boards - chosen in one place.",
-    accent: "border-sky-300/40 dark:border-sky-400/40 bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300",
+    accent: "border-sky-300/40 dark:border-sky-400/40 bg-sky-100 dark:bg-[color-mix(in_oklch,var(--color-sky-500)_20%,var(--surface))] text-sky-700 dark:text-sky-300",
   },
   {
     value: "command",
@@ -55,7 +55,7 @@ export const FTD_TABS = [
     href: ROUTES.divisions.ftd.command,
     title: "Command Page",
     description: "Manage EMRs, FTOs, and ready-to-send emails from one place.",
-    accent: "border-indigo-300/40 dark:border-indigo-400/40 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300",
+    accent: "border-indigo-300/40 dark:border-indigo-400/40 bg-indigo-100 dark:bg-[color-mix(in_oklch,var(--color-indigo-500)_20%,var(--surface))] text-indigo-700 dark:text-indigo-300",
   },
   {
     value: "fti",
@@ -64,6 +64,6 @@ export const FTD_TABS = [
     title: "Field Training Instructor",
     description:
       "Phase notes, quiz marking, trainer info and auto-generated FTO certification paperwork.",
-    accent: "border-amber-300/40 dark:border-amber-400/40 bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300",
+    accent: "border-amber-300/40 dark:border-amber-400/40 bg-amber-100 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_20%,var(--surface))] text-amber-700 dark:text-amber-300",
   },
 ] as const satisfies readonly FtdTabConfig[];

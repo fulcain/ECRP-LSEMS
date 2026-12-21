@@ -47,8 +47,8 @@ const CHOICES: ReadonlyArray<{
     label: "Bug",
     hint: "Something is broken or behaving wrong",
     icon: Bug,
-    tileActive: "border-red-500/60 bg-red-500/10",
-    iconActive: "border-red-500/40 bg-red-500/10 text-red-500",
+    tileActive: "border-red-500/60 bg-[color-mix(in_oklch,var(--color-red-500)_10%,var(--surface))]",
+    iconActive: "border-red-500/40 bg-[color-mix(in_oklch,var(--color-red-500)_10%,var(--surface))] text-red-500",
     border: "border-red-500/50 focus-visible:border-red-500",
   },
   {
@@ -56,8 +56,8 @@ const CHOICES: ReadonlyArray<{
     label: "Feature",
     hint: "An idea for something new or an improvement",
     icon: Sparkles,
-    tileActive: "border-green-500/60 bg-green-500/10",
-    iconActive: "border-green-500/40 bg-green-500/10 text-green-500",
+    tileActive: "border-green-500/60 bg-[color-mix(in_oklch,var(--color-green-500)_10%,var(--surface))]",
+    iconActive: "border-green-500/40 bg-[color-mix(in_oklch,var(--color-green-500)_10%,var(--surface))] text-green-500",
     border: "border-green-500/50 focus-visible:border-green-500",
   },
 ];
@@ -128,7 +128,7 @@ export function ReportForm() {
                     "focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none",
                     isSelected
                       ? choice.tileActive
-                      : "border-border hover:border-primary/40 hover:bg-muted/40",
+                      : "border-border hover:border-primary/40 hover:bg-muted",
                   )}
                 >
                   <span

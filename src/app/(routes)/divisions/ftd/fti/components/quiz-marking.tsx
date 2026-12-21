@@ -141,7 +141,7 @@ function Collapsible({
       open={open}
       onToggle={(e) => setOpen(e.currentTarget.open)}
     >
-      <summary className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium cursor-pointer hover:bg-surface-hover/40 transition-colors rounded-xl list-none">
+      <summary className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium cursor-pointer hover:bg-surface-hover transition-colors rounded-xl list-none">
         <span>{label}</span>
         <ChevronDown className="h-4 w-4 transition-transform duration-200 text-muted-foreground" />
       </summary>
@@ -838,7 +838,7 @@ export function QuizMarking() {
                       />
                     ) : null}
                   </div>
-                  <details className="basis-full rounded-lg border border-border/40 bg-surface-hover/30 px-3 py-2 text-xs">
+                  <details className="basis-full rounded-lg border border-border/40 bg-surface-hover px-3 py-2 text-xs">
                     <summary className="cursor-pointer font-medium text-muted-foreground">
                       View the {question.points.length} point{question.points.length === 1 ? "" : "s"} to award
                     </summary>
@@ -852,7 +852,7 @@ export function QuizMarking() {
           </div>
 
           {/* Totals and result */}
-          <div className="flex flex-wrap items-center gap-6 rounded-lg border border-border/40 bg-surface-hover/40 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-6 rounded-lg border border-border/40 bg-surface-hover px-4 py-3">
             <div>
               <p className="text-xs text-muted-foreground">Regular</p>
               <p className="text-lg font-semibold">

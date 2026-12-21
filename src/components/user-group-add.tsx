@@ -202,7 +202,7 @@ export function UserGroupAdd({
           </p>
         )}
         {outdated && (
-          <div className="flex items-start gap-2.5 rounded-xl border border-amber-300/30 bg-amber-50 p-3 dark:border-amber-500/20 dark:bg-amber-500/10">
+          <div className="flex items-start gap-2.5 rounded-xl border border-amber-300/30 bg-amber-50 p-3 dark:border-amber-500/20 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))]">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <div className="min-w-0 flex-1 text-xs text-muted-foreground">
               <p className="font-medium text-amber-700 dark:text-amber-300">
@@ -312,8 +312,8 @@ export function UserGroupAdd({
                     "flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-left transition-all",
                     "focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none",
                     isMarked
-                      ? "border-primary/70 bg-primary/5 shadow-sm"
-                      : "border-border hover:border-primary/40 hover:bg-muted/40",
+                      ? "border-primary/70 bg-[color-mix(in_oklch,var(--primary)_5%,var(--surface))] shadow-sm"
+                      : "border-border hover:border-primary/40 hover:bg-muted",
                     "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border disabled:hover:bg-transparent",
                   )}
                 >
@@ -321,7 +321,7 @@ export function UserGroupAdd({
                     className={cn(
                       "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border",
                       isMarked
-                        ? "border-primary/40 bg-primary/10 text-primary"
+                        ? "border-primary/40 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] text-primary"
                         : "border-border bg-background text-muted-foreground",
                     )}
                   >

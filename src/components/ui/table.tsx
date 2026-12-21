@@ -7,7 +7,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 rounded-xl border border-border/40"
+      className="relative w-full overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 rounded-xl border border-border/40 bg-surface"
     >
       <table
         data-slot="table"
@@ -23,7 +23,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
     <thead
       data-slot="table-header"
       className={cn(
-        "bg-surface-hover/50 [&_tr]:border-b [&_tr]:border-border/30",
+        "bg-surface-hover [&_tr]:border-b [&_tr]:border-border/30",
         className,
       )}
       {...props}
@@ -46,7 +46,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-border/20 transition-colors hover:bg-primary/[0.03] data-[state=selected]:bg-surface-hover",
+        "border-b border-border/20 transition-colors hover:bg-[color-mix(in_oklch,var(--primary)_6%,var(--surface))] data-[state=selected]:bg-surface-hover",
         className,
       )}
       {...props}

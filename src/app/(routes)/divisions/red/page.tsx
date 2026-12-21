@@ -585,7 +585,7 @@ export default function REDFormatsPage() {
                   {selectedDocument === "interview-scheduled" && (
                     <div
                       key="interview"
-                      className="animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover/40 p-4"
+                      className="animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover p-4"
                     >
                       <p className="eyebrow text-muted-foreground">
                         Interview details
@@ -631,7 +631,7 @@ export default function REDFormatsPage() {
                   {supportsEmploymentRank && (
                     <div
                       key="employment-rank"
-                      className="animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover/40 p-4"
+                      className="animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover p-4"
                     >
                       <p className="eyebrow text-rose-700 dark:text-rose-300">
                         Reinstatement offer details
@@ -687,7 +687,7 @@ export default function REDFormatsPage() {
                   {supportsReasons && (
                     <div
                       key={selectedDocument}
-                      className="animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover/40 p-4"
+                      className="animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover p-4"
                     >
                       <p className="eyebrow text-amber-700 dark:text-amber-300">
                         {reasonSectionLabel}
@@ -742,7 +742,7 @@ export default function REDFormatsPage() {
                   {selectedDocument === "denied" && (
                     <div
                       key="denied"
-                      className="animate-fade-up space-y-4 rounded-xl border border-border bg-surface-hover/40 p-4"
+                      className="animate-fade-up space-y-4 rounded-xl border border-border bg-surface-hover p-4"
                     >
                       <p className="eyebrow text-red-700 dark:text-red-300">
                         Denial details
@@ -897,7 +897,7 @@ export default function REDFormatsPage() {
                         }
                         variant="outline"
                         size="sm"
-                        className="border-primary/40 text-primary hover:bg-primary/10"
+                        className="border-primary/40 text-primary hover:bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))]"
                       >
                         <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
                         Open Forum
@@ -913,7 +913,7 @@ export default function REDFormatsPage() {
                         }
                         variant="outline"
                         size="sm"
-                        className="border-border text-muted-foreground hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
+                        className="border-border text-muted-foreground hover:border-primary/50 hover:bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] hover:text-primary"
                       >
                         <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
                         Info Topic
@@ -924,7 +924,7 @@ export default function REDFormatsPage() {
                       disabled={!formatUrl}
                       variant="outline"
                       size="sm"
-                      className="border-border text-muted-foreground hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
+                      className="border-border text-muted-foreground hover:border-primary/50 hover:bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] hover:text-primary"
                       title={
                         isPrivateMessageFormat
                           ? "Opens a new GOV private message with the format copied in"
@@ -947,7 +947,7 @@ export default function REDFormatsPage() {
                           size="sm"
                           className={`${
                             copiedTitleTag
-                              ? "border-emerald-300/60 dark:border-emerald-500/60 bg-emerald-50/30 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300"
+                              ? "border-emerald-300/60 dark:border-emerald-500/60 bg-[color-mix(in_oklch,var(--color-emerald-50)_30%,var(--surface))] dark:bg-[color-mix(in_oklch,var(--color-emerald-950)_30%,var(--surface))] text-emerald-700 dark:text-emerald-300"
                               : "border-border text-muted-foreground hover:bg-surface-hover hover:text-foreground"
                           }`}
                           title={`Copies "${fullTitle}" to your clipboard`}

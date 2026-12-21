@@ -500,7 +500,7 @@ export default function BLSFormatsPage() {
                   {supportsDenialDetails && (
                     <div
                       key="denied"
-                      className="animate-fade-up space-y-4 rounded-xl border border-border bg-surface-hover/40 p-4"
+                      className="animate-fade-up space-y-4 rounded-xl border border-border bg-surface-hover p-4"
                     >
                       <p className="eyebrow text-red-700 dark:text-red-300">
                         Denial details
@@ -552,7 +552,7 @@ export default function BLSFormatsPage() {
                   {supportsCourseDetails && (
                     <div
                       key="course"
-                      className="animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover/40 p-4"
+                      className="animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover p-4"
                     >
                       <p className="eyebrow text-muted-foreground">
                         Upcoming class details
@@ -601,7 +601,7 @@ export default function BLSFormatsPage() {
                   {supportsReasons && (
                     <div
                       key="on-hold-reasons"
-                      className="animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover/40 p-4"
+                      className="animate-fade-up space-y-3 rounded-xl border border-border bg-surface-hover p-4"
                     >
                       <p className="eyebrow text-amber-700 dark:text-amber-300">
                         Hold reasons

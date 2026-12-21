@@ -29,7 +29,7 @@ export default async function Page() {
   return (
     <PageContainer>
       {databaseUnavailable && (
-        <div role="status" className="mb-6 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
+        <div role="status" className="mb-6 rounded-xl border border-amber-500/40 bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] p-4 text-sm text-amber-800 dark:text-amber-200">
           The paperwork database is temporarily unavailable. AMU is showing its bundled backup and will use the database again when the connection recovers.
         </div>
       )}

@@ -188,9 +188,9 @@ export function SidebarNav({
                 collapsed && "justify-center px-2",
                 isActive
                   ? "nav-link-active border-primary/25 bg-gradient-to-r from-primary/20 via-primary/10 to-transparent text-primary shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--primary)_25%,transparent),0_10px_24px_-18px_color-mix(in_oklch,var(--primary)_90%,transparent)]"
-                  : "text-muted-foreground hover:border-border/70 hover:bg-surface-raised/70 hover:text-foreground",
+                  : "text-muted-foreground hover:border-border/70 hover:bg-surface-raised hover:text-foreground",
                 isHighlighted &&
-                  "border-border/70 bg-surface-raised/70 text-foreground",
+                  "border-border/70 bg-surface-raised text-foreground",
               )}
             >
               <Icon

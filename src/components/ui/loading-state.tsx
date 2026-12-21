@@ -27,9 +27,9 @@ export function LoadingState({
       className={cn("space-y-4", className)}
     >
       <div className="flex items-center gap-3">
-        <span className="relative flex h-8 w-8 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
+        <span className="relative flex h-8 w-8 items-center justify-center rounded-xl border border-primary/25 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] text-primary">
           <LoaderCircle className="h-4 w-4 animate-spin" />
-          <span className="absolute inset-0 animate-ping rounded-xl bg-primary/10" />
+          <span className="absolute inset-0 animate-ping rounded-xl bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))]" />
         </span>
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="skeleton-shimmer h-3 w-40 rounded-full bg-surface-raised" />
@@ -40,7 +40,7 @@ export function LoadingState({
         {Array.from({ length: cards }).map((_, index) => (
           <div
             key={index}
-            className="flex items-start gap-3 rounded-2xl border border-border/60 bg-surface/70 p-4 backdrop-blur-xl"
+            className="flex items-start gap-3 rounded-2xl border border-border/60 bg-surface p-4 backdrop-blur-xl"
           >
             <div className="skeleton-shimmer h-9 w-9 shrink-0 rounded-lg bg-surface-raised" />
             <div className="min-w-0 flex-1 space-y-2">

@@ -935,11 +935,11 @@ export function PaperworkMaker({
   return (
     <div className="space-y-6">
       {databaseUnavailable && (
-        <div role="status" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
+        <div role="status" className="rounded-xl border border-amber-500/40 bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] p-4 text-sm text-amber-800 dark:text-amber-200">
           The database could not be reached. The AMU backup is loaded; database saves will work once the connection is restored.
         </div>
       )}
-      <section className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface/90 p-4">
+      <section className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface p-4">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           <FileCode2 className="h-4 w-4" />
           {validation.ok ? (
@@ -1032,7 +1032,7 @@ export function PaperworkMaker({
       )}
 
       {!validation.ok && config.division.pages.length > 0 && (
-        <ul className="space-y-1 rounded-2xl border border-amber-300/30 bg-amber-50/60 p-4 text-xs text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
+        <ul className="space-y-1 rounded-2xl border border-amber-300/30 bg-[color-mix(in_oklch,var(--color-amber-50)_60%,var(--surface))] p-4 text-xs text-amber-700 dark:border-amber-500/20 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-300">
           {validation.problems.map((problem) => (
             <li key={problem} className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />
@@ -1043,13 +1043,13 @@ export function PaperworkMaker({
       )}
 
       {error && (
-        <p className="rounded-2xl border border-red-300/30 bg-red-50/60 p-4 text-xs text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-300">
+        <p className="rounded-2xl border border-red-300/30 bg-[color-mix(in_oklch,var(--color-red-50)_60%,var(--surface))] p-4 text-xs text-red-700 dark:border-red-500/20 dark:bg-[color-mix(in_oklch,var(--color-red-500)_10%,var(--surface))] dark:text-red-300">
           {error}
         </p>
       )}
 
       {written && (
-        <p className="rounded-2xl border border-emerald-300/30 bg-emerald-50/60 p-4 text-xs text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300">
+        <p className="rounded-2xl border border-emerald-300/30 bg-[color-mix(in_oklch,var(--color-emerald-50)_60%,var(--surface))] p-4 text-xs text-emerald-700 dark:border-emerald-500/20 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_10%,var(--surface))] dark:text-emerald-300">
           {productionStore ? "Saved to the shared database: " : `Wrote ${written.length} file${written.length === 1 ? "" : "s"}: `}
           {written.join(", ")}
           {productionStore && targetRoute && (
@@ -1061,7 +1061,7 @@ export function PaperworkMaker({
       )}
 
       <div className="space-y-5">
-          <section className="space-y-4 rounded-2xl border border-border bg-surface/90 p-5">
+          <section className="space-y-4 rounded-2xl border border-border bg-surface p-5">
             <h2 className="text-sm font-semibold text-foreground">Division</h2>
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">Division</Label>
@@ -1144,7 +1144,7 @@ export function PaperworkMaker({
                   return (
                     <>
                       <div className="flex items-center gap-2">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-background/40">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-background">
                           <Icon className="h-4 w-4" />
                         </span>
                         <Input
@@ -1269,7 +1269,7 @@ export function PaperworkMaker({
                     />
                   </div>
 
-                  <div className="space-y-2 rounded-xl border border-border bg-background/40 p-3">
+                  <div className="space-y-2 rounded-xl border border-border bg-background p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <h3 className="text-xs font-semibold text-foreground">
@@ -1300,7 +1300,7 @@ export function PaperworkMaker({
                         {page.groups.map((group, index) => (
                           <div
                             key={`${group.label}-${index}`}
-                            className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface/60 px-2.5 py-1.5"
+                            className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5"
                           >
                             <span className="text-xs font-medium text-foreground">
                               {group.label || `Scope ${index + 1}`}
@@ -1358,7 +1358,7 @@ export function PaperworkMaker({
             </div>
             </section>
 
-          <section className="space-y-3 rounded-2xl border border-border bg-surface/90 p-5">
+          <section className="space-y-3 rounded-2xl border border-border bg-surface p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-semibold text-foreground">Division header links</h2>
@@ -1383,7 +1383,7 @@ export function PaperworkMaker({
             )}
           </section>
 
-          <section className="space-y-4 rounded-2xl border border-border bg-surface/90 p-5">
+          <section className="space-y-4 rounded-2xl border border-border bg-surface p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-sm font-semibold text-foreground">Format</h2>
               <div className="w-full sm:w-[min(30rem,calc(100vw-6rem))]">
@@ -1435,7 +1435,7 @@ export function PaperworkMaker({
                           key={`${group.pageLabel}-${group.scopeLabel}`}
                           className="space-y-1"
                         >
-                          <p className="sticky top-0 z-10 rounded-md bg-popover/95 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground backdrop-blur">
+                          <p className="sticky top-0 z-10 rounded-md bg-popover px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground backdrop-blur">
                             {group.pageLabel} <span aria-hidden="true">›</span> {group.scopeLabel}
                           </p>
                           <div className="space-y-1">
@@ -1591,7 +1591,7 @@ export function PaperworkMaker({
                   </div>
                 </div>
 
-                <div className="space-y-3 rounded-xl border border-border bg-background/40 p-3">
+                <div className="space-y-3 rounded-xl border border-border bg-background p-3">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-xs font-semibold text-foreground">
                       Scope
@@ -1729,7 +1729,7 @@ export function PaperworkMaker({
                             setDragTargetFieldIndex(null);
                           }
                         }}
-                        className={`space-y-3 rounded-xl border bg-surface/60 p-4 transition-colors ${
+                        className={`space-y-3 rounded-xl border bg-surface p-4 transition-colors ${
                           dragTargetFieldIndex === index && draggedFieldIndex !== index
                             ? "border-primary ring-2 ring-primary/20"
                             : "border-border"
@@ -1927,7 +1927,7 @@ export function PaperworkMaker({
                             </p>
                           </div>
                           {(field.type === "date" || field.type === "time") && (
-                            <label className="flex items-start gap-2 rounded-lg border border-border bg-background/40 p-3 sm:col-span-2">
+                            <label className="flex items-start gap-2 rounded-lg border border-border bg-background p-3 sm:col-span-2">
                               <Checkbox
                                 checked={field.showNowButton !== false}
                                 onCheckedChange={(checked) =>
@@ -1966,7 +1966,7 @@ export function PaperworkMaker({
                         </div>
 
                         {field.type === "staff" && (
-                          <div className="space-y-1 rounded-lg bg-muted/40 p-2">
+                          <div className="space-y-1 rounded-lg bg-muted p-2">
                             <Label className="text-[10px] text-muted-foreground">
                               Seeded from the Staff Page
                             </Label>
@@ -1999,7 +1999,7 @@ export function PaperworkMaker({
                           </div>
                         )}
                         {(field.type === "radio" || field.type === "select") && (
-                          <div className="space-y-2 rounded-lg border border-border/70 bg-background/30 p-3 sm:col-span-2">
+                          <div className="space-y-2 rounded-lg border border-border/70 bg-background p-3 sm:col-span-2">
                             <div>
                               <p className="text-xs font-medium text-foreground">
                                 {field.type === "radio" ? "Radio choices" : "Dropdown choices"}
@@ -2120,7 +2120,7 @@ export function PaperworkMaker({
                     <Button
                       type="button"
                       variant="outline"
-                      className="h-auto min-h-14 w-full justify-start border-dashed px-4 py-3 text-left hover:border-primary/50 hover:bg-primary/5"
+                      className="h-auto min-h-14 w-full justify-start border-dashed px-4 py-3 text-left hover:border-primary/50 hover:bg-[color-mix(in_oklch,var(--primary)_5%,var(--surface))]"
                       onClick={() => {
                         setFieldSearch("");
                         updateFormat((format) => {
@@ -2141,7 +2141,7 @@ export function PaperworkMaker({
                         });
                       }}
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] text-primary">
                         <Plus className="h-4 w-4" />
                       </span>
                       <span className="flex flex-col gap-0.5">
@@ -2159,7 +2159,7 @@ export function PaperworkMaker({
                 </div>
 
                 <div className="space-y-2">
-                  <div className="rounded-xl border border-border bg-background/40 p-3">
+                  <div className="rounded-xl border border-border bg-background p-3">
                     <p className="text-[10px] text-muted-foreground">
                       Current values from your Staff Page and this division
                     </p>
@@ -2182,7 +2182,7 @@ export function PaperworkMaker({
                       ))}
                     </div>
                   </div>
-                  <div className="sticky top-16 z-20 space-y-2 rounded-xl border border-border bg-background/95 p-3 shadow-md backdrop-blur">
+                  <div className="sticky top-16 z-20 space-y-2 rounded-xl border border-border bg-background p-3 shadow-md backdrop-blur">
                     <Label className="text-xs text-muted-foreground">
                       BBCode template · click a placeholder to insert it
                     </Label>
@@ -2214,7 +2214,7 @@ export function PaperworkMaker({
                       )}
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface/60 p-2">
+                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface p-2">
                     <Button
                       type="button"
                       size="sm"
@@ -2233,7 +2233,7 @@ export function PaperworkMaker({
                       built-in placeholder.
                     </p>
                   </div>
-                  <details className="group rounded-xl border border-border bg-surface/60 p-3 text-xs">
+                  <details className="group rounded-xl border border-border bg-surface p-3 text-xs">
                     <summary className="cursor-pointer font-medium text-foreground">
                       How conditional blocks work
                     </summary>
@@ -2246,7 +2246,7 @@ export function PaperworkMaker({
                         Put the fallback after <code className="font-mono text-foreground">{"{{else}}"}</code>;
                         it appears when the value is empty. The else block is optional.
                       </p>
-                      <pre className="overflow-x-auto rounded-lg bg-background/80 p-3 font-mono text-[11px] text-foreground">{`{{#if staff.director}}
+                      <pre className="overflow-x-auto rounded-lg bg-background p-3 font-mono text-[11px] text-foreground">{`{{#if staff.director}}
 {{staff.director}}
 {{else}}
 [Fallback signature or text]
@@ -2271,7 +2271,7 @@ export function PaperworkMaker({
                   />
 
                   {missingPlaceholders.length > 0 && (
-                    <div className="space-y-2 rounded-xl border border-amber-300/40 bg-amber-50/60 p-3 dark:border-amber-500/20 dark:bg-amber-500/10">
+                    <div className="space-y-2 rounded-xl border border-amber-300/40 bg-[color-mix(in_oklch,var(--color-amber-50)_60%,var(--surface))] p-3 dark:border-amber-500/20 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))]">
                       <p className="text-[10px] text-amber-700 dark:text-amber-300">
                         The template asks for these, and no input provides them
                         yet. Press one to add its input.
@@ -2323,7 +2323,7 @@ export function PaperworkMaker({
                   {placed.format.actions.map((action, index) => (
                     <div
                       key={`${action.id}-${index}`}
-                      className="space-y-2 rounded-xl border border-border bg-background/40 p-2"
+                      className="space-y-2 rounded-xl border border-border bg-background p-2"
                     >
                       <div className="flex items-center gap-2">
                         <span className="w-32 shrink-0 font-mono text-[10px] text-muted-foreground">
@@ -2579,7 +2579,7 @@ export function PaperworkMaker({
           </section>
 
           {plan && (
-            <section className="space-y-4 rounded-2xl border border-border bg-surface/90 p-5">
+            <section className="space-y-4 rounded-2xl border border-border bg-surface p-5">
               <h2 className="text-sm font-semibold text-foreground">
                 Files this config writes
               </h2>
@@ -2593,7 +2593,7 @@ export function PaperworkMaker({
               {plan.files.map((file) => (
                 <details
                   key={file.path}
-                  className="rounded-xl border border-border bg-background/40 p-3"
+                  className="rounded-xl border border-border bg-background p-3"
                 >
                   <summary className="cursor-pointer text-xs">
                     <span className="mr-2 rounded-md border border-border px-1.5 py-0.5 font-mono text-[10px] uppercase text-muted-foreground">
@@ -2658,7 +2658,7 @@ export function PaperworkMaker({
           disabled={history.current.undo.length === 0}
           aria-label="Undo paperwork change"
           title="Undo paperwork change"
-          className="rounded-full bg-background/90 shadow-lg backdrop-blur-sm"
+          className="rounded-full bg-background shadow-lg backdrop-blur-sm"
         >
           <Undo2 className="h-4 w-4" />
         </Button>
@@ -2670,7 +2670,7 @@ export function PaperworkMaker({
           disabled={history.current.redo.length === 0}
           aria-label="Redo paperwork change"
           title="Redo paperwork change"
-          className="rounded-full bg-background/90 shadow-lg backdrop-blur-sm"
+          className="rounded-full bg-background shadow-lg backdrop-blur-sm"
         >
           <Redo2 className="h-4 w-4" />
         </Button>

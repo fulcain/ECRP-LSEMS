@@ -47,7 +47,7 @@ export function DiscordContactIndicator({
       target="_blank"
       rel="noreferrer"
       className={
-        "flex items-center gap-2.5 rounded-lg border border-border bg-white/[0.02] px-3 py-2 text-[11px] text-muted-foreground transition-colors hover:border-indigo-500/20 hover:bg-indigo-500/5" +
+        "flex items-center gap-2.5 rounded-lg border border-border bg-white/[0.02] px-3 py-2 text-[11px] text-muted-foreground transition-colors hover:border-indigo-500/20 hover:bg-[color-mix(in_oklch,var(--color-indigo-500)_5%,var(--surface))]" +
         (className ? ` ${className}` : "")
       }
       aria-label={accessibleLabel}

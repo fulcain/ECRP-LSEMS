@@ -244,11 +244,11 @@ export function EmployeeDirectory() {
 
   return (
     <section className="space-y-5" aria-labelledby="employee-directory-title">
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-surface via-surface to-primary/10 p-5 sm:p-7">
-        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl" />
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-surface p-5 sm:p-7">
+        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] blur-3xl" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] px-3 py-1 text-xs font-medium text-primary">
               <Users className="h-3.5 w-3.5" />
               LSEMS Personnel
             </div>
@@ -260,7 +260,7 @@ export function EmployeeDirectory() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex shrink-0 items-center gap-2 rounded-xl border border-border bg-background/70 px-4 py-3">
+            <div className="flex shrink-0 items-center gap-2 rounded-xl border border-border bg-background px-4 py-3">
               <span className="font-mono text-2xl font-semibold text-foreground">{employees.length}</span>
               <span className="max-w-20 text-xs leading-tight text-muted-foreground">roster entries</span>
             </div>
@@ -276,12 +276,12 @@ export function EmployeeDirectory() {
       </div>
 
       {loadError && (
-        <div role="alert" className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
+        <div role="alert" className="rounded-xl border border-amber-500/30 bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
           {loadError} The displayed roster may be out of date; reload the page before editing.
         </div>
       )}
       {savedToConfig && (
-        <div className="flex items-start gap-3 rounded-xl border border-sky-500/25 bg-sky-500/10 px-4 py-3 text-sm text-sky-900 dark:text-sky-100">
+        <div className="flex items-start gap-3 rounded-xl border border-sky-500/25 bg-[color-mix(in_oklch,var(--color-sky-500)_10%,var(--surface))] px-4 py-3 text-sm text-sky-900 dark:text-sky-100">
           <Clock3 className="mt-0.5 h-4 w-4 shrink-0" />
           <p>
             Roster changes can take a few seconds to appear in other sessions. Refresh a page if an already-open employee picker has not updated.
@@ -329,7 +329,7 @@ export function EmployeeDirectory() {
               onClick={() => setGroup(item)}
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                 group === item
-                  ? "border-primary/40 bg-primary/15 text-primary"
+                  ? "border-primary/40 bg-[color-mix(in_oklch,var(--primary)_15%,var(--surface))] text-primary"
                   : "border-border bg-background text-muted-foreground hover:border-primary/30 hover:text-foreground"
               }`}
             >
@@ -349,7 +349,7 @@ export function EmployeeDirectory() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] border-collapse text-left text-sm">
-            <thead className="bg-background/70 text-[11px] uppercase tracking-wide text-muted-foreground">
+            <thead className="bg-background text-[11px] uppercase tracking-wide text-muted-foreground">
               <tr>
                 <th scope="col" className="px-4 py-3 font-semibold sm:px-5">Employee</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Group</th>
@@ -362,16 +362,16 @@ export function EmployeeDirectory() {
               {filteredEmployees.map((employee, index) => (
                 <Fragment key={employee.name}>
                 {filteredEmployees[index - 1]?.group !== employee.group && (
-                  <tr key={`group-${employee.group}`} className="bg-background/70">
+                  <tr key={`group-${employee.group}`} className="bg-background">
                     <th colSpan={canManage ? 5 : 4} className="px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:px-5">
                       {employee.group}
                     </th>
                   </tr>
                 )}
-                <tr key={employee.name} className="transition-colors hover:bg-background/45">
+                <tr key={employee.name} className="transition-colors hover:bg-background">
                   <th scope="row" className="px-4 py-3 text-left font-normal sm:px-5">
                     <div className="flex min-w-48 items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-xs font-semibold text-primary">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] text-xs font-semibold text-primary">
                         {employee.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}
                       </div>
                       <div className="min-w-0">
@@ -458,7 +458,7 @@ export function EmployeeDirectory() {
                 <Input id="employee-file-link" type="url" value={draft.personnelFileUrl} maxLength={INPUT_LIMITS.url} placeholder="https://gov.eclipse-rp.net/viewtopic.php?..." onChange={(event) => setDraft({ ...draft, personnelFileUrl: event.target.value })} />
               </div>
             </div>
-            {formError && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{formError}</p>}
+            {formError && <p role="alert" className="rounded-lg border border-destructive/30 bg-[color-mix(in_oklch,var(--destructive)_10%,var(--surface))] px-3 py-2 text-sm text-destructive">{formError}</p>}
             <DialogFooter>
               <Button type="button" variant="outline" disabled={saving} onClick={() => setEditorOpen(false)}>Cancel</Button>
               <Button type="submit" loading={saving}>{editingName ? "Save changes" : "Add employee"}</Button>

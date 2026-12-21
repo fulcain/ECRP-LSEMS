@@ -140,13 +140,13 @@ export function CurrentEMRsTable() {
       {/* === Stats === */}
       {!loading && (
         <div className="flex gap-4 text-sm">
-          <span className="bg-secondary/50 rounded-md px-3 py-1.5">
+          <span className="bg-secondary rounded-md px-3 py-1.5">
             Total: <span className="font-semibold">{emrStats.total}</span>
           </span>
-          <span className="bg-secondary/50 rounded-md px-3 py-1.5">
+          <span className="bg-secondary rounded-md px-3 py-1.5">
             Normal: <span className="font-semibold">{emrStats.normal}</span>
           </span>
-          <span className="bg-secondary/50 rounded-md px-3 py-1.5">
+          <span className="bg-secondary rounded-md px-3 py-1.5">
             Reinstated:{" "}
             <span className="font-semibold">{emrStats.reinstated}</span>
           </span>
@@ -255,7 +255,7 @@ export function CurrentEMRsTable() {
         open={!!viewNote}
         onOpenChange={(open) => !open && setViewNote(null)}
       >
-        <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto border-border/50 bg-background/95 backdrop-blur-sm shadow-2xl">
+        <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto border-border/50 bg-background backdrop-blur-sm shadow-2xl">
           <DialogHeader className="space-y-1.5 pb-2 border-b border-border/40">
             <DialogTitle className="flex items-center gap-2.5 text-base font-semibold tracking-tight">
               <div className="p-2 text-primary">
@@ -265,7 +265,7 @@ export function CurrentEMRsTable() {
             </DialogTitle>
           </DialogHeader>
           <div className="pt-4">
-            <div className="relative rounded-xl bg-muted/50 p-4 border border-border/50">
+            <div className="relative rounded-xl bg-muted p-4 border border-border/50">
               <span className="text-sm whitespace-pre-wrap break-words text-foreground/90 leading-relaxed font-sans pr-4">
                 {viewNote}
               </span>

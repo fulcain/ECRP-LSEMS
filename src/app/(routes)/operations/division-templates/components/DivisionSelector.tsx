@@ -16,7 +16,7 @@ export default function DivisionSelector({
 }: DivisionSelectorProps) {
   return (
     <div className="lg:col-span-1">
-      <div className="h-full rounded-[1.5rem] border border-border bg-surface/90 p-5 transition-colors duration-200 hover:border-border">
+      <div className="h-full rounded-[1.5rem] border border-border bg-surface p-5 transition-colors duration-200 hover:border-border">
         <h2 className="mb-4 text-xl font-semibold text-foreground">
           Select Division
         </h2>
@@ -27,8 +27,8 @@ export default function DivisionSelector({
               key={idx}
               className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border p-4 transition-all duration-200 ${
                 selectedDivision?.label === item.label
-                  ? "border-sky-300/60 dark:border-sky-500/60 bg-sky-50 dark:bg-sky-500/10 shadow-lg shadow-sky-500/10"
-                  : "border-border bg-surface-hover/50 hover:border-border hover:bg-surface-hover/80 hover:shadow-lg hover:shadow-white/5"
+                  ? "border-sky-300/60 dark:border-sky-500/60 bg-sky-50 dark:bg-[color-mix(in_oklch,var(--color-sky-500)_10%,var(--surface))] shadow-lg shadow-sky-500/10"
+                  : "border-border bg-surface-hover hover:border-border hover:bg-surface-hover hover:shadow-lg hover:shadow-white/5"
               }`}
               onClick={() => {
                 setSelectedDivision(item);

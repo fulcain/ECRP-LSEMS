@@ -27,7 +27,7 @@ function LinkItem({ link }: { link: QuickLink }) {
           href={link.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 rounded-lg border border-border/70 bg-background/50 px-3 py-2 text-sm text-foreground transition-colors hover:border-primary/40 hover:bg-muted focus-visible:border-primary focus-visible:outline-none"
+          className="flex items-center gap-2 rounded-lg border border-border/70 bg-background px-3 py-2 text-sm text-foreground transition-colors hover:border-primary/40 hover:bg-muted focus-visible:border-primary focus-visible:outline-none"
         >
           <span className="min-w-0 flex-1 truncate">{link.name}</span>
           <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />

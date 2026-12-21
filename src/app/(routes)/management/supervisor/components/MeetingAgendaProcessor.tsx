@@ -300,7 +300,7 @@ export function MeetingAgendaProcessor() {
 
       {/* Credentials Warning */}
       {isCredentialsEmpty && (
-        <div className="flex items-center gap-3 rounded-2xl border border-amber-300/20 dark:border-amber-500/20 bg-amber-50 dark:bg-amber-500/10 p-4">
+        <div className="flex items-center gap-3 rounded-2xl border border-amber-300/20 dark:border-amber-500/20 bg-amber-50 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] p-4">
           <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
           <div>
             <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
@@ -348,7 +348,7 @@ export function MeetingAgendaProcessor() {
                     <SelectItem
                       key={tmpl.value}
                       value={tmpl.value}
-                      className="transition-all duration-200 hover:bg-surface-hover/60"
+                      className="transition-all duration-200 hover:bg-surface-hover"
                     >
                       {tmpl.label}
                     </SelectItem>
@@ -409,7 +409,7 @@ export function MeetingAgendaProcessor() {
           <Button
             variant="outline"
             type="submit"
-            className="border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-indigo-500/40 hover:bg-indigo-50/20 dark:hover:bg-indigo-950/20 hover:text-indigo-800 dark:hover:text-indigo-200 active:scale-[0.98]"
+            className="border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-indigo-500/40 hover:bg-[color-mix(in_oklch,var(--color-indigo-50)_20%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-indigo-950)_20%,var(--surface))] hover:text-indigo-800 dark:hover:text-indigo-200 active:scale-[0.98]"
           >
             Generate
           </Button>
@@ -439,7 +439,7 @@ export function MeetingAgendaProcessor() {
                 key={i}
                 className="flex items-start gap-3 text-sm text-muted-foreground"
               >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-xs font-bold text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-400/30">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-100 dark:bg-[color-mix(in_oklch,var(--color-indigo-500)_20%,var(--surface))] text-xs font-bold text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-400/30">
                   {i + 1}
                 </span>
                 <span className="pt-0.5">{step}</span>
@@ -460,7 +460,7 @@ export function MeetingAgendaProcessor() {
                 Subject Line
               </h4>
             </div>
-            <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-border bg-surface-raised/60 p-4 font-mono text-sm leading-relaxed text-warning">
+            <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-border bg-surface-raised p-4 font-mono text-sm leading-relaxed text-warning">
               {subjectLine}
             </pre>
             <Button
@@ -484,7 +484,7 @@ export function MeetingAgendaProcessor() {
                 BBCode Body
               </h4>
             </div>
-            <pre className="max-h-[500px] overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-surface-raised/60 p-4 font-mono text-sm leading-relaxed text-foreground">
+            <pre className="max-h-[500px] overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-surface-raised p-4 font-mono text-sm leading-relaxed text-foreground">
               {output}
             </pre>
           </div>

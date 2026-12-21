@@ -1165,7 +1165,7 @@ export function renderPhaseGuide(input: {
   const eyebrowBlock =
     eyebrow.length > 0
       ? [
-          `      <div className="rounded-md border border-border/60 bg-muted/30 px-4 py-2.5">`,
+          `      <div className="rounded-md border border-border/60 bg-muted px-4 py-2.5">`,
           `        <EyebrowLabel icon={Clock}>`,
           `          ${jsxText(eyebrow)}`,
           `        </EyebrowLabel>`,

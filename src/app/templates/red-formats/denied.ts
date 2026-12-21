@@ -5,7 +5,7 @@ export const deniedTemplate: REDTemplateDefinition = {
   label: "Interview Failed (Denied)",
   accent: "from-red-700/25 via-rose-800/15 to-transparent",
   border: "border-red-600/30",
-  badge: "bg-red-700/20 text-red-100 ring-1 ring-red-600/40",
+  badge: "bg-[color-mix(in_oklch,var(--color-red-700)_20%,var(--surface))] text-red-100 ring-1 ring-red-600/40",
   titleTag: "[DENIED] LSEMS Application",
   renderBody: ({
     applicant,

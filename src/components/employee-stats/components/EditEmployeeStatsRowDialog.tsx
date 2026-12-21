@@ -158,7 +158,7 @@ export function EditEmployeeStatsRowDialog({
             {/* Ribbon checkboxes - 15 / 40 / 100 / 165. The four
                 columns on the sheet (E..H) hold the session-ribbon
                 eligibility, written as "TRUE" / "FALSE" strings. */}
-            <div className="grid grid-cols-1 gap-3 rounded-md sm:grid-cols-2 border bg-muted/30 p-3">
+            <div className="grid grid-cols-1 gap-3 rounded-md sm:grid-cols-2 border bg-muted p-3">
               <div className="flex items-center gap-2">
                 <Checkbox
                   id="r15"

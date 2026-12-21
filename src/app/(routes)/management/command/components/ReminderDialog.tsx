@@ -273,7 +273,7 @@ export function ReminderDialog({
             hint="The title is fixed for supervisor meetings; the role is who gets pinged."
           >
             <BuilderField label="Title">
-              <p className="rounded-md border border-border bg-surface/40 px-3 py-2 text-sm font-medium text-foreground">
+              <p className="rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-foreground">
                 {REMINDER_TITLE}
               </p>
             </BuilderField>
@@ -373,8 +373,8 @@ export function ReminderDialog({
                 className={cn(
                   "space-y-1 rounded-lg border px-3 py-2 text-xs",
                   preview.passed || preview.eventPassed
-                    ? "border-destructive/30 bg-destructive/5 text-destructive"
-                    : "border-border bg-surface/40 text-muted-foreground",
+                    ? "border-destructive/30 bg-[color-mix(in_oklch,var(--destructive)_5%,var(--surface))] text-destructive"
+                    : "border-border bg-surface text-muted-foreground",
                 )}
               >
                 <p>

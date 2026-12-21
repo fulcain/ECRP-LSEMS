@@ -49,7 +49,7 @@ export function LinkRow({
       className={cn(
         "group/link flex items-center gap-1 rounded-xl border pr-1 transition-colors",
         active
-          ? "border-primary/50 bg-primary/10"
+          ? "border-primary/50 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))]"
           : "border-transparent hover:border-border hover:bg-surface-hover",
       )}
     >
@@ -73,7 +73,7 @@ export function LinkRow({
             segment.match ? (
               <mark
                 key={index}
-                className="rounded bg-primary/25 px-0.5 text-foreground"
+                className="rounded bg-[color-mix(in_oklch,var(--primary)_25%,var(--surface))] px-0.5 text-foreground"
               >
                 {segment.text}
               </mark>

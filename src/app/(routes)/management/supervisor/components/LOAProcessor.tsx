@@ -464,7 +464,7 @@ export function LOAProcessor() {
                   className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
                     selectedTemplate === tmpl.value
                       ? `${tmpl.border} ${tmpl.badge} scale-[1.02]`
-                      : "border-border bg-surface-hover/50 text-muted-foreground hover:border-border hover:bg-surface-hover hover:text-foreground"
+                      : "border-border bg-surface-hover text-muted-foreground hover:border-border hover:bg-surface-hover hover:text-foreground"
                   }`}
                 >
                   {templateIcons[tmpl.value]}
@@ -491,7 +491,7 @@ export function LOAProcessor() {
                   handleQuickFill(value);
                 }}
                 placeholder="Rank FirstName LastName | [25/SEP/2026] to [09/OCT/2026]"
-                className={`border-border bg-surface-hover/50 font-mono text-foreground placeholder:text-muted-foreground focus:border-cyan-500/50 ${
+                className={`border-border bg-surface-hover font-mono text-foreground placeholder:text-muted-foreground focus:border-cyan-500/50 ${
                   quickFillStatus === "success"
                     ? "border-emerald-300/50 dark:border-emerald-500/50"
                     : quickFillStatus === "error"
@@ -545,7 +545,7 @@ export function LOAProcessor() {
                     onChange={setPersonnelName}
                     personnelFileLinkMode="edit"
                     placeholder="Enter full name (e.g., John Smith)"
-                    className="border-border bg-surface-hover/50 text-foreground placeholder:text-muted-foreground focus:border-blue-500/50"
+                    className="border-border bg-surface-hover text-foreground placeholder:text-muted-foreground focus:border-blue-500/50"
                   />
                 ) : (
                   <Input
@@ -555,7 +555,7 @@ export function LOAProcessor() {
                     aria-invalid={Boolean(errors.personnelName) || undefined}
                     onChange={(event) => setPersonnelName(event.target.value)}
                     placeholder="Enter full name (e.g., John Smith)"
-                    className="border-border bg-surface-hover/50 text-foreground placeholder:text-muted-foreground focus:border-blue-500/50"
+                    className="border-border bg-surface-hover text-foreground placeholder:text-muted-foreground focus:border-blue-500/50"
                   />
                 )}
                 <FieldError message={errors.personnelName} />
@@ -570,8 +570,8 @@ export function LOAProcessor() {
                     onClick={() => setTitle("Mr.")}
                     className={`flex-1 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
                       title === "Mr."
-                        ? "border-blue-300/50 dark:border-blue-500/50 bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300"
-                        : "border-border bg-surface-hover/50 text-muted-foreground hover:border-border hover:text-foreground"
+                        ? "border-blue-300/50 dark:border-blue-500/50 bg-blue-100 dark:bg-[color-mix(in_oklch,var(--color-blue-500)_20%,var(--surface))] text-blue-700 dark:text-blue-300"
+                        : "border-border bg-surface-hover text-muted-foreground hover:border-border hover:text-foreground"
                     }`}
                   >
                     Mr.
@@ -580,8 +580,8 @@ export function LOAProcessor() {
                     onClick={() => setTitle("Ms.")}
                     className={`flex-1 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
                       title === "Ms."
-                        ? "border-pink-300/50 dark:border-pink-500/50 bg-pink-100 dark:bg-pink-500/20 text-pink-700 dark:text-pink-300"
-                        : "border-border bg-surface-hover/50 text-muted-foreground hover:border-border hover:text-foreground"
+                        ? "border-pink-300/50 dark:border-pink-500/50 bg-pink-100 dark:bg-[color-mix(in_oklch,var(--color-pink-500)_20%,var(--surface))] text-pink-700 dark:text-pink-300"
+                        : "border-border bg-surface-hover text-muted-foreground hover:border-border hover:text-foreground"
                     }`}
                   >
                     Ms.
@@ -609,7 +609,7 @@ export function LOAProcessor() {
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value.toUpperCase())}
                     placeholder="DD/MMM/YYYY (e.g. 20/JUL/2026)"
-                    className="border-border bg-surface-hover/50 font-mono text-foreground placeholder:text-muted-foreground focus:border-green-500/50"
+                    className="border-border bg-surface-hover font-mono text-foreground placeholder:text-muted-foreground focus:border-green-500/50"
                   />
                 </div>
                 <div>
@@ -621,15 +621,15 @@ export function LOAProcessor() {
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value.toUpperCase())}
                     placeholder="DD/MMM/YYYY (e.g. 20/AUG/2026)"
-                    className="border-border bg-surface-hover/50 font-mono text-foreground placeholder:text-muted-foreground focus:border-green-500/50"
+                    className="border-border bg-surface-hover font-mono text-foreground placeholder:text-muted-foreground focus:border-green-500/50"
                   />
                 </div>
               </div>
 
               {/* Day Count */}
               {startDate && endDate && (
-                <div className="mt-4 flex items-center gap-3 rounded-xl border border-emerald-300/20 dark:border-emerald-500/20 bg-emerald-50 dark:bg-emerald-500/10 p-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-500/20">
+                <div className="mt-4 flex items-center gap-3 rounded-xl border border-emerald-300/20 dark:border-emerald-500/20 bg-emerald-50 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_10%,var(--surface))] p-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_20%,var(--surface))]">
                     <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
                       {numberOfDays}
                     </span>
@@ -643,7 +643,7 @@ export function LOAProcessor() {
                     </p>
                   </div>
                   {numberOfDays > 30 && (
-                    <div className="ml-auto flex items-center gap-1.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 px-2.5 py-1">
+                    <div className="ml-auto flex items-center gap-1.5 rounded-lg bg-amber-100 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_20%,var(--surface))] px-2.5 py-1">
                       <AlertTriangle className="h-3 w-3 text-amber-600 dark:text-amber-400" />
                       <span className="text-[10px] font-medium text-amber-700 dark:text-amber-300">
                         Requires HC Approval
@@ -673,7 +673,7 @@ export function LOAProcessor() {
                     value={extendedStartDate}
                     onChange={(e) => setExtendedStartDate(e.target.value.toUpperCase())}
                     placeholder="DD/MMM/YYYY (e.g. 20/JUL/2026)"
-                    className="border-border bg-surface-hover/50 font-mono text-foreground placeholder:text-muted-foreground focus:border-orange-500/50"
+                    className="border-border bg-surface-hover font-mono text-foreground placeholder:text-muted-foreground focus:border-orange-500/50"
                   />
                 </div>
                 <div>
@@ -685,15 +685,15 @@ export function LOAProcessor() {
                     value={extendedEndDate}
                     onChange={(e) => setExtendedEndDate(e.target.value.toUpperCase())}
                     placeholder="DD/MMM/YYYY (e.g. 20/AUG/2026)"
-                    className="border-border bg-surface-hover/50 font-mono text-foreground placeholder:text-muted-foreground focus:border-orange-500/50"
+                    className="border-border bg-surface-hover font-mono text-foreground placeholder:text-muted-foreground focus:border-orange-500/50"
                   />
                 </div>
               </div>
 
               {/* Day Count */}
               {extendedStartDate && extendedEndDate && (
-                <div className="mt-4 flex items-center gap-3 rounded-xl border border-orange-300/20 dark:border-orange-500/20 bg-orange-50 dark:bg-orange-500/10 p-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-100 dark:bg-orange-500/20">
+                <div className="mt-4 flex items-center gap-3 rounded-xl border border-orange-300/20 dark:border-orange-500/20 bg-orange-50 dark:bg-[color-mix(in_oklch,var(--color-orange-500)_10%,var(--surface))] p-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-100 dark:bg-[color-mix(in_oklch,var(--color-orange-500)_20%,var(--surface))]">
                     <span className="text-lg font-bold text-orange-600 dark:text-orange-400">
                       {extendedNumberOfDays}
                     </span>
@@ -707,7 +707,7 @@ export function LOAProcessor() {
                     </p>
                   </div>
                   {extendedNumberOfDays > 30 && (
-                    <div className="ml-auto flex items-center gap-1.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 px-2.5 py-1">
+                    <div className="ml-auto flex items-center gap-1.5 rounded-lg bg-amber-100 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_20%,var(--surface))] px-2.5 py-1">
                       <AlertTriangle className="h-3 w-3 text-amber-600 dark:text-amber-400" />
                       <span className="text-[10px] font-medium text-amber-700 dark:text-amber-300">
                         Requires HC Approval
@@ -734,7 +734,7 @@ export function LOAProcessor() {
                 value={startWorkAt}
                 onChange={(e) => setStartWorkAt(e.target.value.toUpperCase())}
                 placeholder="DD/MMM/YYYY (e.g. 21/JUL/2026)"
-                className="border-border bg-surface-hover/50 font-mono text-foreground placeholder:text-muted-foreground focus:border-amber-500/50"
+                className="border-border bg-surface-hover font-mono text-foreground placeholder:text-muted-foreground focus:border-amber-500/50"
               />
               <p className="mt-1 text-[10px] text-muted-foreground">
                 Replaces the date after {'"tomorrow on"'}
@@ -764,7 +764,7 @@ export function LOAProcessor() {
                         setDenialReasons(next);
                       }}
                       placeholder={`Reason ${index + 1}`}
-                      className="flex-1 border-border bg-surface-hover/50 text-foreground placeholder:text-muted-foreground focus:border-red-500/50"
+                      className="flex-1 border-border bg-surface-hover text-foreground placeholder:text-muted-foreground focus:border-red-500/50"
                     />
                     {denialReasons.length > 1 && (
                       <Button
@@ -777,7 +777,7 @@ export function LOAProcessor() {
                         }
                         size="icon"
                         variant="ghost"
-                        className="h-10 w-10 shrink-0 text-red-600 dark:text-red-400 transition-all duration-200 hover:scale-[1.02] hover:bg-red-50/40 dark:hover:bg-red-950/40 hover:text-red-300"
+                        className="h-10 w-10 shrink-0 text-red-600 dark:text-red-400 transition-all duration-200 hover:scale-[1.02] hover:bg-[color-mix(in_oklch,var(--color-red-50)_40%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-red-950)_40%,var(--surface))] hover:text-red-300"
                       >
                         <XCircle className="h-4 w-4" />
                       </Button>
@@ -791,7 +791,7 @@ export function LOAProcessor() {
                 onClick={() => setDenialReasons((prev) => [...prev, ""])}
                 variant="outline"
                 size="sm"
-                className="mt-3 border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-red-500/40 hover:bg-red-50/20 dark:hover:bg-red-950/20 hover:text-red-800 dark:hover:text-red-200"
+                className="mt-3 border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-red-500/40 hover:bg-[color-mix(in_oklch,var(--color-red-50)_20%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-red-950)_20%,var(--surface))] hover:text-red-800 dark:hover:text-red-200"
               >
                 <Plus className="mr-1.5 h-3.5 w-3.5" />
                 Add reason
@@ -801,7 +801,7 @@ export function LOAProcessor() {
 
           {/* Credentials Warning */}
           {isCredentialsEmpty && (
-            <div className="flex items-center gap-3 rounded-2xl border border-amber-300/20 dark:border-amber-500/20 bg-amber-50 dark:bg-amber-500/10 p-4">
+            <div className="flex items-center gap-3 rounded-2xl border border-amber-300/20 dark:border-amber-500/20 bg-amber-50 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] p-4">
               <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
               <div>
                 <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
@@ -847,9 +847,9 @@ export function LOAProcessor() {
                         className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
                           isSelected
                             ? type === "LOA"
-                              ? "border-emerald-300/50 dark:border-emerald-500/50 bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                              : "border-blue-300/50 dark:border-blue-500/50 bg-blue-100 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300"
-                            : "border-border bg-surface-hover/50 text-muted-foreground hover:border-border hover:bg-surface-hover hover:text-foreground"
+                              ? "border-emerald-300/50 dark:border-emerald-500/50 bg-emerald-100 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_15%,var(--surface))] text-emerald-700 dark:text-emerald-300"
+                              : "border-blue-300/50 dark:border-blue-500/50 bg-blue-100 dark:bg-[color-mix(in_oklch,var(--color-blue-500)_15%,var(--surface))] text-blue-700 dark:text-blue-300"
+                            : "border-border bg-surface-hover text-muted-foreground hover:border-border hover:bg-surface-hover hover:text-foreground"
                         }`}
                       >
                         <span
@@ -858,7 +858,7 @@ export function LOAProcessor() {
                               ? type === "LOA"
                                 ? "border-emerald-300 dark:border-emerald-400 bg-emerald-400 text-background"
                                 : "border-blue-300 dark:border-blue-400 bg-blue-400 text-background"
-                              : "border-border bg-surface-hover/50 text-transparent"
+                              : "border-border bg-surface-hover text-transparent"
                           }`}
                         >
                           <Check className="h-3 w-3" strokeWidth={3} />
@@ -882,7 +882,7 @@ export function LOAProcessor() {
                   aria-invalid={Boolean(errors.loaLink) || undefined}
                   onChange={(e) => setLoaLink(e.target.value)}
                   placeholder="Paste the request form URL (e.g. https://gov.eclipse-rp.net/viewtopic.php?t=12345)"
-                  className="border-border bg-surface-hover/50 text-foreground placeholder:text-muted-foreground focus:border-blue-500/50"
+                  className="border-border bg-surface-hover text-foreground placeholder:text-muted-foreground focus:border-blue-500/50"
                 />
               </div>
 
@@ -890,8 +890,8 @@ export function LOAProcessor() {
               <div
                 className={`mt-4 flex items-center gap-2.5 rounded-xl border p-3 transition-colors duration-200 ${
                   snippetStatus.ready
-                    ? "border-emerald-300/20 dark:border-emerald-500/20 bg-emerald-50 dark:bg-emerald-500/10"
-                    : "border-amber-300/20 dark:border-amber-500/20 bg-amber-50 dark:bg-amber-500/10"
+                    ? "border-emerald-300/20 dark:border-emerald-500/20 bg-emerald-50 dark:bg-[color-mix(in_oklch,var(--color-emerald-500)_10%,var(--surface))]"
+                    : "border-amber-300/20 dark:border-amber-500/20 bg-amber-50 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))]"
                 }`}
               >
                 {snippetStatus.ready ? (
@@ -913,7 +913,7 @@ export function LOAProcessor() {
 
               {/* Snippet Preview */}
               {personnelSnippet && (
-                <div className="mt-3 rounded-xl border border-border bg-surface-raised/60 p-3">
+                <div className="mt-3 rounded-xl border border-border bg-surface-raised p-3">
                   <pre className="whitespace-pre-wrap break-all font-mono text-xs leading-relaxed text-emerald-800/90 dark:text-emerald-200/90">
                     {personnelSnippet}
                   </pre>
@@ -951,7 +951,7 @@ export function LOAProcessor() {
 
           {/* Personnel File Hint (other templates) */}
           {selectedTemplate !== "approved" && (
-            <div className="rounded-2xl border border-blue-300/20 dark:border-blue-500/20 bg-blue-50 dark:bg-blue-500/10 p-4">
+            <div className="rounded-2xl border border-blue-300/20 dark:border-blue-500/20 bg-blue-50 dark:bg-[color-mix(in_oklch,var(--color-blue-500)_10%,var(--surface))] p-4">
               <div className="flex items-start gap-3">
                 <FileText className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400" />
                 <div className="flex-1">
@@ -982,7 +982,7 @@ export function LOAProcessor() {
                   aria-invalid={Boolean(errors.loaLink) || undefined}
                   onChange={(e) => setLoaLink(e.target.value)}
                   placeholder="Paste the request form URL (e.g. https://gov.eclipse-rp.net/viewtopic.php?t=12345)"
-                  className="border-border bg-surface-hover/50 text-foreground placeholder:text-muted-foreground focus:border-blue-500/50"
+                  className="border-border bg-surface-hover text-foreground placeholder:text-muted-foreground focus:border-blue-500/50"
                 />
                 <p className="mt-1.5 text-[10px] text-blue-600/70 dark:text-blue-400/70">
                   Copy &amp; Open Request opens this topic and fills the reply
@@ -1071,7 +1071,7 @@ export function LOAProcessor() {
             )}
           </div>
           <div className="p-5">
-            <pre className="max-h-[600px] overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-surface-raised/60 p-4 font-mono text-xs leading-relaxed text-muted-foreground">
+            <pre className="max-h-[600px] overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-surface-raised p-4 font-mono text-xs leading-relaxed text-muted-foreground">
               {generatedBBCode || "// Fill in the fields to generate BBCode"}
             </pre>
           </div>

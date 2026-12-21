@@ -218,7 +218,7 @@ export function EditSessionDialog({
                 }
                 readOnly
                 disabled
-                className="bg-muted/40 cursor-not-allowed text-muted-foreground font-mono"
+                className="bg-muted cursor-not-allowed text-muted-foreground font-mono"
               />
             </div>
 

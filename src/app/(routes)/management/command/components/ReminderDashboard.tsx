@@ -296,14 +296,14 @@ export function ReminderDashboard({
     <>
       <div className="space-y-5">
         {writeBlockedReason && (
-          <div className="flex items-start gap-3 rounded-2xl border border-amber-300/40 bg-amber-50/70 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+          <div className="flex items-start gap-3 rounded-2xl border border-amber-300/40 bg-[color-mix(in_oklch,var(--color-amber-50)_70%,var(--surface))] px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-300">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
             <p>{writeBlockedReason}</p>
           </div>
         )}
 
         {!webhookConfigured && (
-          <div className="flex items-start gap-3 rounded-2xl border border-amber-300/40 bg-amber-50/70 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+          <div className="flex items-start gap-3 rounded-2xl border border-amber-300/40 bg-[color-mix(in_oklch,var(--color-amber-50)_70%,var(--surface))] px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-300">
             <Webhook className="mt-0.5 h-4 w-4 shrink-0" />
             <p>
               <span className="font-medium">DISCORD_REMINDER_WEBHOOK_URL is
@@ -315,7 +315,7 @@ export function ReminderDashboard({
         )}
 
         {!cronConfigured && (
-          <div className="flex items-start gap-3 rounded-2xl border border-amber-300/40 bg-amber-50/70 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+          <div className="flex items-start gap-3 rounded-2xl border border-amber-300/40 bg-[color-mix(in_oklch,var(--color-amber-50)_70%,var(--surface))] px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-300">
             <Timer className="mt-0.5 h-4 w-4 shrink-0" />
             <p>
               <span className="font-medium">CRON_SECRET is not set.</span>{" "}
@@ -326,7 +326,7 @@ export function ReminderDashboard({
         )}
 
         {error && (
-          <div className="flex items-start gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+          <div className="flex items-start gap-3 rounded-2xl border border-destructive/30 bg-[color-mix(in_oklch,var(--destructive)_5%,var(--surface))] px-4 py-3 text-sm text-destructive">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <p>{error}</p>
           </div>
@@ -448,7 +448,7 @@ export function ReminderDashboard({
                   <article
                     key={reminder.id}
                     className={cn(
-                      "rounded-xl border border-border bg-surface-raised/60 p-4",
+                      "rounded-xl border border-border bg-surface-raised p-4",
                       busyHere && "opacity-70",
                     )}
                   >
@@ -552,7 +552,7 @@ export function ReminderDashboard({
                     </div>
 
                     {reminder.status === "failed" && reminder.lastError && (
-                      <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-300/40 bg-amber-50/60 px-3 py-2 text-xs text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+                      <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-300/40 bg-[color-mix(in_oklch,var(--color-amber-50)_60%,var(--surface))] px-3 py-2 text-xs text-amber-800 dark:border-amber-500/30 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))] dark:text-amber-300">
                         <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         <p>
                           {reminder.lastError}{" "}

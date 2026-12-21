@@ -19,7 +19,7 @@ export function QuickLinksPanel({ title, links }: QuickLinksPanelProps) {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col gap-0.5 py-2.5 text-sm transition-colors hover:bg-surface-hover/40"
+              className="flex flex-col gap-0.5 py-2.5 text-sm transition-colors hover:bg-surface-hover"
             >
               <span className="flex items-center gap-1.5 font-medium text-foreground">
                 <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />

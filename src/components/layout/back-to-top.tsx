@@ -24,7 +24,7 @@ export function BackToTop() {
       variant="outline"
       aria-label="Go to top"
       title="Go to top"
-      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-[60] rounded-full bg-background/90 shadow-lg backdrop-blur-sm"
+      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-[60] rounded-full bg-background shadow-lg backdrop-blur-sm"
       onClick={() => {
         const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "instant"

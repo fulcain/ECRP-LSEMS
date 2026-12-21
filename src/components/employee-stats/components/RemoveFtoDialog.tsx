@@ -80,7 +80,7 @@ export function RemoveFtoDialog({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-2 text-sm rounded-md border bg-muted/40 p-3">
+          <div className="grid gap-2 text-sm rounded-md border bg-muted p-3">
             <div className="flex justify-between gap-3">
               <span className="text-muted-foreground">FTO</span>
               <span className="font-medium">{name || "-"}</span>

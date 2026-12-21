@@ -3,11 +3,7 @@ import { verifySessionToken } from "@/lib/jwt";
 import { readAuthCookie, AUTH_COOKIE_NAME, authCookieOptions } from "@/lib/cookies";
 import { refreshSessionIfStale } from "@/lib/session-refresh";
 import { readAccessMatrix } from "@/lib/access-matrix-store";
-import {
-  userHasAccess,
-  divisionForRoute,
-  landingRouteFor,
-} from "@/lib/role-config";
+import { userHasAccess, divisionForRoute } from "@/lib/role-config";
 import { ENTRY_ROUTE } from "@/configs/routes";
 
 /**
@@ -47,7 +43,10 @@ function isPublicPath(pathname: string): boolean {
     pathname === "/api/extension" ||
     pathname === "/favicon.ico" ||
     pathname === "/login" ||
-    pathname === "/unauthorized"
+    pathname === "/unauthorized" ||
+    // The public landing page: tells visitors the app is for LSEMS personnel
+    // and sends applicants to the Recruitment Desk.
+    pathname === ENTRY_ROUTE
   ) {
     return true;
   }
@@ -147,18 +146,6 @@ export async function middleware(req: NextRequest) {
     );
     return NextResponse.next({ request: { headers } });
   };
-
-  // The entry point has no page of its own - no single page suits every
-  // member. Send each one to the first page their own roles open, which is
-  // also where login lands when it has nothing better to go on.
-  if (pathname === ENTRY_ROUTE) {
-    const destination = landingRouteFor(
-      payload.roles,
-      payload.discordId,
-      overrides,
-    );
-    return respond(NextResponse.redirect(new URL(destination, req.url)));
-  }
 
   if (!userHasAccess(pathname, payload.roles, payload.discordId, overrides)) {
     const url = req.nextUrl.clone();

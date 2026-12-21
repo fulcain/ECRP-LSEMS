@@ -23,7 +23,7 @@ export function SidebarDesktop({ headerLinks, memberRank }: SidebarDesktopProps)
   return (
     <aside
       className={cn(
-        "hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-50 lg:flex lg:flex-col lg:border-r lg:border-sidebar-border/70 lg:bg-sidebar/80 lg:shadow-[18px_0_70px_-46px_color-mix(in_oklch,var(--primary)_55%,transparent),inset_-1px_0_0_0_color-mix(in_oklch,var(--foreground)_5%,transparent)] lg:backdrop-blur-2xl",
+        "hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-50 lg:flex lg:flex-col lg:border-r lg:border-sidebar-border/70 lg:bg-sidebar lg:shadow-[18px_0_70px_-46px_color-mix(in_oklch,var(--primary)_55%,transparent),inset_-1px_0_0_0_color-mix(in_oklch,var(--foreground)_5%,transparent)] lg:backdrop-blur-2xl",
         collapsed ? "lg:w-[76px]" : "lg:w-64",
       )}
     >
@@ -49,7 +49,7 @@ export function SidebarDesktop({ headerLinks, memberRank }: SidebarDesktopProps)
             href={ENTRY_ROUTE}
             aria-label="LSEMS home"
             className={cn(
-              "flex min-w-0 items-center gap-2.5 rounded-2xl border border-transparent px-1.5 py-2 transition-colors hover:border-border/70 hover:bg-surface-raised/80",
+              "flex min-w-0 items-center gap-2.5 rounded-2xl border border-transparent px-1.5 py-2 transition-colors hover:border-border/70 hover:bg-surface-raised",
               collapsed && "justify-center",
             )}
           >
@@ -59,7 +59,7 @@ export function SidebarDesktop({ headerLinks, memberRank }: SidebarDesktopProps)
               alt=""
               width={28}
               height={28}
-              className="h-8 w-8 shrink-0 rounded-xl bg-primary/10 p-1 object-contain ring-1 ring-primary/20"
+              className="h-8 w-8 shrink-0 rounded-xl bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] p-1 object-contain ring-1 ring-primary/20"
             />
             {!collapsed && (
               <span className="min-w-0">

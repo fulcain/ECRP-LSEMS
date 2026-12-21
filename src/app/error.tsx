@@ -25,7 +25,7 @@ export default function Error({
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="w-full max-w-md space-y-5 rounded-xl border bg-card p-8 text-center text-card-foreground shadow-2xl">
         <div className="flex flex-col items-center gap-3">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--destructive)_10%,var(--surface))] text-destructive">
             <AlertOctagon className="h-6 w-6" />
           </span>
           <h1 className="text-xl font-semibold tracking-tight">

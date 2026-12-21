@@ -145,7 +145,7 @@ export default function AvailabilityPage() {
           {week.unreadableDays.length > 0 && (
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-2xl border border-warning/40 bg-warning/5 px-4 py-3"
+              className="flex items-start gap-3 rounded-2xl border border-warning/40 bg-[color-mix(in_oklch,var(--warning)_5%,var(--surface))] px-4 py-3"
             >
               <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
               <p className="text-sm text-muted-foreground">
@@ -165,7 +165,7 @@ export default function AvailabilityPage() {
             action={
               <div className="flex items-center gap-2">
                 {isDetected && (
-                  <span className="rounded-lg bg-primary/10 px-2 py-1 text-[11px] font-medium text-primary ring-1 ring-inset ring-primary/20">
+                  <span className="rounded-lg bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] px-2 py-1 text-[11px] font-medium text-primary ring-1 ring-inset ring-primary/20">
                     Detected
                   </span>
                 )}

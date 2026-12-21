@@ -208,7 +208,7 @@ export function BbcodeTextarea({
         ))}
       </div>
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground bg-muted/40 rounded-md px-3 py-2">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground bg-muted rounded-md px-3 py-2">
         {bbcodeTools.map((tool) => (
           <span key={tool.label} className="whitespace-nowrap">
             <span className="font-medium">{tool.label}</span>{" "}

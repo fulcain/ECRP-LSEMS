@@ -91,7 +91,7 @@ export function SidebarLayout({
       <SidebarMobile headerLinks={links} memberRank={memberRank} />
       <CommandPalette links={links} destinations={searchItems} />
       <ContentWrapper>
-        <header className="sticky top-0 z-40 flex h-14 items-center justify-end bg-background/55 px-4 backdrop-blur-2xl sm:px-6">
+        <header className="sticky top-0 z-40 flex h-14 items-center justify-end bg-background px-4 backdrop-blur-2xl sm:px-6">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border/80 to-transparent"
@@ -99,12 +99,12 @@ export function SidebarLayout({
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-            className="group/search inline-flex h-9 items-center gap-2 rounded-xl border border-border/70 bg-surface-raised/70 px-3 text-sm text-muted-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_6%,transparent)] transition-colors hover:border-primary/35 hover:bg-surface-hover hover:text-foreground"
+            className="group/search inline-flex h-9 items-center gap-2 rounded-xl border border-border/70 bg-surface-raised px-3 text-sm text-muted-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_6%,transparent)] transition-colors hover:border-primary/35 hover:bg-surface-hover hover:text-foreground"
             aria-label="Search pages"
           >
             <Search className="h-4 w-4 transition-colors group-hover/search:text-primary" />
             <span>Search pages</span>
-            <kbd className="ml-2 rounded-md border border-border/70 bg-background/80 px-1.5 py-0.5 text-[10px] text-muted-foreground">
+            <kbd className="ml-2 rounded-md border border-border/70 bg-background px-1.5 py-0.5 text-[10px] text-muted-foreground">
               Ctrl K
             </kbd>
           </button>

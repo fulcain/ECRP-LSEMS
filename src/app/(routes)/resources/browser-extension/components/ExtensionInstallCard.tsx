@@ -11,7 +11,7 @@ export function ExtensionInstallCard({ storeUrl }: Props) {
   return (
     <section className="panel space-y-6 p-5">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-100 dark:bg-cyan-500/15">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-100 dark:bg-[color-mix(in_oklch,var(--color-cyan-500)_15%,var(--surface))]">
           <Puzzle className="h-5 w-5 text-cyan-700 dark:text-cyan-300" />
         </div>
         <div>

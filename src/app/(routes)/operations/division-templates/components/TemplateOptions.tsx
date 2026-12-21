@@ -53,7 +53,7 @@ export default function TemplateOptions({
 }: TemplateOptionsProps) {
   return (
     <div className="lg:col-span-2">
-      <div className="h-full rounded-[1.5rem] border border-border bg-surface/90 p-5 transition-colors duration-200 hover:border-border">
+      <div className="h-full rounded-[1.5rem] border border-border bg-surface p-5 transition-colors duration-200 hover:border-border">
         <h2 className="mb-6 text-xl font-semibold text-foreground">
           Template Options
         </h2>
@@ -64,8 +64,8 @@ export default function TemplateOptions({
               <label className="mb-2 block text-sm font-medium text-muted-foreground">
                 Division Selected
               </label>
-              <div className="flex items-center gap-3 rounded-xl border border-border bg-surface-hover/50 p-4 transition-all duration-200 hover:border-border">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-hover/50">
+              <div className="flex items-center gap-3 rounded-xl border border-border bg-surface-hover p-4 transition-all duration-200 hover:border-border">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-hover">
                   <Image
                     src={selectedDivision.image}
                     alt={selectedDivision.label}
@@ -91,7 +91,7 @@ export default function TemplateOptions({
                   </Button>
                 </div>
 
-                <div className="rounded-xl border border-border bg-surface-hover/40 p-4 text-muted-foreground transition-all duration-200 hover:border-border">
+                <div className="rounded-xl border border-border bg-surface-hover p-4 text-muted-foreground transition-all duration-200 hover:border-border">
                   <p className="text-sm">
                     {selectedRank || (
                       <span className="italic text-muted-foreground">No saved division rank selected yet.</span>
@@ -131,7 +131,7 @@ export default function TemplateOptions({
               <label className="mb-2 block text-sm font-medium text-muted-foreground">
                 Signature options
               </label>
-              <div className="space-y-4 rounded-xl border border-border bg-surface-hover/40 p-4 transition-all duration-200 hover:border-border">
+              <div className="space-y-4 rounded-xl border border-border bg-surface-hover p-4 transition-all duration-200 hover:border-border">
                 <div>
                   <label className="mb-2 block text-sm font-medium text-muted-foreground">
                     Closing message
@@ -181,7 +181,7 @@ export default function TemplateOptions({
                   type="button"
                   size="sm"
                   variant="ghost"
-                  className="cursor-pointer text-muted-foreground transition-all duration-200 hover:bg-surface-hover/60 hover:text-foreground active:scale-[0.98]"
+                  className="cursor-pointer text-muted-foreground transition-all duration-200 hover:bg-surface-hover hover:text-foreground active:scale-[0.98]"
                   onClick={onPreviewReset}
                   disabled={!previewBody}
                 >
@@ -233,7 +233,7 @@ export default function TemplateOptions({
               <Button
                 size="lg"
                 variant="outline"
-                className="w-full cursor-pointer border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-sky-500/40 hover:bg-sky-50/20 dark:hover:bg-sky-950/20 hover:text-sky-800 dark:hover:text-sky-200 active:scale-[0.98]"
+                className="w-full cursor-pointer border-border text-muted-foreground transition-all duration-200 hover:scale-[1.02] hover:border-sky-500/40 hover:bg-[color-mix(in_oklch,var(--color-sky-50)_20%,var(--surface))] dark:hover:bg-[color-mix(in_oklch,var(--color-sky-950)_20%,var(--surface))] hover:text-sky-800 dark:hover:text-sky-200 active:scale-[0.98]"
                 onClick={handleGenerateSignature}
                 disabled={
                   !selectedDivision ||
@@ -247,7 +247,7 @@ export default function TemplateOptions({
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-sky-50 dark:bg-sky-500/10 ring-1 ring-sky-300/20 dark:ring-sky-500/20">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-sky-50 dark:bg-[color-mix(in_oklch,var(--color-sky-500)_10%,var(--surface))] ring-1 ring-sky-300/20 dark:ring-sky-500/20">
               <Ambulance className="h-7 w-7 text-sky-600 dark:text-sky-400" />
             </div>
             <h3 className="mb-1 text-lg font-medium text-foreground">

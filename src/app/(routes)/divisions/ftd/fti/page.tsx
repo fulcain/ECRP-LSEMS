@@ -119,7 +119,7 @@ function Collapsible({
   const [open, setOpen] = useState(defaultOpen);
   return (
     <details className="border border-border/40 rounded-xl group" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium cursor-pointer hover:bg-surface-hover/40 transition-colors rounded-xl list-none">
+      <summary className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium cursor-pointer hover:bg-surface-hover transition-colors rounded-xl list-none">
         <span>{label}</span>
         <ChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-0 -rotate-90 text-muted-foreground" />
       </summary>
@@ -872,7 +872,7 @@ export default function FtiPage() {
                 </Button>
               </div>
             </div>
-            <div className="space-y-4 rounded-xl border border-border/50 bg-background/40 p-4">
+            <div className="space-y-4 rounded-xl border border-border/50 bg-background p-4">
               <div>
                 <h3 className="text-sm font-semibold">Certification follow-up</h3>
                 <p className="mt-1 text-xs text-muted-foreground">

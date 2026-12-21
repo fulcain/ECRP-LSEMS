@@ -222,7 +222,7 @@ export function CommandPalette({
                   className={cn(
                     "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors",
                     active
-                      ? "bg-primary/10"
+                      ? "bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))]"
                       : "hover:bg-surface-hover",
                   )}
                 >
@@ -230,7 +230,7 @@ export function CommandPalette({
                     className={cn(
                       "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
                       active
-                        ? "bg-primary/15 text-primary"
+                        ? "bg-[color-mix(in_oklch,var(--primary)_15%,var(--surface))] text-primary"
                         : "bg-surface-hover text-muted-foreground",
                     )}
                   >

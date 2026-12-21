@@ -112,7 +112,7 @@ export function DocumentPicker<T extends string>({
           className,
         )}
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] text-primary">
           <IconSlot icon={selected.icon} />
         </span>
         <span className="min-w-0">
@@ -240,7 +240,7 @@ export function DocumentPicker<T extends string>({
                     className={cn(
                       "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors",
                       active
-                        ? "border-primary/40 bg-primary/10 text-primary"
+                        ? "border-primary/40 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] text-primary"
                         : "border-border bg-background text-muted-foreground group-hover:text-foreground",
                     )}
                   >

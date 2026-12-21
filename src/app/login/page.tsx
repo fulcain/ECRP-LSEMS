@@ -39,14 +39,14 @@ export default function LoginPage() {
         <div className="relative">
           <BorderBeam
             duration={8}
-            className="rounded-[1.75rem] bg-gradient-to-b from-surface/95 via-surface/90 to-surface/80 p-px shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_7%,transparent),0_40px_90px_-40px_color-mix(in_oklch,var(--primary)_65%,transparent)] backdrop-blur-2xl"
+            className="rounded-[1.75rem] bg-surface p-px shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_7%,transparent),0_40px_90px_-40px_color-mix(in_oklch,var(--primary)_65%,transparent)]"
           >
-            <div className="space-y-6 rounded-[calc(1.75rem-1px)] bg-surface/80 p-8 text-center">
+            <div className="space-y-6 rounded-[calc(1.75rem-1px)] bg-surface p-8 text-center">
               <div className="flex flex-col items-center gap-4">
                 {/* The one emblem the app owns - the same file the sidebar, the
                     page headers and the favicon draw, so a signed-out member is
                     already looking at the same mark they will see inside. */}
-                <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 shadow-[0_0_40px_-10px_color-mix(in_oklch,var(--primary)_75%,transparent),inset_0_1px_0_0_color-mix(in_oklch,white_20%,transparent)]">
+                <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-primary/25 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] shadow-[0_0_40px_-10px_color-mix(in_oklch,var(--primary)_75%,transparent),inset_0_1px_0_0_color-mix(in_oklch,white_20%,transparent)]">
                   <Image
                     src="/General.png"
                     alt=""

@@ -129,7 +129,7 @@ export function ReinstateFtoDialog({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-amber-300/30 bg-amber-50 p-3 dark:border-amber-500/20 dark:bg-amber-500/10">
+          <div className="flex items-start gap-2.5 rounded-xl border border-amber-300/30 bg-amber-50 p-3 dark:border-amber-500/20 dark:bg-[color-mix(in_oklch,var(--color-amber-500)_10%,var(--surface))]">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <div className="min-w-0 flex-1 space-y-2">
               <div className="text-xs text-muted-foreground">
@@ -182,7 +182,7 @@ export function ReinstateFtoDialog({
               <span>Sessions</span>
             </div>
 
-            <div className="max-h-64 overflow-y-auto rounded-md border bg-muted/30">
+            <div className="max-h-64 overflow-y-auto rounded-md border bg-muted">
               {visibleExFtos.length === 0 ? (
                 <div className="p-6 text-center text-sm text-muted-foreground">
                   {exFtos.length === 0
@@ -205,8 +205,8 @@ export function ReinstateFtoDialog({
                           className={cn(
                             "flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset",
                             isSelected
-                              ? "bg-primary/10"
-                              : "hover:bg-muted/60",
+                              ? "bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))]"
+                              : "hover:bg-muted",
                           )}
                         >
                           <span className="flex min-w-0 items-center gap-2">
@@ -242,7 +242,7 @@ export function ReinstateFtoDialog({
           </div>
 
           {selectedRow ? (
-            <div className="rounded-lg border bg-muted/40 p-3 text-sm">
+            <div className="rounded-lg border bg-muted p-3 text-sm">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-muted-foreground">Reinstating</span>
                 <span className="font-medium">{selectedName}</span>

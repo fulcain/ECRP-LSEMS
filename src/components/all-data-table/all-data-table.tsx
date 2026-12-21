@@ -265,7 +265,7 @@ export function AllDataTable({ canEditFT = false }: { canEditFT?: boolean }) {
         {loading ? (
           <Skeleton className="h-96 w-full rounded-b" />
         ) : loadError ? (
-          <div className="flex flex-col items-center gap-3 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-10 text-center">
+          <div className="flex flex-col items-center gap-3 rounded-xl border border-destructive/30 bg-[color-mix(in_oklch,var(--destructive)_5%,var(--surface))] px-4 py-10 text-center">
             <AlertTriangle className="h-5 w-5 text-destructive" />
             <p className="max-w-md text-sm text-muted-foreground">
               {loadError}

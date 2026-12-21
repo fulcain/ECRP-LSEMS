@@ -12,9 +12,9 @@ const buttonVariants = cva(
       // "primary" action blue in a button and near-white in a badge.
       variant: {
         default:
-          "bg-gradient-to-b from-primary to-primary/85 text-primary-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,white_22%,transparent),0_10px_28px_-14px_color-mix(in_oklch,var(--primary)_80%,transparent)] hover:brightness-110",
+          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,white_22%,transparent),0_10px_28px_-14px_color-mix(in_oklch,var(--primary)_80%,transparent)] hover:brightness-110",
         destructive:
-          "bg-destructive text-white shadow-xs hover:bg-destructive/90",
+          "bg-destructive text-white shadow-xs hover:bg-[color-mix(in_oklch,var(--destructive)_90%,var(--surface))]",
         outline:
           "border border-border/80 bg-surface-raised text-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_6%,transparent),0_6px_18px_-12px_color-mix(in_oklch,var(--primary)_50%,transparent)] hover:border-primary/40 hover:bg-surface-hover hover:text-foreground",
         secondary:

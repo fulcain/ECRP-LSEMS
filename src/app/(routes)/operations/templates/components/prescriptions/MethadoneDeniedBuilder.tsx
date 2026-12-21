@@ -131,7 +131,7 @@ export function MethadoneDeniedBuilder() {
                 className="resize-y"
               />
             </BuilderField>
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border bg-background/40 p-3">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border bg-background p-3">
               <Checkbox
                 checked={banned}
                 onCheckedChange={(checked) => setBanned(checked === true)}
