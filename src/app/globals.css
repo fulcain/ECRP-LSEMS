@@ -172,10 +172,15 @@
 
   body {
     background-image: radial-gradient(
-      ellipse at 78% -20%,
-      color-mix(in oklch, var(--primary) 10%, transparent),
-      transparent 44%
-    );
+        ellipse 70% 50% at 80% -10%,
+        color-mix(in oklch, var(--primary) 14%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 55% 45% at 8% 105%,
+        color-mix(in oklch, var(--info) 8%, transparent),
+        transparent 60%
+      );
   }
 
   body[data-scroll-locked] {
@@ -249,14 +254,97 @@
    They live in the components layer, so any utility on the same element still
    wins - `panel p-5` keeps the panel surface and takes the page's padding. */
 @layer components {
+  /* Opaque on purpose: the dot grid behind the page must not show through a
+     panel, a form card or the buttons on it. */
   .panel {
-    @apply rounded-3xl border border-border/80 bg-surface/90 shadow-[0_18px_60px_-38px_color-mix(in_oklch,var(--primary)_30%,transparent)] backdrop-blur-xl;
+    @apply relative rounded-3xl border border-border/70 bg-surface shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_6%,transparent),0_24px_70px_-40px_color-mix(in_oklch,var(--primary)_45%,transparent)];
   }
 
   .panel-inner {
-    @apply rounded-2xl border border-border/80 bg-surface-raised/90;
+    @apply rounded-2xl border border-border/70 bg-surface-raised shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_5%,transparent)];
   }
 
+  /* ── Effects ──
+     The visual layer behind the app: moving dot grid, aurora curtains, lamp
+     light, pointer spotlight cards and a border beam. Every one of them is
+     pure CSS or one small canvas, and every one calms down when the system
+     asks for reduced motion. */
+  .grid-pattern-cell {
+    opacity: 0;
+    border-radius: 3px;
+    box-shadow: 0 0 28px 8px color-mix(in oklch, var(--primary) 35%, transparent);
+    animation: grid-cell-glow 3.4s ease-in-out forwards;
+  }
+
+  .aurora-curtain {
+    position: absolute;
+    top: -30%;
+    height: 130%;
+    width: var(--aurora-width, 20%);
+    border-radius: 9999px;
+    background: radial-gradient(
+      ellipse 55% 65% at 50% 30%,
+      color-mix(in oklch, var(--aurora-color) 70%, transparent),
+      transparent 72%
+    );
+    mix-blend-mode: screen;
+    opacity: 0.55;
+    transform-origin: 50% 0%;
+    animation-name: aurora-sway;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    will-change: transform;
+  }
+
+  .spotlight-card-border {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    opacity: 0;
+    transition: opacity 200ms ease;
+    background: radial-gradient(
+      var(--spot-size, 220px) circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      color-mix(in oklch, var(--spot-color, var(--primary)) 85%, white),
+      transparent 68%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .spotlight-card-face {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 200ms ease;
+    background: radial-gradient(
+      var(--spot-size, 220px) circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      color-mix(in oklch, var(--spot-color, var(--primary)) 100%, white),
+      transparent 70%
+    );
+    mix-blend-mode: soft-light;
+    opacity: 0;
+  }
+
+  .spotlight-card:hover .spotlight-card-border,
+  .spotlight-card:focus-within .spotlight-card-border {
+    opacity: 1;
+  }
+
+  .spotlight-card:hover .spotlight-card-face,
+  .spotlight-card:focus-within .spotlight-card-face {
+    opacity: var(--spot-alpha, 0.06);
+  }
   .field {
     @apply text-foreground placeholder:text-muted-foreground;
   }
@@ -279,6 +367,85 @@
   /** Supporting text under a label, a field or a heading. */
   .meta {
     @apply text-xs leading-relaxed text-muted-foreground;
+  }
+}
+
+/* ── Skeleton shimmer ── */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--foreground) 9%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+  }
+}
+
+/* ── Theme reveal ──
+   The theme toggle drives a View Transition: the new theme is clipped to a
+   circle that grows from the button. Turn off the default crossfade so only
+   the circle is seen. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@keyframes grid-cell-glow {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.16;
+  }
+  65% {
+    opacity: 0.1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes aurora-sway {
+  0% {
+    transform: translateX(-6%) rotate(-8deg) scaleY(0.92);
+  }
+  50% {
+    transform: translateX(7%) rotate(5deg) scaleY(1.08);
+  }
+  100% {
+    transform: translateX(-3%) rotate(10deg) scaleY(0.96);
+  }
+}
+
+@keyframes border-beam-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
@@ -367,8 +534,18 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
-  .animate-slide-up {
+  .animate-slide-up,
+  .grid-pattern-cell,
+  .aurora-curtain {
     animation: none !important;
+  }
+
+  .aurora-curtain {
+    opacity: 0.35 !important;
+  }
+
+  .grid-pattern-cell {
+    opacity: 0 !important;
   }
 
   /* Scale feedback is decoration, not information - drop it entirely and keep
@@ -446,21 +623,6 @@ html {
   opacity: 0.9;
 }
 
-.motion-scene::after {
-  content: "";
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.15;
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklch, var(--foreground) 20%, transparent) 1px,
-    transparent 1.4px
-  );
-  background-size: 24px 24px;
-  mask-image: linear-gradient(to bottom, black 0%, black 68%, transparent 100%);
-}
 
 @media (max-width: 1023px),
   (pointer: coarse),

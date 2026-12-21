@@ -1,6 +1,7 @@
 "use client";
 
-import { rankOptions } from "@/app/constants/general/ranks";
+import { rankColorFor, rankInsigniaFor, rankOptions } from "@/app/constants/general/ranks";
+import { RankInsignia } from "@/components/ui/rank-insignia";
 import { MedicCredentials as MedicCredentialsShape } from "@/app/context/MedicContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -96,7 +97,21 @@ export function MedicCredentials({
             <SelectContent>
               {rankOptions.map((rank) => (
                 <SelectItem key={rank} value={rank}>
-                  {rank}
+                  <span className="flex items-center gap-2">
+                    {rankInsigniaFor(rank) ? (
+                      <RankInsignia rank={rank} fit maxWidth={48} maxHeight={20} />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{
+                          backgroundColor:
+                            rankColorFor(rank) ?? "var(--muted-foreground)",
+                        }}
+                      />
+                    )}
+                    {rank}
+                  </span>
                 </SelectItem>
               ))}
             </SelectContent>

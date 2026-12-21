@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AlertCircle } from "lucide-react";
 
 import { PaperworkWorkspace } from "@/components/paperwork/paperwork-workspace";
+import { LoadingState } from "@/components/ui/loading-state";
+import { EmptyState } from "@/components/ui/surface";
 import type { PaperworkConfig } from "@/lib/paperwork/schema";
 
 /** The database-backed paperwork workspace embedded in a division page. */
@@ -48,13 +51,14 @@ export function DivisionPaperworkAdditions({
           Formats are loaded from the shared paperwork database.
         </p>
       </div>
-      {loadState === "loading" && (
-        <p className="text-sm text-muted-foreground">Loading division paperwork…</p>
-      )}
+      {loadState === "loading" && <LoadingState label="Loading division paperwork" />}
       {loadState === "error" && (
-        <p role="alert" className="text-sm text-destructive">
-          Division paperwork could not be loaded from the database.
-        </p>
+        <EmptyState
+          icon={AlertCircle}
+          tone="error"
+          title="Paperwork could not be loaded"
+          description="The division paperwork could not be read from the shared database. Try again in a moment, or contact an administrator if this keeps happening."
+        />
       )}
       {loadState === "ready" && config && (
         <PaperworkWorkspace config={config} showHeader={false} />

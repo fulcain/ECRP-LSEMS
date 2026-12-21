@@ -39,7 +39,7 @@ export function LoginButton() {
 
       <a
         href={loginHref}
-        className="inline-flex items-center justify-center gap-2 w-full rounded-md bg-[#5865F2] hover:bg-[#4752c4] text-white font-semibold py-3 px-4 transition-colors shadow-md"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#6772f5] to-[#5865F2] px-4 py-3 font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_14px_34px_-14px_rgba(88,101,242,0.9)] transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
       >
         <DiscordIcon className="w-5 h-5" />
         Continue with Discord

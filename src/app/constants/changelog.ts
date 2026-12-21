@@ -13,6 +13,16 @@ export type ChangeLogEntry = {
 
 export const changeLog: ChangeLogEntry[] = [
   {
+    date: "Dec 21, 2026",
+    changes: [
+      {
+        type: "change",
+        description:
+          "Refreshed the app UI: new backgrounds and panels, tooltips on quick links, animated theme switch, loading and empty states, and rank colours with rank insignia.",
+      },
+    ],
+  },
+  {
     date: "Dec 20, 2026",
     changes: [
       {

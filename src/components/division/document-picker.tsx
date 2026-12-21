@@ -108,7 +108,7 @@ export function DocumentPicker<T extends string>({
     return (
       <div
         className={cn(
-          "flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-primary/5 px-4 py-3",
+          "flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-[color-mix(in_oklch,var(--primary)_8%,var(--surface))] px-4 py-3",
           className,
         )}
       >
@@ -232,8 +232,8 @@ export function DocumentPicker<T extends string>({
                     "group flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-left transition-all",
                     "focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none",
                     active
-                      ? "border-primary/70 bg-primary/5 shadow-sm"
-                      : "border-border hover:border-primary/40 hover:bg-muted/40",
+                      ? "border-primary/70 bg-[color-mix(in_oklch,var(--primary)_10%,var(--surface))] shadow-sm"
+                      : "border-border bg-surface hover:border-primary/40 hover:bg-surface-hover",
                   )}
                 >
                   <span

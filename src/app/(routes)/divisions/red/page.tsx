@@ -938,7 +938,7 @@ export default function REDFormatsPage() {
                     </Button>
                     {fullTitle && (
                       <>
-                        <span className="min-w-0 flex-1 truncate rounded-md border border-border bg-surface/80 px-2.5 py-1 font-mono text-xs tracking-wide text-muted-foreground shadow-sm">
+                        <span className="min-w-0 flex-1 truncate rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs tracking-wide text-muted-foreground shadow-sm">
                           {fullTitle}
                         </span>
                         <Button
@@ -985,7 +985,7 @@ export default function REDFormatsPage() {
                 <Textarea
                   value={bbcodeOutput}
                   readOnly
-                  className="min-h-[340px] resize-none border-border/60 bg-background/80 font-mono text-sm leading-relaxed text-foreground transition-all duration-200 focus-visible:ring-2 lg:min-h-[460px]"
+                  className="min-h-[340px] resize-none border-border/60 bg-background font-mono text-sm leading-relaxed text-foreground transition-all duration-200 focus-visible:ring-2 lg:min-h-[460px]"
                 />
 
               </div>

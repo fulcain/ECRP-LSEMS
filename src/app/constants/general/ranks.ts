@@ -13,6 +13,13 @@
 
 import { ROLES } from "@/configs/roles";
 
+/** A rank's insignia, stored under `public/ranks/<alias>.png`. */
+export type RankInsignia = {
+  src: string;
+  width: number;
+  height: number;
+};
+
 type LadderRank = {
   /** Registry alias in `src/configs/roles.ts`. */
   alias: string;
@@ -20,27 +27,31 @@ type LadderRank = {
   key?: string;
   /** Compact form shown on badges and used when parsing pasted rank text. */
   shortLabel: string;
+  /** The rank's own colour, used wherever the app shows a rank badge. */
+  color: string;
+  /** The rank's insignia, if it has one. */
+  insignia?: RankInsignia;
 };
 
 const LADDER = [
-  { alias: "ChiefOfEMS", key: "chief", shortLabel: "Chief" },
-  { alias: "AssistantChiefOfEMS", key: "assistant-chief", shortLabel: "Assistant Chief" },
-  { alias: "DeputyChiefOfEMS", key: "deputy-chief", shortLabel: "Deputy Chief" },
+  { alias: "ChiefOfEMS", key: "chief", shortLabel: "Chief", color: "#c22121", insignia: { src: "/ranks/ChiefOfEMS.png", width: 126, height: 124 } },
+  { alias: "AssistantChiefOfEMS", key: "assistant-chief", shortLabel: "Assistant Chief", color: "#ca0000", insignia: { src: "/ranks/AssistantChiefOfEMS.png", width: 126, height: 84 } },
+  { alias: "DeputyChiefOfEMS", key: "deputy-chief", shortLabel: "Deputy Chief", color: "#e60f11", insignia: { src: "/ranks/DeputyChiefOfEMS.png", width: 126, height: 44 } },
   // A position people hold, not a rung - so it carries no promotion key.
-  { alias: "Consultant", shortLabel: "Consultant" },
-  { alias: "Commander", key: "commander", shortLabel: "Commander" },
-  { alias: "Captain", key: "captain", shortLabel: "Captain" },
-  { alias: "Lieutenant", key: "lieutenant", shortLabel: "Lieutenant" },
-  { alias: "LeadParamedic", key: "lead-paramedic", shortLabel: "Lead Paramedic" },
-  { alias: "SeniorParamedic", key: "senior-paramedic", shortLabel: "Senior Paramedic" },
-  { alias: "Paramedic", key: "paramedic", shortLabel: "Paramedic" },
-  { alias: "JuniorParamedic", key: "junior-paramedic", shortLabel: "Junior Paramedic" },
-  { alias: "MasterEMT", key: "master-emt", shortLabel: "Master" },
-  { alias: "EMTP", key: "emt-p", shortLabel: "EMT-P" },
-  { alias: "EMTAdvanced", key: "emt-a", shortLabel: "EMT-A" },
-  { alias: "EMTIntermediate", key: "emt-i", shortLabel: "EMT-I" },
-  { alias: "EMTBasic", key: "emt-b", shortLabel: "EMT-B" },
-  { alias: "EMRTrainee", key: "emr", shortLabel: "EMR" },
+  { alias: "Consultant", shortLabel: "Consultant", color: "#c4a36a" },
+  { alias: "Commander", key: "commander", shortLabel: "Commander", color: "#ec3737", insignia: { src: "/ranks/Commander.png", width: 44, height: 47 } },
+  { alias: "Captain", key: "captain", shortLabel: "Captain", color: "#fd4242", insignia: { src: "/ranks/Captain.png", width: 41, height: 44 } },
+  { alias: "Lieutenant", key: "lieutenant", shortLabel: "Lieutenant", color: "#ff6161", insignia: { src: "/ranks/Lieutenant.png", width: 17, height: 44 } },
+  { alias: "LeadParamedic", key: "lead-paramedic", shortLabel: "Lead Paramedic", color: "#0b58be", insignia: { src: "/ranks/LeadParamedic.png", width: 26, height: 44 } },
+  { alias: "SeniorParamedic", key: "senior-paramedic", shortLabel: "Senior Paramedic", color: "#3080e3", insignia: { src: "/ranks/SeniorParamedic.png", width: 27, height: 38 } },
+  { alias: "Paramedic", key: "paramedic", shortLabel: "Paramedic", color: "#5091dd", insignia: { src: "/ranks/Paramedic.png", width: 27, height: 35 } },
+  { alias: "JuniorParamedic", key: "junior-paramedic", shortLabel: "Junior Paramedic", color: "#add1f8", insignia: { src: "/ranks/JuniorParamedic.png", width: 26, height: 35 } },
+  { alias: "MasterEMT", key: "master-emt", shortLabel: "Master", color: "#f26b38", insignia: { src: "/ranks/MasterEMT.png", width: 28, height: 39 } },
+  { alias: "EMTP", key: "emt-p", shortLabel: "EMT-P", color: "#f26b38", insignia: { src: "/ranks/EMTP.png", width: 28, height: 39 } },
+  { alias: "EMTAdvanced", key: "emt-a", shortLabel: "EMT-A", color: "#d36c0f", insignia: { src: "/ranks/EMTAdvanced.png", width: 28, height: 36 } },
+  { alias: "EMTIntermediate", key: "emt-i", shortLabel: "EMT-I", color: "#ec8325", insignia: { src: "/ranks/EMTIntermediate.png", width: 28, height: 38 } },
+  { alias: "EMTBasic", key: "emt-b", shortLabel: "EMT-B", color: "#ffa85a", insignia: { src: "/ranks/EMTBasic.png", width: 24, height: 24 } },
+  { alias: "EMRTrainee", key: "emr", shortLabel: "EMR", color: "#53d45d", insignia: { src: "/ranks/EMRTrainee.png", width: 24, height: 6 } },
 ] as const satisfies readonly LadderRank[];
 
 /** Union of rank aliases, e.g. `"Paramedic"`. */
@@ -57,6 +68,8 @@ export type DepartmentRank = {
   key?: PromotionRank;
   label: string;
   shortLabel: string;
+  color: string;
+  insignia?: RankInsignia;
   id: string | null;
 };
 
@@ -94,4 +107,78 @@ export const rankOptions: readonly string[] = LSEMS_RANKS.map(
 /** Friendly label for a rank alias - the paperwork dropdown and signature text. */
 export function rankLabel(alias: LsemsRankName): string {
   return RANK_LABELS[alias];
+}
+
+/** Rank colour keyed by alias. */
+export const RANK_COLORS = Object.fromEntries(
+  LSEMS_RANKS.map((rank) => [rank.alias, rank.color]),
+) as Record<LsemsRankName, string>;
+
+/** Extra spellings a rank can arrive as (a short label, a contract's own name). */
+const RANK_COLOR_ALIASES: Record<string, string> = {
+  emr: "#53d45d",
+  "emt-basic": "#ffa85a",
+  emt: "#ffa85a",
+  "master emt": "#f26b38",
+  "chief of ems": "#c22121",
+  "assistant chief": "#ca0000",
+  "deputy chief": "#e60f11",
+};
+
+/**
+ * The colour for a rank, however it is written: alias, display label, short
+ * label, or a common spelling. Returns null when nothing matches, so callers
+ * can fall back to their own neutral style.
+ */
+export function rankColorFor(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const text = value.trim().toLowerCase();
+  for (const rank of LSEMS_RANKS) {
+    if (
+      rank.alias.toLowerCase() === text ||
+      rank.label.toLowerCase() === text ||
+      rank.shortLabel.toLowerCase() === text ||
+      (rank.key && rank.key === text)
+    ) {
+      return rank.color;
+    }
+  }
+  return RANK_COLOR_ALIASES[text] ?? null;
+}
+
+/** Insignia spellings that do not match an alias, label or short label. */
+const RANK_INSIGNIA_ALIASES: Record<string, LsemsRankName> = {
+  emr: "EMRTrainee",
+  "emt-basic": "EMTBasic",
+  emt: "EMTBasic",
+  "master emt": "MasterEMT",
+  "chief of ems": "ChiefOfEMS",
+  "chief of lsems": "ChiefOfEMS",
+  "deputy chief": "DeputyChiefOfEMS",
+  "assistant chief": "AssistantChiefOfEMS",
+};
+
+/**
+ * The insignia for a rank, matched the same way as its colour. Returns null
+ * for ranks without one (for example Consultant).
+ */
+export function rankInsigniaFor(
+  value: string | null | undefined,
+): RankInsignia | null {
+  if (!value) return null;
+  const text = value.trim().toLowerCase();
+  for (const rank of LSEMS_RANKS) {
+    if (
+      rank.alias.toLowerCase() === text ||
+      rank.label.toLowerCase() === text ||
+      rank.shortLabel.toLowerCase() === text ||
+      (rank.key && rank.key === text)
+    ) {
+      return rank.insignia ?? null;
+    }
+  }
+  const alias = RANK_INSIGNIA_ALIASES[text];
+  return alias
+    ? LSEMS_RANKS.find((rank) => rank.alias === alias)?.insignia ?? null
+    : null;
 }

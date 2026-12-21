@@ -29,7 +29,7 @@ const presentation = {
     personnelImg: "",
     description: "Emergency Medical Responder",
     border: "border-slate-400/30",
-    badge: "bg-slate-500/20 text-slate-100 ring-1 ring-slate-400/40",
+    badge: "bg-[#53d45d]/15 text-[#53d45d] ring-1 ring-[#53d45d]/40",
   },
   "emt-b": {
     emailImg: EMAIL_IMG,
@@ -37,7 +37,7 @@ const presentation = {
     callsignPrefix: "E",
     description: "Entry-level EMT certification",
     border: "border-emerald-300/30 dark:border-emerald-400/30",
-    badge: "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-100 ring-1 ring-emerald-400/40",
+    badge: "bg-[#ffa85a]/15 text-[#ffa85a] ring-1 ring-[#ffa85a]/40",
   },
   "emt-i": {
     emailImg: EMAIL_IMG,
@@ -45,7 +45,7 @@ const presentation = {
     callsignPrefix: "E",
     description: "Intermediate EMT qualification",
     border: "border-blue-300/30 dark:border-blue-400/30",
-    badge: "bg-blue-100 dark:bg-blue-500/20 text-blue-100 ring-1 ring-blue-400/40",
+    badge: "bg-[#ec8325]/15 text-[#ec8325] ring-1 ring-[#ec8325]/40",
   },
   "emt-a": {
     emailImg: EMAIL_IMG,
@@ -53,7 +53,7 @@ const presentation = {
     callsignPrefix: "E",
     description: "Advanced EMT with division eligibility",
     border: "border-purple-300/30 dark:border-purple-400/30",
-    badge: "bg-purple-100 dark:bg-purple-500/20 text-purple-100 ring-1 ring-purple-400/40",
+    badge: "bg-[#d36c0f]/15 text-[#d36c0f] ring-1 ring-[#d36c0f]/40",
   },
   "master-emt": {
     emailImg: EMAIL_IMG,
@@ -61,7 +61,7 @@ const presentation = {
     callsignPrefix: "D",
     description: "Top EMT rank with DELTA callsign",
     border: "border-amber-300/30 dark:border-amber-400/30",
-    badge: "bg-amber-100 dark:bg-amber-500/20 text-amber-100 ring-1 ring-amber-400/40",
+    badge: "bg-[#f26b38]/15 text-[#f26b38] ring-1 ring-[#f26b38]/40",
   },
   "emt-p": {
     emailImg: EMAIL_IMG,
@@ -69,7 +69,7 @@ const presentation = {
     callsignPrefix: "E",
     description: "Part-time EMT contract",
     border: "border-yellow-300/30 dark:border-yellow-400/30",
-    badge: "bg-yellow-100 dark:bg-yellow-500/20 text-yellow-100 ring-1 ring-yellow-400/40",
+    badge: "bg-[#f26b38]/15 text-[#f26b38] ring-1 ring-[#f26b38]/40",
   },
   "junior-paramedic": {
     emailImg: EMAIL_IMG,
@@ -77,7 +77,7 @@ const presentation = {
     callsignPrefix: "O",
     description: "Supervisor-in-training",
     border: "border-orange-300/30 dark:border-orange-400/30",
-    badge: "bg-orange-100 dark:bg-orange-500/20 text-orange-100 ring-1 ring-orange-400/40",
+    badge: "bg-[#add1f8]/15 text-[#add1f8] ring-1 ring-[#add1f8]/40",
   },
   paramedic: {
     emailImg: EMAIL_IMG,
@@ -85,7 +85,7 @@ const presentation = {
     callsignPrefix: "C",
     description: "Full Supervisor rank",
     border: "border-cyan-300/30 dark:border-cyan-400/30",
-    badge: "bg-cyan-100 dark:bg-cyan-500/20 text-cyan-100 ring-1 ring-cyan-400/40",
+    badge: "bg-[#5091dd]/15 text-[#5091dd] ring-1 ring-[#5091dd]/40",
   },
   "senior-paramedic": {
     emailImg: EMAIL_IMG,
@@ -93,7 +93,7 @@ const presentation = {
     callsignPrefix: "C",
     description: "Senior Supervisor rank",
     border: "border-teal-300/30 dark:border-teal-400/30",
-    badge: "bg-teal-100 dark:bg-teal-500/20 text-teal-100 ring-1 ring-teal-400/40",
+    badge: "bg-[#3080e3]/15 text-[#3080e3] ring-1 ring-[#3080e3]/40",
   },
   "lead-paramedic": {
     emailImg: EMAIL_IMG,
@@ -101,7 +101,7 @@ const presentation = {
     callsignPrefix: "C",
     description: "Lead Supervisor rank",
     border: "border-sky-300/30 dark:border-sky-400/30",
-    badge: "bg-sky-100 dark:bg-sky-500/20 text-sky-100 ring-1 ring-sky-400/40",
+    badge: "bg-[#0b58be]/15 text-[#0b58be] ring-1 ring-[#0b58be]/40",
   },
   lieutenant: {
     emailImg: EMAIL_IMG,
@@ -109,7 +109,7 @@ const presentation = {
     callsignPrefix: "B",
     description: "Command rank",
     border: "border-indigo-300/30 dark:border-indigo-400/30",
-    badge: "bg-indigo-100 dark:bg-indigo-500/20 text-indigo-100 ring-1 ring-indigo-400/40",
+    badge: "bg-[#ff6161]/15 text-[#ff6161] ring-1 ring-[#ff6161]/40",
   },
   captain: {
     emailImg: EMAIL_IMG,
@@ -117,7 +117,7 @@ const presentation = {
     callsignPrefix: "B",
     description: "Command rank",
     border: "border-violet-300/30 dark:border-violet-400/30",
-    badge: "bg-violet-100 dark:bg-violet-500/20 text-violet-100 ring-1 ring-violet-400/40",
+    badge: "bg-[#fd4242]/15 text-[#fd4242] ring-1 ring-[#fd4242]/40",
   },
   commander: {
     emailImg: EMAIL_IMG,
@@ -125,7 +125,7 @@ const presentation = {
     callsignPrefix: "B",
     description: "Command rank",
     border: "border-fuchsia-300/30 dark:border-fuchsia-400/30",
-    badge: "bg-fuchsia-100 dark:bg-fuchsia-500/20 text-fuchsia-100 ring-1 ring-fuchsia-400/40",
+    badge: "bg-[#ec3737]/15 text-[#ec3737] ring-1 ring-[#ec3737]/40",
   },
   "deputy-chief": {
     emailImg: EMAIL_IMG,
@@ -133,7 +133,7 @@ const presentation = {
     callsignPrefix: "A",
     description: "High Command rank",
     border: "border-rose-300/30 dark:border-rose-400/30",
-    badge: "bg-rose-100 dark:bg-rose-500/20 text-rose-100 ring-1 ring-rose-400/40",
+    badge: "bg-[#e60f11]/15 text-[#e60f11] ring-1 ring-[#e60f11]/40",
   },
   "assistant-chief": {
     emailImg: EMAIL_IMG,
@@ -141,7 +141,7 @@ const presentation = {
     callsignPrefix: "A",
     description: "High Command rank",
     border: "border-pink-300/30 dark:border-pink-400/30",
-    badge: "bg-pink-100 dark:bg-pink-500/20 text-pink-100 ring-1 ring-pink-400/40",
+    badge: "bg-[#ca0000]/15 text-[#ca0000] ring-1 ring-[#ca0000]/40",
   },
   chief: {
     emailImg: EMAIL_IMG,
@@ -149,7 +149,7 @@ const presentation = {
     callsignPrefix: "A",
     description: "Highest rank in LSEMS",
     border: "border-red-300/30 dark:border-red-400/30",
-    badge: "bg-red-100 dark:bg-red-500/20 text-red-100 ring-1 ring-red-400/40",
+    badge: "bg-[#c22121]/15 text-[#c22121] ring-1 ring-[#c22121]/40",
   },
 } satisfies Record<PromotionRank, RankPresentation>;
 

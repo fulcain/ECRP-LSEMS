@@ -8,6 +8,9 @@ import {
 } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { RankBadge } from "@/components/ui/rank-badge";
+import { RankInsignia } from "@/components/ui/rank-insignia";
+import { rankColorFor, rankInsigniaFor } from "@/app/constants/general/ranks";
 import {
   allRanks,
   rankInfo,
@@ -62,11 +65,10 @@ export function PromotionRankSelect({
         <Award className="h-4 w-4 text-muted-foreground" />
         <h3 className="text-sm font-medium text-muted-foreground">{label}</h3>
         {currentRankInfo && (
-          <span
-            className={`ml-auto rounded-md px-2 py-0.5 text-[10px] font-medium ring-1 ${currentRankInfo.badge}`}
-          >
-            {currentRankInfo.label}
-          </span>
+          <RankBadge
+            rank={currentRankInfo.label}
+            className="ml-auto text-sm"
+          />
         )}
       </div>
 
@@ -118,7 +120,26 @@ export function PromotionRankSelect({
                         : "text-muted-foreground hover:bg-surface-hover/60 hover:text-foreground"
                     }`}
                   >
-                    <span>{rankInfo[rank].label}</span>
+                    <span className="flex items-center gap-2">
+                      {rankInsigniaFor(rankInfo[rank].label) ? (
+                        <RankInsignia
+                          rank={rankInfo[rank].label}
+                          fit
+                          maxWidth={56}
+                          maxHeight={24}
+                        />
+                      ) : (
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{
+                            backgroundColor:
+                              rankColorFor(rankInfo[rank].label) ?? "var(--muted-foreground)",
+                          }}
+                        />
+                      )}
+                      {rankInfo[rank].label}
+                    </span>
                     {isSelected && (
                       <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     )}

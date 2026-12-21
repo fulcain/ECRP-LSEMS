@@ -5,6 +5,7 @@ import { memberDisplayName } from "@/lib/member-name";
 import { discordDefaultAvatarUrl } from "@/lib/discord";
 import { LogOut, MessageCircle, User as UserIcon } from "lucide-react";
 import Link from "next/link";
+import { RankBadge } from "@/components/ui/rank-badge";
 
 interface MeResponseUser {
   discordId: string;
@@ -122,15 +123,16 @@ export function UserMenu({
             }}
           />
         )}
-        <span className="min-w-0 flex-1">
+        <span className="flex min-w-0 flex-1 items-center gap-1.5">
+          <RankBadge
+            rank={rankLabel}
+            className="min-w-0 shrink text-xs"
+          />
           <span
-            className="block truncate text-sm font-semibold leading-tight text-foreground"
+            className="min-w-0 truncate text-xs font-semibold leading-none text-foreground"
             title={displayName}
           >
             {displayName}
-          </span>
-          <span className="mt-1 block truncate text-[11px] font-medium text-primary/80">
-            {rankLabel ?? "Rank not detected"}
           </span>
         </span>
       </div>

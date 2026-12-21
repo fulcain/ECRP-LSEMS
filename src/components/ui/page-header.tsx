@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { GridPattern } from "@/components/ui/effects/grid-pattern";
+import { LampLight } from "@/components/ui/effects/lamp-light";
 
 type PageHeaderProps = {
   title: string;
@@ -27,6 +29,10 @@ type PageHeaderProps = {
  *
  * Left-aligned on purpose - it lines up with the page content and the tab rows
  * beneath it, which a centred heading cannot do.
+ *
+ * The card wears a fine grid pattern that fades out, a lamp light dropping a
+ * soft cone from the top edge, and a glass surface so it sits on the motion
+ * scene behind the page.
  */
 export function PageHeader({
   title,
@@ -48,39 +54,54 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        "relative isolate mb-6 flex flex-col gap-4 overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-surface/95 via-surface/80 to-surface-raised/70 p-4 shadow-[0_18px_48px_-38px_color-mix(in_oklch,var(--primary)_48%,transparent)] backdrop-blur-xl sm:flex-row sm:items-end sm:justify-between sm:p-5",
+        "group/header relative isolate mb-6 overflow-hidden rounded-[1.75rem] border border-border/70 bg-gradient-to-br from-surface/90 via-surface/70 to-surface-raised/50 shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_7%,transparent),0_28px_70px_-40px_color-mix(in_oklch,var(--primary)_55%,transparent)] backdrop-blur-2xl",
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#a43e38] via-primary/80 to-[#c5a05f]"
+      <GridPattern
+        cell={44}
+        fade={95}
+        lit={4}
+        lineColor="color-mix(in oklch, var(--foreground) 7%, transparent)"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-24 z-0 h-64 w-64 rounded-full bg-primary/5 blur-3xl"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
       />
-      <div className="relative z-10 flex min-w-0 items-start gap-3.5 sm:items-center">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#a43e38]/20 bg-[#a43e38]/[0.06] shadow-inner sm:h-14 sm:w-14">
-          {mark}
-        </div>
-        <div className="min-w-0">
-          <p className="eyebrow mb-1.5 text-primary/80">{eyebrow}</p>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            {title}
-          </h1>
-          {subtitle && (
-            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-muted-foreground">
-              {subtitle}
-            </p>
+      <LampLight
+        color="var(--primary)"
+        width={360}
+        spread={24}
+        intensity={0.55}
+        duration={1.1}
+        className="relative z-10"
+      >
+        <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-end sm:justify-between sm:p-5">
+          <div className="flex min-w-0 items-start gap-3.5 sm:items-center">
+            <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 shadow-[0_0_28px_-8px_color-mix(in_oklch,var(--primary)_70%,transparent),inset_0_1px_0_0_color-mix(in_oklch,white_20%,transparent)] sm:h-14 sm:w-14">
+              {mark}
+            </div>
+            <div className="min-w-0">
+              <p className="eyebrow mb-1.5 flex items-center gap-2 text-primary/85">
+                {eyebrow}
+              </p>
+              <h1 className="bg-gradient-to-br from-foreground via-foreground to-foreground/70 bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
+                {title}
+              </h1>
+              {subtitle && (
+                <p className="mt-1.5 max-w-2xl text-sm leading-6 text-muted-foreground">
+                  {subtitle}
+                </p>
+              )}
+            </div>
+          </div>
+          {actions && (
+            <div className="flex shrink-0 flex-wrap items-center gap-2 sm:pl-4">
+              {actions}
+            </div>
           )}
         </div>
-      </div>
-      {actions && (
-        <div className="relative z-10 flex shrink-0 flex-wrap items-center gap-2 sm:pl-4">
-          {actions}
-        </div>
-      )}
+      </LampLight>
     </header>
   );
 }

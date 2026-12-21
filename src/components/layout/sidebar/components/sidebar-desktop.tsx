@@ -23,11 +23,15 @@ export function SidebarDesktop({ headerLinks, memberRank }: SidebarDesktopProps)
   return (
     <aside
       className={cn(
-        "hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-50 lg:flex lg:flex-col lg:border-r lg:border-sidebar-border/70 lg:bg-sidebar/90 lg:shadow-[18px_0_60px_-48px_color-mix(in_oklch,var(--primary)_45%,transparent)] lg:backdrop-blur-2xl",
+        "hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-50 lg:flex lg:flex-col lg:border-r lg:border-sidebar-border/70 lg:bg-sidebar/80 lg:shadow-[18px_0_70px_-46px_color-mix(in_oklch,var(--primary)_55%,transparent),inset_-1px_0_0_0_color-mix(in_oklch,var(--foreground)_5%,transparent)] lg:backdrop-blur-2xl",
         collapsed ? "lg:w-[76px]" : "lg:w-64",
       )}
     >
-      <div className="flex min-h-0 flex-1 flex-col px-2.5 py-3">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_top_left,color-mix(in_oklch,var(--primary)_18%,transparent),transparent_70%)]"
+      />
+      <div className="relative flex min-h-0 flex-1 flex-col px-2.5 py-3">
         <div
           className={cn(
             "mb-3 flex items-center gap-2",
@@ -82,7 +86,7 @@ export function SidebarDesktop({ headerLinks, memberRank }: SidebarDesktopProps)
           </div>
         </div>
 
-        <div className="mb-2.5 h-px bg-gradient-to-r from-[#a43e38]/50 via-primary/30 to-transparent" />
+        <div className="mb-2.5 h-px bg-gradient-to-r from-[#a43e38]/70 via-primary/40 to-transparent" />
         <SidebarNav links={headerLinks} collapsed={collapsed} />
 
         <div className={cn("mt-3 space-y-2.5 border-t border-border pt-3", collapsed && "flex flex-col items-center") }>

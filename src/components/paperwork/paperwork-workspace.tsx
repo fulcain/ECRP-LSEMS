@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
-import { Calendar as CalendarIcon, CalendarClock, Check, Copy, ExternalLink, RotateCcw, RotateCw } from "lucide-react";
+import { Calendar as CalendarIcon, CalendarClock, Check, Copy, ExternalLink, FileText, RotateCcw, RotateCw } from "lucide-react";
 import { toast } from "react-toastify";
 
 import { copyBBCode } from "@/app/helpers/copyBBCode";
@@ -41,6 +41,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { EmptyState } from "@/components/ui/surface";
 import {
   defaultValueForField,
   fieldError,
@@ -278,6 +279,10 @@ export function PaperworkWorkspace({
     ? renderTemplate(format.subject, context)
     : { text: "", missing: [], errors: [] };
 
+  const hasFormats = (page?.groups ?? []).some(
+    (group) => group.formats.length > 0,
+  );
+
   const errors = format
     ? format.fields
         .filter((field) => isFieldVisible(field, values, format))
@@ -465,22 +470,35 @@ export function PaperworkWorkspace({
         />
       )}
 
-      <DocumentPicker
-        groups={(page?.groups ?? []).map((group) => ({
-          label: group.label,
-          hint: group.hint,
-          documents: group.formats.map((entry) => ({
-            value: entry.key,
-            label: entry.label,
-            hint: entry.hint,
-            icon: Copy,
-          })),
-        }))}
-        value={formatKey}
-        onChange={setFormatKey}
-        legend="What are you writing?"
-        className="mb-6"
-      />
+      {hasFormats ? (
+        <DocumentPicker
+          groups={(page?.groups ?? []).map((group) => ({
+            label: group.label,
+            hint: group.hint,
+            documents: group.formats.map((entry) => ({
+              value: entry.key,
+              label: entry.label,
+              hint: entry.hint,
+              icon: Copy,
+            })),
+          }))}
+          value={formatKey}
+          onChange={setFormatKey}
+          legend="What are you writing?"
+          className="mb-6"
+        />
+      ) : (
+        <EmptyState
+          icon={FileText}
+          title="No paperwork formats yet"
+          description={
+            division.pages.length === 0
+              ? "This workspace has no pages configured yet. Add pages and formats in the Paperwork Maker, or check back later."
+              : "This page has no formats configured yet. Add formats for it in the Paperwork Maker, or check back later."
+          }
+          className="mb-6"
+        />
+      )}
 
       {format && (
         <BuilderShell>
@@ -554,7 +572,7 @@ export function PaperworkWorkspace({
                         key={action.id}
                         asChild
                         size="lg"
-                        variant={action.variant === "outline" ? "outline" : "default"}
+                        variant="default"
                         className="w-full"
                       >
                         <a
@@ -586,7 +604,7 @@ export function PaperworkWorkspace({
                       key={action.id}
                       type="button"
                       size="lg"
-                      variant={action.variant === "outline" ? "outline" : "default"}
+                      variant="default"
                       disabled={disabledFor(action)}
                       onClick={() => runAction(action)}
                       className="w-full"
@@ -642,7 +660,7 @@ function FieldControl({
 
   if (field.type === "checkbox") {
     return (
-      <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border bg-background/40 p-3">
+      <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border bg-background p-3">
         <Checkbox
           checked={value === true}
           onCheckedChange={(checked) => onChange(checked === true)}

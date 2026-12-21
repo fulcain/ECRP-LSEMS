@@ -7,6 +7,7 @@ import {
   Check,
   ChevronsUpDown,
   FileCode2,
+  FileText,
   GripVertical,
   Plus,
   Redo2,
@@ -16,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/surface";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -1016,10 +1018,17 @@ export function PaperworkMaker({
       </section>
 
       {config.division.pages.length === 0 && (
-        <p className="rounded-2xl border border-dashed border-border bg-surface/60 p-4 text-xs text-muted-foreground">
-          Name the division, then add a page, a scope and a format. Nothing is
-          pre-filled - enter the paperwork this division actually uses.
-        </p>
+        <EmptyState
+          icon={FileText}
+          title="No pages yet"
+          description="Name the division, then add a page, a scope and a format. Nothing is pre-filled - enter the paperwork this division actually uses."
+          action={
+            <Button type="button" size="sm" variant="outline" onClick={addPage}>
+              <Plus className="h-3.5 w-3.5" />
+              Add page
+            </Button>
+          }
+        />
       )}
 
       {!validation.ok && config.division.pages.length > 0 && (

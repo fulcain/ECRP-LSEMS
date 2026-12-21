@@ -1130,7 +1130,7 @@ export function CourseReportsProcessor({
               <Textarea
                 value={bbcodeOutput}
                 readOnly
-                className="min-h-[340px] resize-none border-border/60 bg-background/80 font-mono text-sm leading-relaxed text-foreground transition-all duration-200 focus-visible:ring-2 lg:min-h-[460px]"
+                className="min-h-[340px] resize-none border-border/60 bg-background font-mono text-sm leading-relaxed text-foreground transition-all duration-200 focus-visible:ring-2 lg:min-h-[460px]"
               />
             </div>
           </section>

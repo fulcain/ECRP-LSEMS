@@ -4,6 +4,7 @@ import type { MedicCredentials } from "@/app/context/MedicContext";
 import { divisions, type Divisions } from "@/app/constants/divisions";
 import { divisionsForDirector } from "@/app/constants/general/directorRoles";
 import { Button } from "@/components/ui/button";
+import { RankBadge } from "@/components/ui/rank-badge";
 import {
   Select,
   SelectContent,
@@ -15,7 +16,7 @@ import type { GuildUser } from "@/app/hooks/useGuildIdentity";
 import type { MemberIdentity } from "@/lib/member-identity";
 import { discordDefaultAvatarUrl } from "@/lib/discord";
 import { memberDisplayName } from "@/lib/member-name";
-import { BadgeCheck, Pencil, RefreshCw, ShieldCheck } from "lucide-react";
+import { Pencil, RefreshCw, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { useState } from "react";
@@ -171,15 +172,16 @@ export function PersonnelCredentialCard({
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#b5c0cd]">
                   Personnel Record
                 </p>
-                <p className="mt-1 truncate text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                  {displayName}
-                </p>
-                <span className="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#d6c397]/25 bg-[#d6c397]/[0.08] px-2.5 py-1 text-xs font-medium text-[#f1dcae]">
-                  <BadgeCheck className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">
-                    {loading ? "Checking role" : rankLabel || "Rank not detected"}
-                  </span>
-                </span>
+                <div className="mt-1 flex min-w-0 flex-nowrap items-center gap-1.5">
+                  <RankBadge
+                    rank={loading ? null : rankLabel}
+                    fallback={loading ? "Checking role" : "Rank not detected"}
+                    className="min-w-0 shrink text-xs"
+                  />
+                  <p className="min-w-0 truncate text-xs font-semibold leading-none tracking-tight text-white">
+                    {displayName}
+                  </p>
+                </div>
               </div>
             </div>
 

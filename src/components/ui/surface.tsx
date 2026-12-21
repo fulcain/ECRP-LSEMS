@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { SpotlightCard } from "@/components/ui/effects/spotlight-card";
 
 /* ─────────────────────────────────────────────────────────────────────────
    Page composition primitives.
@@ -25,7 +26,7 @@ export function Surface({
     <div
       data-slot="surface"
       className={cn(
-        "rounded-2xl border border-border bg-surface",
+        "rounded-2xl border border-border/70 bg-surface shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_5%,transparent)]",
         className,
       )}
       {...props}
@@ -60,7 +61,7 @@ export function PageSection({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-2xl border border-border bg-surface",
+        "overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-b from-surface/90 to-surface/70 shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_5%,transparent),0_18px_50px_-36px_color-mix(in_oklch,var(--primary)_38%,transparent)] backdrop-blur-xl",
         className,
       )}
     >
@@ -136,7 +137,7 @@ export function EmptyState({
         "flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed px-6 py-12 text-center",
         isError
           ? "border-destructive/40 bg-destructive/5"
-          : "border-border bg-surface/40",
+          : "border-border bg-surface",
         className,
       )}
     >
@@ -202,9 +203,11 @@ export function StatTile({
   className,
 }: StatTileProps) {
   return (
-    <div
+    <SpotlightCard
+      glowSize={180}
+      spotlight={0.08}
       className={cn(
-        "rounded-xl border border-border bg-surface-raised px-4 py-3",
+        "rounded-xl border border-border/70 bg-surface-raised px-4 py-3 shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_5%,transparent)]",
         className,
       )}
     >
@@ -225,6 +228,6 @@ export function StatTile({
       {hint && (
         <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>
       )}
-    </div>
+    </SpotlightCard>
   );
 }

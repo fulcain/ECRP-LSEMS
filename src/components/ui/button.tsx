@@ -11,15 +11,16 @@ const buttonVariants = cva(
       // Every variant reads a token. Hardcoding `blue-600` here is what made a
       // "primary" action blue in a button and near-white in a badge.
       variant: {
-        default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
+        default:
+          "bg-gradient-to-b from-primary to-primary/85 text-primary-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,white_22%,transparent),0_10px_28px_-14px_color-mix(in_oklch,var(--primary)_80%,transparent)] hover:brightness-110",
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-destructive/90",
         outline:
-          "border border-border bg-surface-raised text-foreground shadow-xs hover:bg-surface-hover",
+          "border border-border/80 bg-surface-raised text-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_6%,transparent),0_6px_18px_-12px_color-mix(in_oklch,var(--primary)_50%,transparent)] hover:border-primary/40 hover:bg-surface-hover hover:text-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/70",
+          "border border-border/70 bg-secondary text-secondary-foreground shadow-xs hover:border-primary/30 hover:bg-surface-hover",
         ghost:
-          "text-muted-foreground hover:bg-surface-hover hover:text-foreground",
+          "border border-border/70 bg-secondary text-foreground shadow-xs hover:border-primary/30 hover:bg-surface-hover hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         gradient:
           "bg-gradient-to-r from-primary to-info text-primary-foreground shadow-sm hover:brightness-110",

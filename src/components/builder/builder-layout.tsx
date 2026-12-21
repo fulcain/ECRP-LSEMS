@@ -70,7 +70,7 @@ export function BuilderSection({
   return (
     <section
       className={cn(
-        "rounded-2xl border border-border bg-surface/90 p-5",
+        "rounded-2xl border border-border bg-surface p-5",
         className,
       )}
     >
@@ -142,7 +142,7 @@ export function BuilderPreview({
   note?: React.ReactNode;
 }) {
   return (
-    <div className="h-fit rounded-2xl border border-border bg-surface/90">
+    <div className="h-fit rounded-2xl border border-border bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
         <div className="flex items-center gap-2">
           <BuilderIconSlot icon={icon} />
@@ -206,7 +206,7 @@ export function BuilderTitleRow({
           </Button>
         )}
       </div>
-      <div className="flex items-center gap-2 rounded-xl border border-border bg-surface-hover/50 px-3 py-2.5">
+      <div className="flex items-center gap-2 rounded-xl border border-border bg-surface-hover px-3 py-2.5">
         <ShieldCheck className="h-4 w-4 shrink-0 text-muted-foreground" />
         <span className="truncate font-mono text-xs text-foreground">
           {value}
@@ -233,7 +233,7 @@ export function BuilderOutput({
       </Label>
       <pre
         className={cn(
-          "max-h-[600px] min-h-[320px] overflow-auto rounded-xl border border-border bg-background/50 p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-foreground",
+          "max-h-[600px] min-h-[320px] overflow-auto rounded-xl border border-border bg-background p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-foreground",
           className,
         )}
       >

@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useSidebar } from "./sidebar-context";
 import { cn } from "@/lib/utils";
+import { InteractiveDotGrid } from "@/components/ui/effects/interactive-dot-grid";
+import { AuroraBackground } from "@/components/ui/effects/aurora-background";
 
 export function ContentWrapper({ children }: { children: React.ReactNode }) {
   const { collapsed } = useSidebar();
@@ -156,8 +158,15 @@ export function ContentWrapper({ children }: { children: React.ReactNode }) {
 
   return (
     <div ref={sceneRef} className="motion-scene">
+      <AuroraBackground
+        className="fixed inset-0 -z-20"
+        intensity={0.22}
+        speed={0.7}
+        width={0.24}
+      />
       <div aria-hidden="true" className="ambient-orb ambient-orb--one" />
       <div aria-hidden="true" className="ambient-orb ambient-orb--two" />
+      <InteractiveDotGrid className="-z-10 opacity-80" />
       <div
         className={cn(
           "relative z-10 min-h-screen transition-[padding] duration-300 ease-in-out",
