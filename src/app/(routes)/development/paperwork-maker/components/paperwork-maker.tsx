@@ -5,6 +5,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ListTree,
+  Settings2,
   ChevronsUpDown,
   FileCode2,
   FileText,
@@ -81,6 +86,15 @@ type FormatSlot = {
   groupIndex: number;
   formatIndex: number;
 };
+
+type EditorTab = "details" | "inputs" | "template" | "buttons";
+
+const EDITOR_TABS: { id: EditorTab; label: string }[] = [
+  { id: "details", label: "Details" },
+  { id: "inputs", label: "Inputs" },
+  { id: "template", label: "Template" },
+  { id: "buttons", label: "Buttons" },
+];
 
 type EditorSnapshot = {
   config: PaperworkConfig;
@@ -233,6 +247,13 @@ export function PaperworkMaker({
     label: string;
   } | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
+  const [editorTab, setEditorTab] = useState<EditorTab>("details");
+  const [settingsOpen, setSettingsOpen] = useState(!initialFormat);
+  const stepEditorTab = (direction: 1 | -1) => {
+    const index = EDITOR_TABS.findIndex((tab) => tab.id === editorTab);
+    const next = Math.min(EDITOR_TABS.length - 1, Math.max(0, index + direction));
+    setEditorTab(EDITOR_TABS[next].id);
+  };
   const [plan, setPlan] = useState<PlanResponse | null>(null);
   const [busy, setBusy] = useState<"plan" | "generate" | null>(null);
   const [written, setWritten] = useState<string[] | null>(null);
@@ -273,6 +294,8 @@ export function PaperworkMaker({
 
   /** Reopens a config that was generated earlier, so its formats stay editable. */
   const editSaved = (key: string) => {
+    setEditorTab("details");
+    setSettingsOpen(false);
     const found = saved.find((entry) => entry.division.key === key);
     if (!found) return;
     resetHistory();
@@ -367,9 +390,11 @@ export function PaperworkMaker({
     });
   };
 
-  const selectFormat = (key: string) => {
+  const selectFormat = (key: string, atPage?: number) => {
+    if (atPage !== undefined) setPageIndex(atPage);
     setSelectedKey(key);
     setSelectedSlot(slotOf(config, key));
+    setEditorTab("details");
   };
 
   /** Renames the format and keeps it selected, so the editor never goes blank. */
@@ -716,6 +741,8 @@ export function PaperworkMaker({
     : "";
 
   const chooseDivision = (value: string) => {
+    setEditorTab("details");
+    setSettingsOpen(true);
     if (value === "new") {
       resetHistory();
       setConfig(createEmptyPaperworkConfig());
@@ -742,6 +769,8 @@ export function PaperworkMaker({
   };
 
   const addPage = () => {
+    setEditorTab("details");
+    setSettingsOpen(true);
     update((draft) => {
       draft.division.pages.push({
         key: `page${draft.division.pages.length + 1}`,
@@ -756,18 +785,21 @@ export function PaperworkMaker({
   };
 
   const addFormat = () => {
-    // A format lives in a scope, so a page has to have one before it can hold a
-    // format - the author writes the heading rather than inheriting "Documents".
-    if (!page || page.groups.length === 0) return;
+    // A format lives under a scope. A page without one gets a New scope the
+    // author renames, rather than a disabled button that hides the way forward.
+    if (!page) return;
     const existing = new Set(formatOptions.map((option) => option.value));
     let index = 1;
     while (existing.has(`format${index}`)) index += 1;
     const key = `format${index}`;
     const groupIndex = 0;
-    const formatIndex = page.groups[0].formats.length;
+    const formatIndex = page.groups[0]?.formats.length ?? 0;
     update((draft) => {
       const target = draft.division.pages[activePageIndex];
       if (!target) return;
+      if (target.groups.length === 0) {
+        target.groups.push({ label: NEW_SCOPE, hint: "", formats: [] });
+      }
       target.groups[groupIndex]?.formats.push({
         key,
         label: "New format",
@@ -779,6 +811,7 @@ export function PaperworkMaker({
     });
     setSelectedKey(key);
     setSelectedSlot({ pageIndex: activePageIndex, groupIndex, formatIndex });
+    setEditorTab("details");
   };
 
   const requestFormatRemoval = () => {
@@ -1060,33 +1093,202 @@ export function PaperworkMaker({
         </p>
       )}
 
-      <div className="space-y-5">
-          <section className="space-y-4 rounded-2xl border border-border bg-surface p-5">
-            <h2 className="text-sm font-semibold text-foreground">Division</h2>
-            <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground">Division</Label>
-              <Select value={divisionChoice} onValueChange={chooseDivision}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Choose a division" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="new">New division…</SelectItem>
-                  {DIVISION_ENTRIES.filter(([key]) => key !== "cru" && !saved.some((entry) => entry.division.key === key)).map(([key, division]) => (
-                    <SelectItem key={key} value={key}>
-                      {division.label}
-                      {division.route ? " (has its own page)" : ""}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {config.division.key && (
-                <p className="text-xs text-muted-foreground">
-                  {existingDivision
-                    ? `Database paperwork for ${existingDivision[1].label} is available at ${targetRoute}.`
-                    : `Database division page: ${targetRoute}. New divisions can be opened directly at this address.`}
-                </p>
-              )}
+      <div className="grid gap-4 lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start">
+        <aside className="space-y-3 rounded-2xl border border-border bg-surface p-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+          <div className="space-y-1.5">
+            <Label className="text-xs text-muted-foreground">Division</Label>
+            <Select value={divisionChoice} onValueChange={chooseDivision}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Choose a division" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="new">New division…</SelectItem>
+                {DIVISION_ENTRIES.filter(
+                  ([key]) =>
+                    key !== "cru" &&
+                    !saved.some((entry) => entry.division.key === key),
+                ).map(([key, division]) => (
+                  <SelectItem key={key} value={key}>
+                    {division.label}
+                    {division.route ? " (has its own page)" : ""}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            {config.division.key && (
+              <p className="text-[10px] text-muted-foreground">
+                {existingDivision
+                  ? `Database paperwork for ${existingDivision[1].label} is available at ${targetRoute}.`
+                  : `Database division page: ${targetRoute}. New divisions can be opened directly at this address.`}
+              </p>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-3">
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+              <ListTree className="h-3.5 w-3.5" />
+              Pages &amp; formats
+            </span>
+            <Button type="button" size="sm" variant="ghost" onClick={addPage}>
+              <Plus className="h-3.5 w-3.5" />
+              Page
+            </Button>
+          </div>
+
+          {pages.length === 0 ? (
+            <p className="text-[10px] text-muted-foreground">
+              No page yet. Press Page to add the first tab, then add a format.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {pages.map((entry, index) => {
+                const active = index === activePageIndex;
+                const count = entry.groups.reduce(
+                  (total, group) => total + group.formats.length,
+                  0,
+                );
+                return (
+                  <div
+                    key={`${entry.key}-${index}`}
+                    className={`rounded-xl border ${
+                      active ? "border-border bg-background" : "border-border/40"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPageIndex(index);
+                        setSelectedKey("");
+                        setSelectedSlot(null);
+                      }}
+                      className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
+                        active
+                          ? "text-foreground"
+                          : "text-muted-foreground hover:bg-surface-hover hover:text-foreground"
+                      }`}
+                    >
+                      <span className="truncate font-medium">
+                        {entry.label || `Page ${index + 1}`}
+                      </span>
+                      <span className="shrink-0 text-[10px] text-muted-foreground">
+                        {count} format{count === 1 ? "" : "s"}
+                      </span>
+                    </button>
+                    <div className="space-y-2 px-2 pb-2">
+                      {entry.groups.length === 0 && active && (
+                        <p className="px-1.5 text-[10px] text-muted-foreground">
+                          No scope yet. Press Add format and a scope is made
+                          for it.
+                        </p>
+                      )}
+                      {entry.groups.map((group, groupIndex) => (
+                        <div
+                          key={`${group.label}-${groupIndex}`}
+                          className="space-y-0.5"
+                        >
+                          <p className="px-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                            {group.label || `Scope ${groupIndex + 1}`}
+                          </p>
+                          {group.formats.length === 0 && (
+                            <p className="px-1.5 text-[10px] text-muted-foreground">
+                              Empty scope
+                            </p>
+                          )}
+                          {group.formats.map((format) => {
+                            const selected = format.key === placed?.format.key;
+                            return (
+                              <button
+                                key={format.key}
+                                type="button"
+                                onClick={() => selectFormat(format.key, index)}
+                                className={`flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs transition-colors ${
+                                  selected
+                                    ? "bg-[color-mix(in_oklch,var(--primary)_16%,var(--surface))] font-medium text-foreground"
+                                    : "text-muted-foreground hover:bg-surface-hover hover:text-foreground"
+                                }`}
+                              >
+                                <FileText
+                                  className={`h-3.5 w-3.5 shrink-0 ${
+                                    selected ? "text-primary" : ""
+                                  }`}
+                                />
+                                <span className="min-w-0 flex-1 truncate">
+                                  {format.label || format.key}
+                                </span>
+                                {selected && (
+                                  <Check className="h-3.5 w-3.5 shrink-0 text-primary" />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ))}
+                      {active && (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          className="w-full justify-start"
+                          onClick={addFormat}
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          Add format
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
+          )}
+
+          <div className="space-y-1.5 border-t border-border/60 pt-3">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="w-full justify-between"
+              onClick={() => setSettingsOpen((open) => !open)}
+              aria-expanded={settingsOpen}
+            >
+              <span className="flex items-center gap-1.5">
+                <Settings2 className="h-3.5 w-3.5" />
+                Division &amp; page settings
+              </span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${
+                  settingsOpen ? "rotate-180" : ""
+                }`}
+              />
+            </Button>
+          </div>
+        </aside>
+
+        <div className="min-w-0 space-y-4">
+          <section className="rounded-2xl border border-border bg-surface">
+            <button
+              type="button"
+              onClick={() => setSettingsOpen((open) => !open)}
+              aria-expanded={settingsOpen}
+              className="flex w-full cursor-pointer items-center justify-between gap-3 p-4 text-left"
+            >
+              <span>
+                <span className="block text-sm font-semibold text-foreground">
+                  Division &amp; page settings
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  Name, description, icon, emblem, page name, scopes and header
+                  links.
+                </span>
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${
+                  settingsOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+            {settingsOpen && (
+            <div className="space-y-4 border-t border-border p-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {!existingDivision && (
                 <>
@@ -1335,30 +1537,8 @@ export function PaperworkMaker({
                 </>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {pages.map((entry, index) => (
-                <Button
-                  key={`${entry.key}-${index}`}
-                  type="button"
-                  size="sm"
-                  variant={index === activePageIndex ? "default" : "outline"}
-                  onClick={() => {
-                    setPageIndex(index);
-                    setSelectedKey("");
-                    setSelectedSlot(null);
-                  }}
-                >
-                  {entry.label || `Page ${index + 1}`}
-                </Button>
-              ))}
-              <Button type="button" size="sm" variant="outline" onClick={addPage}>
-                <Plus className="h-3.5 w-3.5" />
-                Add page
-              </Button>
-            </div>
-            </section>
 
-          <section className="space-y-3 rounded-2xl border border-border bg-surface p-5">
+            <div className="space-y-3 border-t border-border/60 pt-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-semibold text-foreground">Division header links</h2>
@@ -1380,6 +1560,9 @@ export function PaperworkMaker({
                   </div>
                 ))}
               </div>
+            )}
+            </div>
+            </div>
             )}
           </section>
 
@@ -1480,12 +1663,8 @@ export function PaperworkMaker({
                 size="sm"
                 variant="outline"
                 onClick={addFormat}
-                disabled={!page || page.groups.length === 0}
-                title={
-                  page && page.groups.length === 0
-                    ? "Add a scope to this page first"
-                    : undefined
-                }
+                disabled={!page}
+                title={page ? undefined : "Add a page first"}
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add format
@@ -1507,15 +1686,51 @@ export function PaperworkMaker({
             {!placed && (
               <p className="text-xs text-muted-foreground">
                 {!page
-                  ? "Add a page first, then a scope, then a format."
+                  ? "Add a page first, then add a format."
                   : page.groups.length === 0
-                    ? "This page has no scope yet. Add one in the Scopes list above - the format goes under it."
+                    ? "No format yet - press Add format. A New scope is made under the page, and you can rename it in Details."
                     : "No format yet - press Add format to write the first one."}
               </p>
             )}
 
             {placed && (
               <>
+                <div className="flex flex-wrap items-center gap-1 rounded-xl border border-border bg-background p-1">
+                  {EDITOR_TABS.map((tab, index) => {
+                    const active = editorTab === tab.id;
+                    const badge =
+                      tab.id === "inputs"
+                        ? placed.format.fields.length
+                        : tab.id === "buttons"
+                          ? placed.format.actions.length
+                          : null;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setEditorTab(tab.id)}
+                        aria-current={active ? "step" : undefined}
+                        className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                          active
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:bg-surface-hover hover:text-foreground"
+                        }`}
+                      >
+                        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-current text-[9px] font-semibold opacity-70">
+                          {index + 1}
+                        </span>
+                        {tab.label}
+                        {badge !== null && badge > 0 && (
+                          <span className="rounded-full bg-[color-mix(in_oklch,currentColor_14%,transparent)] px-1.5 text-[10px]">
+                            {badge}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+                {editorTab === "details" && (
+                <div className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <Label className="text-xs text-muted-foreground">Key</Label>
@@ -1673,6 +1888,9 @@ export function PaperworkMaker({
                   </div>
                 </div>
 
+                </div>
+                )}
+                {editorTab === "inputs" && (
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -2158,6 +2376,8 @@ export function PaperworkMaker({
                   </div>
                 </div>
 
+                )}
+                {editorTab === "template" && (
                 <div className="space-y-2">
                   <div className="rounded-xl border border-border bg-background p-3">
                     <p className="text-[10px] text-muted-foreground">
@@ -2316,6 +2536,8 @@ export function PaperworkMaker({
                   </div>
                 </div>
 
+                )}
+                {editorTab === "buttons" && (
                 <div className="space-y-2">
                   <h3 className="text-xs font-semibold text-foreground">
                     Buttons
@@ -2574,6 +2796,34 @@ export function PaperworkMaker({
                     />
                   </div>
                 </div>
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={editorTab === "details"}
+                    onClick={() => stepEditorTab(-1)}
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    Back
+                  </Button>
+                  <span className="text-[10px] text-muted-foreground">
+                    Step{" "}
+                    {EDITOR_TABS.findIndex((tab) => tab.id === editorTab) + 1} of{" "}
+                    {EDITOR_TABS.length}
+                  </span>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={editorTab === "buttons"}
+                    onClick={() => stepEditorTab(1)}
+                  >
+                    Next
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
               </>
             )}
           </section>
@@ -2622,6 +2872,7 @@ export function PaperworkMaker({
               )}
             </section>
           )}
+        </div>
       </div>
       <Dialog
         open={formatToDelete !== null}
