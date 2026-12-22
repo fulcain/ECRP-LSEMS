@@ -18,7 +18,7 @@ import { AlertTriangle, CheckCircle2 } from "lucide-react";
  * A session that can't re-read its own roles, with the one action that fixes
  * it.
  *
- * The link goes through the OAuth route rather than `/login`: the authorize URL
+ * The link goes through the OAuth route rather than the landing page: the authorize URL
  * asks Discord with `prompt=none`, so a member still signed into Discord comes
  * straight back with a fresh session and a new refresh token without seeing a
  * sign-in screen at all. It is a plain `<a>` on purpose - this is a redirect

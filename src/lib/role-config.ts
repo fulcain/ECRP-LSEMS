@@ -305,7 +305,7 @@ export function canEditFtp(
  *     never render an empty dropdown.
  *   • `userRoleIds === null` means "unauthenticated"/"could not
  *     verify session token". Every page here needs a role, so nothing is
- *     shown - which is what keeps gated links off `/login` and
+ *     shown - which is what keeps gated links off the landing page and
  *     `/unauthorized`.
  */
 export function filterAccessibleLinks<T extends AccessCheckableLink>(

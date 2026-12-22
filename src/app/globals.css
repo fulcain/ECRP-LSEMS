@@ -421,19 +421,38 @@
 /* ── Theme reveal ──
    The theme toggle drives a View Transition: the new theme is clipped to a
    circle that grows from the button. Turn off the default crossfade so only
-   the circle is seen. */
+   the circle is seen. The button centre and cover radius arrive as custom
+   properties set by ThemeToggle. */
+:root {
+  --theme-toggle-x: 50vw;
+  --theme-toggle-y: 50vh;
+  --theme-toggle-r: 150vmax;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
   mix-blend-mode: normal;
 }
 
 ::view-transition-old(root) {
   z-index: 1;
+  animation: none;
 }
 
 ::view-transition-new(root) {
   z-index: 2;
+  animation: theme-reveal 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-toggle-x) var(--theme-toggle-y));
+  }
+  to {
+    clip-path: circle(
+      var(--theme-toggle-r) at var(--theme-toggle-x) var(--theme-toggle-y)
+    );
+  }
 }
 
 @keyframes grid-cell-glow {

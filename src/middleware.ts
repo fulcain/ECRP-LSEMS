@@ -33,8 +33,7 @@ const STATIC_EXTENSION = /\.(?:svg|png|jpe?g|gif|webp|avif|ico|bmp|woff2?|ttf|cs
  * signed-out download into an HTML login page under a `.zip` name.
  *
  * We deliberately use exact-match (`===`) rather than prefix-match here
- * so that any future `/login/<something>` or `/unauthorized/<something>`
- * page stays protected by default.
+ * so that any future `/unauthorized/<something>` page stays protected by default.
  */
 function isPublicPath(pathname: string): boolean {
   if (
@@ -42,7 +41,6 @@ function isPublicPath(pathname: string): boolean {
     pathname.startsWith("/api/auth") ||
     pathname === "/api/extension" ||
     pathname === "/favicon.ico" ||
-    pathname === "/login" ||
     pathname === "/unauthorized" ||
     // The public landing page: tells visitors the app is for LSEMS personnel
     // and sends applicants to the Recruitment Desk.
@@ -82,7 +80,7 @@ function replaceAuthCookie(header: string | null, token: string): string {
 /**
  * Edge-runtime middleware. Reads the `ftd_auth` cookie, verifies the JWT, and
  * checks the user's Discord role IDs against the permission matrix, redirecting
- * to /login or /unauthorized as appropriate. `/api/auth/*` is explicitly allowed
+ * to the landing page or /unauthorized as appropriate. `/api/auth/*` is explicitly allowed
  * through so the OAuth flow works.
  *
  * The matrix is read **here**, because this is the one place that enforces a
@@ -178,7 +176,7 @@ export async function middleware(req: NextRequest) {
 
 function redirectToLogin(req: NextRequest, expired = false): NextResponse {
   const url = req.nextUrl.clone();
-  url.pathname = "/login";
+  url.pathname = ENTRY_ROUTE;
   url.search = "";
   url.searchParams.set("returnTo", req.nextUrl.pathname + req.nextUrl.search);
   if (expired) url.searchParams.set("reason", "expired");

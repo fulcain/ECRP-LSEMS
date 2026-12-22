@@ -43,7 +43,7 @@ export default async function UnauthorizedPage({
           Join the server
         </Link>
         , then{" "}
-        <Link href="/login" className="text-primary font-medium hover:underline">
+        <Link href="/" className="text-primary font-medium hover:underline">
           sign in again
         </Link>
         .
@@ -95,7 +95,7 @@ export default async function UnauthorizedPage({
 
           <div className="flex flex-col gap-2 border-t border-border/50 pt-4">
             <Link
-              href="/login"
+              href="/"
               className="inline-flex w-full items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,white_22%,transparent),0_10px_28px_-14px_color-mix(in_oklch,var(--primary)_85%,transparent)] transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
             >
               Sign in with a different account

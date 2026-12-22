@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { buildDiscordAuthorizeUrl } from "@/lib/discord";
 import { signOAuthState, readRequiredEnv } from "@/app/api/auth/_helpers";
 import { DEFAULT_RETURN_TO } from "@/lib/cookies";
+import { ENTRY_ROUTE } from "@/configs/routes";
 
 export const dynamic = "force-dynamic";
 
@@ -57,7 +58,7 @@ export async function GET(req: NextRequest) {
   } catch (err) {
     console.error("[discord/login]", err);
     const url = req.nextUrl.clone();
-    url.pathname = "/login";
+    url.pathname = ENTRY_ROUTE;
     url.search = "";
     url.searchParams.set("error", "config");
     return NextResponse.redirect(url);

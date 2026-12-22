@@ -10,6 +10,7 @@ import {
   readRequiredEnv,
 } from "@/app/api/auth/_helpers";
 import { DEFAULT_RETURN_TO } from "@/lib/cookies";
+import { ENTRY_ROUTE } from "@/configs/routes";
 import { recordLogin } from "@/lib/login-store";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ export const runtime = "nodejs";
  * GET /api/auth/discord/callback?code=<…>&state=<…>
  *
  * Called by Discord after the user authorizes.
- *   1. Verify `state` matches the cookie we set in /login.
+ *   1. Verify `state` matches the cookie we set by the login route.
  *   2. Exchange `code` for an access_token.
  *   3. Fetch user (/users/@me).
  *   4. Fetch guild-member (/users/@me/guilds/{GUILD_ID}/member).
@@ -29,7 +30,7 @@ export const runtime = "nodejs";
  */
 export async function GET(req: NextRequest) {
   const loginUrl = req.nextUrl.clone();
-  loginUrl.pathname = "/login";
+  loginUrl.pathname = ENTRY_ROUTE;
   loginUrl.search = "";
 
   try {

@@ -8,7 +8,7 @@ import { SESSION_TTL_SECONDS } from "@/lib/jwt";
 export const AUTH_COOKIE_NAME = "ftd_auth";
 
 /**
- * Where the app sends a user who lands on `/login` without a `returnTo`
+ * Where the app sends a user who signs in without a `returnTo`
  * (and where the Discord OAuth flow falls back to if its `returnTo`
  * turns out not to be a same-origin path).
  *

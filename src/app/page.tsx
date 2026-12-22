@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, LogIn } from "lucide-react";
+import { ArrowUpRight, MessageCircleWarning } from "lucide-react";
+import { DiscordIcon } from "@/components/ui/discord-icon";
 import { AuroraBackground } from "@/components/ui/effects/aurora-background";
 import { BorderBeam } from "@/components/ui/effects/border-beam";
 import { GridPattern } from "@/components/ui/effects/grid-pattern";
@@ -19,8 +20,36 @@ export const metadata: Metadata = {
 /** Where people who are not on the team yet go to apply. */
 const RECRUITMENT_DESK_URL = "https://lsems-formats.vercel.app/recruitment-desk";
 
-export default async function LandingPage() {
-  const session = await getSession();
+/** OAuth failures that come back to the landing page as ?error=<code>. */
+const OAUTH_ERRORS: Record<string, string> = {
+  config: "OAuth is not configured correctly on the server. Contact an admin.",
+  missing_params: "Discord's response was missing parameters. Try again.",
+  bad_state: "Could not verify the OAuth response (state mismatch). Try again.",
+  callback_failed:
+    "Discord callback failed. Try again, and contact an admin if it persists.",
+  access_denied: "You declined the authorization. Try again to continue.",
+};
+
+export default async function LandingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    returnTo?: string;
+    error?: string;
+    reason?: string;
+    loggedOut?: string;
+  }>;
+}) {
+  const [session, sp] = await Promise.all([getSession(), searchParams]);
+  const requested = sp.returnTo;
+  const returnTo =
+    requested && requested.startsWith("/") && !requested.startsWith("//")
+      ? requested
+      : "/";
+  const discordLoginUrl = `/api/auth/discord/login?returnTo=${encodeURIComponent(returnTo)}`;
+  const errorMessage = sp.error
+    ? (OAUTH_ERRORS[sp.error] ?? `OAuth error: ${sp.error}`)
+    : null;
   let workspaceHref: string | null = null;
   if (session) {
     const overrides = await readAccessMatrix();
@@ -82,6 +111,28 @@ export default async function LandingPage() {
               </p>
             </div>
 
+            {(sp.loggedOut === "1" || sp.reason === "expired" || errorMessage) && (
+              <div className="space-y-1.5 text-sm">
+                {sp.loggedOut === "1" && (
+                  <p className="text-muted-foreground">
+                    You&apos;ve been signed out.
+                  </p>
+                )}
+                {sp.reason === "expired" && (
+                  <p className="flex items-center justify-center gap-2 text-amber-600 dark:text-amber-500">
+                    <MessageCircleWarning className="h-4 w-4 shrink-0" />
+                    Your session expired. Please sign in again.
+                  </p>
+                )}
+                {errorMessage && (
+                  <p className="flex items-center justify-center gap-2 text-red-600 dark:text-red-500">
+                    <MessageCircleWarning className="h-4 w-4 shrink-0" />
+                    {errorMessage}
+                  </p>
+                )}
+              </div>
+            )}
+
             <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <a
                 href={RECRUITMENT_DESK_URL}
@@ -103,13 +154,13 @@ export default async function LandingPage() {
                   Open workspace
                 </Link>
               ) : (
-                <Link
-                  href="/login"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface-raised px-5 py-3 text-sm font-medium text-foreground shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--foreground)_6%,transparent)] transition-[border-color,background-color,transform] hover:border-primary/40 hover:bg-surface-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                <a
+                  href={discordLoginUrl}
+                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#6772f5] to-[#5865F2] px-6 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_14px_34px_-14px_rgba(88,101,242,0.9)] transition-[filter,transform] hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
-                  <LogIn className="h-4 w-4" aria-hidden="true" />
-                  LSEMS personnel sign in
-                </Link>
+                  <DiscordIcon className="h-5 w-5" />
+                  Continue with Discord
+                </a>
               )}
             </div>
 

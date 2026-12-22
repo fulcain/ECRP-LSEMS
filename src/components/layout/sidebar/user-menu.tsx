@@ -57,7 +57,7 @@ export function UserMenu({
   if (!user) {
     return (
       <Link
-        href="/login"
+        href="/"
         className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-discord text-sm font-semibold text-white transition-colors hover:bg-discord-hover ${collapsed ? "h-9 w-9 p-0" : "w-full px-3 py-2"}`}
         title="Sign in with Discord"
       >
