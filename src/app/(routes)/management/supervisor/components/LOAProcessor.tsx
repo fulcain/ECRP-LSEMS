@@ -336,7 +336,9 @@ export function LOAProcessor() {
     if (nameError) nextErrors.personnelName = nameError;
 
     const linkError = validationMessage(
-      validateUrl(loaLink, "Request form link"),
+      validateUrl(loaLink, "Request form link", {
+        required: selectedTemplate === "approved",
+      }),
     );
     if (linkError) nextErrors.loaLink = linkError;
 
@@ -949,31 +951,21 @@ export function LOAProcessor() {
             </div>
           )}
 
-          {/* Personnel File Hint (other templates) */}
+          {/* Request topic link (optional for non-approved decisions) */}
           {selectedTemplate !== "approved" && (
-            <div className="rounded-2xl border border-blue-300/20 dark:border-blue-500/20 bg-blue-50 dark:bg-[color-mix(in_oklch,var(--color-blue-500)_10%,var(--surface))] p-4">
-              <div className="flex items-start gap-3">
-                <FileText className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400" />
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-blue-700 dark:text-blue-300">
-                    Personnel File Section
-                  </p>
-                  <p className="mt-1 text-xs text-blue-600/70 dark:text-blue-400/70">
-                    Update the personnel file by editing the spoiler tagged
-                    &quot;LOA/ROH&quot; with the request form link.
-                  </p>
-                </div>
+            <div className="panel-inner p-5">
+              <div className="mb-3 flex items-center gap-2">
+                <FileText className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <h3 className="text-sm font-semibold text-foreground">
+                  Request Topic <span className="font-normal text-muted-foreground">(optional)</span>
+                </h3>
               </div>
-
-              {/* The decision is a reply in the member's own request topic, so
-                  the field the approved flow uses is needed here too - without
-                  it Copy & Open Request has nothing to open. */}
               <div className="mt-3">
                 <Label
                   htmlFor="loa-request-link"
                   className="mb-1.5 block text-xs text-muted-foreground"
                 >
-                  Request Form Link
+                  LOA request topic link
                 </Label>
                 <Input
                   id="loa-request-link"
@@ -985,12 +977,10 @@ export function LOAProcessor() {
                   className="border-border bg-surface-hover text-foreground placeholder:text-muted-foreground focus:border-blue-500/50"
                 />
                 <p className="mt-1.5 text-[10px] text-blue-600/70 dark:text-blue-400/70">
-                  Copy &amp; Open Request opens this topic and fills the reply
-                  body in - no title, the decision is a reply in the member&apos;s
-                  own request topic.
+                  Add a link to enable Copy &amp; Open Request. Copy BBCode works
+                  without a link.
                 </p>
               </div>
-
             </div>
           )}
 
